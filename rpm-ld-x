@@ -1,0 +1,2269 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RPM Interaktif Literasi Digital - SMAIT Al Ishlah Gorontalo</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#ecfdf5',
+                            100: '#d1fae5',
+                            200: '#a7f3d0',
+                            500: '#10b981',
+                            600: '#059669',
+                            700: '#047857',
+                            800: '#065f46',
+                            900: '#064e3b',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #e0f7f1 0%, #e8f4fd 45%, #eef2ff 75%, #ecfdf5 100%);
+            background-attachment: fixed;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Ambient Liquid Aurora Background Blobs */
+        .liquid-canvas {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            overflow: hidden;
+            pointer-events: none;
+            background: radial-gradient(circle at 15% 15%, rgba(16, 185, 129, 0.22), transparent 45%),
+                        radial-gradient(circle at 85% 20%, rgba(14, 165, 233, 0.22), transparent 45%),
+                        radial-gradient(circle at 75% 85%, rgba(99, 102, 241, 0.16), transparent 50%),
+                        radial-gradient(circle at 20% 80%, rgba(20, 184, 166, 0.20), transparent 45%);
+        }
+
+        .liquid-blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(70px);
+            opacity: 0.65;
+            animation: liquidFloat 18s ease-in-out infinite alternate;
+        }
+
+        .blob-1 {
+            width: 420px;
+            height: 420px;
+            background: linear-gradient(135deg, #34d399, #06b6d4);
+            top: -100px;
+            left: -80px;
+            animation-duration: 20s;
+        }
+
+        .blob-2 {
+            width: 380px;
+            height: 380px;
+            background: linear-gradient(135deg, #38bdf8, #818cf8);
+            top: 25%;
+            right: -100px;
+            animation-duration: 24s;
+            animation-delay: -5s;
+        }
+
+        .blob-3 {
+            width: 360px;
+            height: 360px;
+            background: linear-gradient(135deg, #2dd4bf, #a7f3d0);
+            bottom: -90px;
+            left: 25%;
+            animation-duration: 22s;
+            animation-delay: -10s;
+        }
+
+        @keyframes liquidFloat {
+            0% { transform: translate(0px, 0px) scale(1) rotate(0deg); }
+            50% { transform: translate(35px, -25px) scale(1.08) rotate(12deg); }
+            100% { transform: translate(-25px, 30px) scale(0.95) rotate(-8deg); }
+        }
+
+        /* Core Liquid Glass Surfaces */
+        .liquid-glass {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.48) 100%);
+            backdrop-filter: blur(22px) saturate(180%);
+            -webkit-backdrop-filter: blur(22px) saturate(180%);
+            border: 1px solid rgba(255, 255, 255, 0.75);
+            box-shadow: 0 12px 36px -10px rgba(6, 78, 59, 0.12),
+                        inset 0 1.5px 1px rgba(255, 255, 255, 0.9),
+                        inset 0 -1px 1px rgba(255, 255, 255, 0.25);
+        }
+
+        .liquid-glass-card {
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.76) 0%, rgba(255, 255, 255, 0.50) 100%);
+            backdrop-filter: blur(20px) saturate(180%);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            box-shadow: 0 10px 30px -8px rgba(15, 23, 42, 0.08),
+                        inset 0 1.5px 1px rgba(255, 255, 255, 0.95);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .liquid-glass-hero {
+            background: linear-gradient(135deg, rgba(6, 95, 70, 0.82) 0%, rgba(13, 148, 136, 0.76) 55%, rgba(15, 118, 110, 0.84) 100%);
+            backdrop-filter: blur(26px) saturate(190%);
+            -webkit-backdrop-filter: blur(26px) saturate(190%);
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            box-shadow: 0 20px 50px -15px rgba(6, 78, 59, 0.32),
+                        inset 0 1.5px 1px rgba(255, 255, 255, 0.45);
+        }
+
+        .liquid-glass-modal {
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.92) 0%, rgba(248, 250, 252, 0.82) 100%);
+            backdrop-filter: blur(28px) saturate(190%);
+            -webkit-backdrop-filter: blur(28px) saturate(190%);
+            border: 1px solid rgba(255, 255, 255, 0.88);
+            box-shadow: 0 25px 60px -12px rgba(15, 23, 42, 0.28),
+                        inset 0 1.5px 1px rgba(255, 255, 255, 0.95);
+        }
+
+        .liquid-pill-track {
+            background: rgba(255, 255, 255, 0.48);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.7);
+            box-shadow: inset 0 2px 4px rgba(15, 23, 42, 0.05);
+        }
+
+        /* Custom scrollbar */
+        .custom-scrollbar::-webkit-scrollbar {
+            height: 7px;
+            width: 7px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.4);
+            border-radius: 8px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: rgba(100, 116, 139, 0.35);
+            border-radius: 8px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: rgba(100, 116, 139, 0.55);
+        }
+
+        /* ==================== PROFESSIONAL PRINT STYLES ==================== */
+        .print-only {
+            display: none;
+        }
+
+        @media print {
+            @page {
+                size: A4 portrait;
+                margin: 14mm 14mm 15mm 14mm;
+            }
+            body {
+                background: #ffffff !important;
+                color: #0f172a !important;
+                font-size: 10.5pt !important;
+                line-height: 1.45 !important;
+            }
+            .no-print, .liquid-canvas {
+                display: none !important;
+            }
+            .print-only {
+                display: block !important;
+            }
+            .liquid-glass, .liquid-glass-card, .liquid-glass-hero {
+                background: #ffffff !important;
+                backdrop-filter: none !important;
+                -webkit-backdrop-filter: none !important;
+                box-shadow: none !important;
+                border: 1px solid #cbd5e1 !important;
+                border-radius: 8px !important;
+                color: #0f172a !important;
+            }
+            .liquid-glass-hero {
+                background: #f8fafc !important;
+                border: 1.5px solid #065f46 !important;
+            }
+            .liquid-glass-hero * {
+                color: #0f172a !important;
+            }
+            .print-section-active {
+                display: block !important;
+            }
+            .print-section-hidden {
+                display: none !important;
+            }
+            .print-page-break {
+                page-break-before: always;
+            }
+            .print-avoid-break {
+                page-break-inside: avoid;
+            }
+            table {
+                width: 100% !important;
+                border-collapse: collapse !important;
+                font-size: 9pt !important;
+            }
+            th, td {
+                border: 1px solid #94a3b8 !important;
+                padding: 5px 7px !important;
+                color: #0f172a !important;
+            }
+            thead th {
+                background-color: #ecfdf5 !important;
+                color: #064e3b !important;
+                font-weight: 700 !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased min-h-screen flex flex-col relative">
+
+    <!-- ==================== AMBIENT LIQUID AURORA BACKGROUND ==================== -->
+    <div class="liquid-canvas no-print" aria-hidden="true">
+        <div class="liquid-blob blob-1"></div>
+        <div class="liquid-blob blob-2"></div>
+        <div class="liquid-blob blob-3"></div>
+    </div>
+
+    <!-- ==================== FORMAL PRINT LETTERHEAD (KOP SURAT RESMI SAAT DICETAK) ==================== -->
+    <div class="print-only mb-5 pb-3 border-b-2 border-emerald-800">
+        <div class="flex items-center justify-between gap-4">
+            <img src="https://iili.io/CewognV.png" alt="Logo SMAIT Al Ishlah" class="w-16 h-16 object-contain">
+            <div class="text-center flex-1">
+                <div class="text-xs font-bold uppercase tracking-widest text-emerald-800">Yayasan Pendidikan Islam Al Ishlah Gorontalo</div>
+                <h1 class="text-lg font-extrabold uppercase tracking-wide text-slate-900">SMA Islam Terpadu Al Ishlah Gorontalo</h1>
+                <p class="text-[10pt] text-slate-600">Dokumen Perangkat Pembelajaran Kurikulum Merdeka • Tahun Pelajaran 2026 / 2027</p>
+            </div>
+            <div class="w-16 text-right text-[9pt] font-semibold text-slate-500">
+                FASE E<br>KELAS X<br>SEM. 1
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== STICKY LIQUID GLASS NAVBAR ==================== -->
+    <header class="sticky top-0 z-40 px-3 sm:px-6 pt-3 no-print">
+        <div class="max-w-7xl mx-auto liquid-glass rounded-2xl sm:rounded-3xl px-4 sm:px-6">
+            <div class="flex items-center justify-between h-16 sm:h-20 gap-3">
+                <!-- Logo & School Identity -->
+                <div class="flex items-center gap-3 min-w-0">
+                    <div class="flex-shrink-0 w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-white/80 border border-white p-1.5 flex items-center justify-center shadow-sm">
+                        <img 
+                            src="https://iili.io/CewognV.png" 
+                            alt="Logo SMAIT Al Ishlah Gorontalo" 
+                            class="w-full h-full object-contain rounded-lg"
+                            onerror="this.onerror=null; this.src='https://placehold.co/100x100/059669/ffffff?text=SIT';"
+                        >
+                    </div>
+                    <div class="truncate">
+                        <h1 class="text-sm sm:text-base md:text-lg font-extrabold text-slate-900 truncate leading-tight">
+                            Rencana Pembelajaran Mendalam (RPM)
+                        </h1>
+                        <p class="text-xs sm:text-sm text-emerald-700 font-semibold truncate">
+                            SMA Islam Terpadu Al Ishlah Gorontalo
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="flex items-center gap-2 sm:gap-2.5 flex-shrink-0">
+                    <!-- Tombol Profil Guru (Hanya menampilkan foto & info guru saat diklik) -->
+                    <button 
+                        onclick="openModal('modalProfil')" 
+                        class="inline-flex items-center gap-2 px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-2xl text-xs sm:text-sm font-semibold text-slate-700 bg-white/70 hover:bg-white border border-white/90 shadow-sm transition cursor-pointer"
+                    >
+                        <i class="fa-solid fa-user-tie text-emerald-600"></i>
+                        <span>Profil</span>
+                    </button>
+
+                    <!-- Tombol Cetak Dokumen Profesional -->
+                    <button 
+                        onclick="openModal('modalPrint')" 
+                        class="inline-flex items-center gap-2 px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-2xl text-xs sm:text-sm font-semibold text-white bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 border border-white/35 shadow-md hover:shadow-lg transition cursor-pointer"
+                    >
+                        <i class="fa-solid fa-print"></i>
+                        <span>Cetak Dokumen</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== HERO & IDENTITAS MODUL (LIQUID GLASS) ==================== -->
+    <section class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-6">
+        <div class="liquid-glass-hero rounded-3xl text-white p-6 sm:p-8 relative overflow-hidden">
+            <div class="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-white/10 blur-3xl pointer-events-none no-print"></div>
+            <div class="absolute -bottom-24 -left-16 w-64 h-64 rounded-full bg-cyan-300/15 blur-3xl pointer-events-none no-print"></div>
+
+            <div class="relative z-10 space-y-5">
+                <div class="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-4">
+                    <div class="space-y-2 max-w-3xl">
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/15 backdrop-blur-md text-emerald-50 text-xs font-semibold border border-white/25">
+                            <i class="fa-solid fa-film text-amber-300"></i>
+                            <span>INTROFLEX Terpadu (JSIT) — Project Based Learning (PjBL)</span>
+                        </div>
+                        <h2 class="text-xl sm:text-2xl md:text-3xl font-extrabold tracking-tight leading-snug">
+                            Konsep Multimedia, Produksi, dan Diseminasi Konten Multimedia Edukatif
+                        </h2>
+                        <p class="text-sm sm:text-base text-amber-200 font-semibold">
+                            <i class="fa-solid fa-clapperboard mr-1.5"></i> Proyek Akhir: Video Kampanye Literasi Digital (60–90 Detik)
+                        </p>
+                    </div>
+
+                    <!-- Alokasi Waktu Badges -->
+                    <div class="grid grid-cols-3 gap-2.5 sm:gap-3 w-full lg:w-auto flex-shrink-0">
+                        <div class="bg-white/15 backdrop-blur-xl border border-white/30 rounded-2xl p-3 text-center">
+                            <div class="text-[11px] text-emerald-100 font-medium">Total Alokasi</div>
+                            <div class="text-lg sm:text-xl font-extrabold text-amber-300">12 JP</div>
+                            <div class="text-[10px] text-emerald-100/80">6 x 2 x 40 Menit</div>
+                        </div>
+                        <div class="bg-white/15 backdrop-blur-xl border border-white/30 rounded-2xl p-3 text-center">
+                            <div class="text-[11px] text-emerald-100 font-medium">Materi 2</div>
+                            <div class="text-lg sm:text-xl font-extrabold text-white">6 JP</div>
+                            <div class="text-[10px] text-emerald-100/80">Pertemuan 1–3</div>
+                        </div>
+                        <div class="bg-white/15 backdrop-blur-xl border border-white/30 rounded-2xl p-3 text-center">
+                            <div class="text-[11px] text-emerald-100 font-medium">Materi 3</div>
+                            <div class="text-lg sm:text-xl font-extrabold text-white">6 JP</div>
+                            <div class="text-[10px] text-emerald-100/80">Pertemuan 4–6</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Grid Identitas Modul -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-4 border-t border-white/25 text-xs sm:text-sm">
+                    <div class="bg-white/10 rounded-2xl p-3 border border-white/20">
+                        <div class="text-emerald-100/80 text-[11px] uppercase tracking-wider">Penyusun / Sekolah</div>
+                        <div class="font-bold mt-0.5">Rahmat Djafar, S.Pd., Gr.</div>
+                        <div class="text-emerald-100 text-xs">SMAIT Al Ishlah Gorontalo</div>
+                    </div>
+                    <div class="bg-white/10 rounded-2xl p-3 border border-white/20">
+                        <div class="text-emerald-100/80 text-[11px] uppercase tracking-wider">Mata Pelajaran</div>
+                        <div class="font-bold mt-0.5">Informatika — Literasi Digital</div>
+                        <div class="text-emerald-100 text-xs">Materi 2 dan Materi 3</div>
+                    </div>
+                    <div class="bg-white/10 rounded-2xl p-3 border border-white/20">
+                        <div class="text-emerald-100/80 text-[11px] uppercase tracking-wider">Jenjang / Fase / Kelas</div>
+                        <div class="font-bold mt-0.5">SMA • Fase E / Kelas X</div>
+                        <div class="text-emerald-100 text-xs">Semester 1 (Gasal) • TA 2026/2027</div>
+                    </div>
+                    <div class="bg-white/10 rounded-2xl p-3 border border-white/20">
+                        <div class="text-emerald-100/80 text-[11px] uppercase tracking-wider">Model & Pendekatan</div>
+                        <div class="font-bold mt-0.5">Deep Learning & PjBL</div>
+                        <div class="text-emerald-100 text-xs">INTROFLEX Terpadu (JSIT)</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== NAVIGATION TABS BAR ==================== -->
+    <nav class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-6 no-print">
+        <div class="liquid-glass rounded-3xl p-2 sm:p-2.5 flex flex-wrap gap-2 justify-between items-center">
+            <div class="flex flex-wrap gap-2 w-full lg:w-auto" role="tablist">
+                <button onclick="switchTab('desain')" id="nav-desain" class="main-tab px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold transition flex items-center gap-2 cursor-pointer">
+                    <i class="fa-solid fa-compass-drafting"></i> 1. Identifikasi & Desain
+                </button>
+                <button onclick="switchTab('pertemuan')" id="nav-pertemuan" class="main-tab px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold transition flex items-center gap-2 cursor-pointer">
+                    <i class="fa-solid fa-chalkboard-user"></i> 2. Pengalaman Belajar (P1–P6)
+                </button>
+                <button onclick="switchTab('asesmen')" id="nav-asesmen" class="main-tab px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold transition flex items-center gap-2 cursor-pointer">
+                    <i class="fa-solid fa-clipboard-check"></i> 3. Asesmen, Rubrik & Refleksi
+                </button>
+                <button onclick="switchTab('lkpd')" id="nav-lkpd" class="main-tab px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold transition flex items-center gap-2 cursor-pointer">
+                    <i class="fa-solid fa-file-lines"></i> 4. Lampiran LKPD (1–7)
+                </button>
+            </div>
+            <div class="hidden xl:flex items-center gap-2 px-3 text-xs text-slate-600 font-medium">
+                <i class="fa-solid fa-circle-info text-emerald-600"></i>
+                <span>Klik "Cetak Dokumen" untuk mencetak modul lengkap atau bundel LKPD</span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ==================== MAIN CONTENT CONTAINER ==================== -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+        <!-- ========================================================================= -->
+        <!-- SECTION 1: IDENTIFIKASI & DESAIN PEMBELAJARAN                             -->
+        <!-- ========================================================================= -->
+        <section id="sec-desain" class="rpm-section space-y-6">
+            
+            <!-- A. IDENTIFIKASI -->
+            <div class="liquid-glass rounded-3xl p-5 sm:p-7 space-y-5 print-avoid-break">
+                <div class="flex items-center gap-3 pb-3 border-b border-white/70">
+                    <div class="w-9 h-9 rounded-2xl bg-gradient-to-br from-emerald-600 to-teal-600 text-white flex items-center justify-center font-bold shadow-sm">A</div>
+                    <div>
+                        <h3 class="text-lg sm:text-xl font-extrabold text-slate-900">Identifikasi Pembelajaran</h3>
+                        <p class="text-xs text-slate-600">Pemetaan Kesiapan Murid, Karakteristik, Struktur Materi, dan Dimensi Profil Lulusan</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 text-sm">
+                    <!-- Kesiapan Murid -->
+                    <div class="liquid-glass-card rounded-2xl p-5 space-y-2.5">
+                        <h4 class="font-extrabold text-emerald-900 flex items-center gap-2">
+                            <i class="fa-solid fa-users-viewfinder text-emerald-600"></i> Kesiapan Murid (Asesmen Diagnostik)
+                        </h4>
+                        <p class="text-slate-700 leading-relaxed text-xs sm:text-sm">
+                            Berdasarkan asesmen diagnostik awal (kuis singkat tentang jenis media digital, kebiasaan bermedia sosial, dan pengalaman membuat konten), kesiapan peserta didik terpetakan sebagai berikut:
+                        </p>
+                        <ul class="space-y-1.5 text-xs sm:text-sm text-slate-700 pl-1">
+                            <li><span class="px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800 font-bold">…% Siap Tinggi (High)</span> — sudah terbiasa menyunting video/desain dan memahami etika bermedia.</li>
+                            <li><span class="px-2 py-0.5 rounded-md bg-amber-100 text-amber-800 font-bold">…% Siap Sedang (Middle)</span> — aktif bermedia sosial sebagai penikmat konten namun belum terbiasa memproduksi.</li>
+                            <li><span class="px-2 py-0.5 rounded-md bg-rose-100 text-rose-800 font-bold">…% Siap Rendah (Low)</span> — memerlukan pendampingan penggunaan aplikasi penyunting dan pemahaman etika digital.</li>
+                        </ul>
+                        <p class="text-xs text-slate-600 bg-white/60 p-3 rounded-xl border border-white">
+                            <strong>Diferensiasi (INTROFLEX — Individualisasi):</strong> Peserta didik yang belum memiliki gawai memadai difasilitasi laboratorium komputer/gawai kelompok, dan peran produksi dibagi sesuai kesiapan.
+                        </p>
+                    </div>
+
+                    <!-- Karakteristik Materi -->
+                    <div class="liquid-glass-card rounded-2xl p-5 space-y-2.5">
+                        <h4 class="font-extrabold text-sky-900 flex items-center gap-2">
+                            <i class="fa-solid fa-layer-group text-sky-600"></i> Karakteristik Materi Pembelajaran
+                        </h4>
+                        <p class="text-slate-700 leading-relaxed text-xs sm:text-sm">
+                            Materi bersifat <strong>konseptual sekaligus praktik-kreatif</strong> dengan tingkat kesulitan sedang. Tantangan utamanya adalah menerjemahkan pesan literasi digital menjadi konten yang ringkas, menarik, dan santun; menguasai keterampilan teknis penyuntingan; menjaga etika dan hak cipta; serta bertanggung jawab ketika karya dipublikasikan di ruang publik melalui kanal resmi sekolah/ROHIS.
+                        </p>
+                        <div class="p-3 rounded-xl bg-amber-50/80 border border-amber-200/70 text-xs text-amber-950 font-medium">
+                            <i class="fa-solid fa-shield-halved text-amber-600 mr-1.5"></i>
+                            <strong>Gerbang Verifikasi Etika:</strong> Karena karya bersifat publik, setiap konten wajib melalui audit etika dan persetujuan pembina akun sebelum diunggah.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Struktur Materi -->
+                <div class="liquid-glass-card rounded-2xl p-5">
+                    <h4 class="font-extrabold text-slate-900 mb-3 flex items-center gap-2 text-sm sm:text-base">
+                        <i class="fa-solid fa-sitemap text-indigo-600"></i> Struktur Materi (Materi 2 & Materi 3)
+                    </h4>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
+                        <div class="p-4 rounded-2xl bg-emerald-50/60 border border-emerald-200/70">
+                            <div class="font-bold text-emerald-900 mb-2">Materi 2: Konsep Multimedia & Teknik Produksi (Pertemuan 1–3)</div>
+                            <ol class="list-decimal list-inside space-y-1 text-slate-700">
+                                <li>Konsep multimedia (teks, gambar, audio, video) dan kaidah komunikasi efektif dalam konten digital.</li>
+                                <li>Tahap pra-produksi: tema, pesan inti, audiens, naskah, dan storyboard.</li>
+                                <li>Tahap produksi dan pasca-produksi: perekaman, penyuntingan, poster/thumbnail, serta etika digital dan hak cipta.</li>
+                            </ol>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-sky-50/60 border border-sky-200/70">
+                            <div class="font-bold text-sky-900 mb-2">Materi 3: Diseminasi Konten Multimedia (Pertemuan 4–6)</div>
+                            <ol class="list-decimal list-inside space-y-1 text-slate-700" start="4">
+                                <li>Analisis audiens, pemilihan kanal, dan strategi diseminasi.</li>
+                                <li>Etika digital dalam diseminasi dan pelaksanaan unggah melalui kanal sekolah/ROHIS.</li>
+                                <li>Presentasi hasil, evaluasi dampak (URL diseminasi), dan refleksi.</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dimensi Profil Lulusan -->
+                <div class="liquid-glass-card rounded-2xl p-5">
+                    <h4 class="font-extrabold text-slate-900 mb-3 flex items-center gap-2 text-sm sm:text-base">
+                        <i class="fa-solid fa-graduation-cap text-amber-600"></i> Dimensi Profil Lulusan yang Dikembangkan
+                    </h4>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
+                        <div class="p-3.5 rounded-2xl bg-white/75 border border-white">
+                            <div class="font-bold text-emerald-800 mb-1"><i class="fa-solid fa-lightbulb mr-1 text-amber-500"></i> Kreativitas</div>
+                            <p class="text-slate-700 leading-relaxed">Menghasilkan ide, naskah, dan rancangan visual kampanye literasi digital yang orisinal, relevan, berani mencoba, dan menyempurnakan karya.</p>
+                        </div>
+                        <div class="p-3.5 rounded-2xl bg-white/75 border border-white">
+                            <div class="font-bold text-sky-800 mb-1"><i class="fa-solid fa-people-group mr-1 text-sky-500"></i> Komunikasi & Kolaborasi</div>
+                            <p class="text-slate-700 leading-relaxed">Menyampaikan pesan efektif melalui teks, visual, audio, dan video, serta bekerja sama dalam tim produksi dengan pembagian peran yang jelas.</p>
+                        </div>
+                        <div class="p-3.5 rounded-2xl bg-white/75 border border-white">
+                            <div class="font-bold text-indigo-800 mb-1"><i class="fa-solid fa-scale-balanced mr-1 text-indigo-500"></i> Kewargaan (Etika Digital)</div>
+                            <p class="text-slate-700 leading-relaxed">Bertanggung jawab atas jejak digital, menghormati hak cipta, privasi, dan martabat orang lain.</p>
+                        </div>
+                        <div class="p-3.5 rounded-2xl bg-white/75 border border-white">
+                            <div class="font-bold text-teal-800 mb-1"><i class="fa-solid fa-magnifying-glass-chart mr-1 text-teal-500"></i> Penalaran Kritis</div>
+                            <p class="text-slate-700 leading-relaxed">Memverifikasi fakta, memilih kanal berdasarkan data audiens, dan mengevaluasi dampak diseminasi.</p>
+                        </div>
+                        <div class="p-3.5 rounded-2xl bg-amber-50/80 border border-amber-200/70 sm:col-span-2">
+                            <div class="font-bold text-amber-900 mb-1"><i class="fa-solid fa-mosque mr-1 text-amber-600"></i> Keimanan dan Ketakwaan</div>
+                            <p class="text-slate-800 leading-relaxed">Menjadikan <strong>QS. An-Nahl: 125</strong> dan hadits <em>“sampaikanlah dariku walau satu ayat”</em> (HR. Bukhari) sebagai landasan dakwah digital yang santun, benar, dan menarik.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- B. DESAIN PEMBELAJARAN -->
+            <div class="liquid-glass rounded-3xl p-5 sm:p-7 space-y-5 print-page-break">
+                <div class="flex items-center gap-3 pb-3 border-b border-white/70">
+                    <div class="w-9 h-9 rounded-2xl bg-gradient-to-br from-teal-600 to-cyan-600 text-white flex items-center justify-center font-bold shadow-sm">B</div>
+                    <div>
+                        <h3 class="text-lg sm:text-xl font-extrabold text-slate-900">Desain Pembelajaran</h3>
+                        <p class="text-xs text-slate-600">Capaian Pembelajaran, Tujuan (TIU), Produk Akhir, Kerangka Pedagogis, & Pemahaman Bermakna</p>
+                    </div>
+                </div>
+
+                <!-- CP & Pemahaman Bermakna -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 text-xs sm:text-sm">
+                    <div class="p-4 rounded-2xl bg-emerald-50/75 border border-emerald-200/80">
+                        <div class="font-extrabold text-emerald-900 uppercase text-xs tracking-wider mb-1.5">Capaian Pembelajaran (CP)</div>
+                        <p class="text-slate-800 leading-relaxed">
+                            Peserta didik mampu merancang dan memproduksi konten multimedia edukatif dengan memperhatikan kaidah komunikasi efektif dan etika digital, serta mendiseminasikan konten multimedia edukatif melalui kanal yang tepat dengan memperhatikan kaidah komunikasi efektif dan etika digital.
+                        </p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-amber-50/75 border border-amber-200/80">
+                        <div class="font-extrabold text-amber-900 uppercase text-xs tracking-wider mb-1.5">Pemahaman Bermakna</div>
+                        <p class="text-slate-800 leading-relaxed">
+                            Konten multimedia bukan sekadar tampilan menarik, melainkan sarana menyampaikan pesan yang benar, santun, dan bermanfaat. Pembuat konten memikul amanah: memilih kata dan visual dengan hikmah, menghormati hak orang lain, serta memilih kanal yang tepat agar kebaikan sampai kepada audiens. Setiap karya yang dipublikasikan adalah bagian dari syiar sekaligus jejak digital yang dipertanggungjawabkan.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Tujuan Pembelajaran (TIU) -->
+                <div class="liquid-glass-card rounded-2xl p-5">
+                    <h4 class="font-extrabold text-slate-900 mb-3 text-sm sm:text-base flex items-center gap-2">
+                        <i class="fa-solid fa-bullseye text-emerald-600"></i> Tujuan Pembelajaran (Tujuan Instruksional Umum / TIU)
+                    </h4>
+                    <div class="space-y-2 text-xs sm:text-sm">
+                        <div class="flex items-start gap-3 p-3 rounded-xl bg-white/75 border border-white">
+                            <span class="px-2.5 py-1 rounded-lg bg-emerald-700 text-white font-bold text-xs flex-shrink-0">TP 2.1</span>
+                            <div class="text-slate-800">Peserta didik dapat menjelaskan konsep multimedia (teks, gambar, audio, video) serta kaidah komunikasi efektif dalam konten digital. <span class="text-emerald-700 font-semibold">(Olah Pikir)</span></div>
+                        </div>
+                        <div class="flex items-start gap-3 p-3 rounded-xl bg-white/75 border border-white">
+                            <span class="px-2.5 py-1 rounded-lg bg-emerald-700 text-white font-bold text-xs flex-shrink-0">TP 2.2</span>
+                            <div class="text-slate-800">Peserta didik dapat memproduksi konten multimedia edukatif (video kampanye literasi digital dan poster pendukung) secara kreatif dan bertanggung jawab. <span class="text-emerald-700 font-semibold">(Olah Pikir & Olah Rasa)</span></div>
+                        </div>
+                        <div class="flex items-start gap-3 p-3 rounded-xl bg-white/75 border border-white">
+                            <span class="px-2.5 py-1 rounded-lg bg-teal-700 text-white font-bold text-xs flex-shrink-0">TP 3.1</span>
+                            <div class="text-slate-800">Peserta didik dapat menentukan kanal dan strategi diseminasi konten multimedia yang sesuai dengan sasaran audiens. <span class="text-teal-700 font-semibold">(Olah Pikir)</span></div>
+                        </div>
+                        <div class="flex items-start gap-3 p-3 rounded-xl bg-white/75 border border-white">
+                            <span class="px-2.5 py-1 rounded-lg bg-teal-700 text-white font-bold text-xs flex-shrink-0">TP 3.2</span>
+                            <div class="text-slate-800">Peserta didik dapat mendiseminasikan konten multimedia dengan memperhatikan etika digital dan mempresentasikannya secara bertanggung jawab, dibuktikan dengan URL unggahan pada kanal media sosial yang dipilih. <span class="text-teal-700 font-semibold">(Olah Raga & Komunikasi)</span></div>
+                        </div>
+                        <div class="flex items-start gap-3 p-3 rounded-xl bg-amber-50/80 border border-amber-200/70">
+                            <span class="px-2.5 py-1 rounded-lg bg-amber-600 text-white font-bold text-xs flex-shrink-0">SIT</span>
+                            <div class="text-slate-800">Peserta didik menginternalisasi nilai dakwah bil hikmah, tabayyun, dan amanah dalam bermedia berdasarkan QS. An-Nahl: 125 dan hadits “sampaikanlah dariku walau satu ayat” (HR. Bukhari). <span class="text-amber-800 font-semibold">(Olah Hati & Rasa)</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Produk Akhir & Pertanyaan Pemantik -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 text-xs sm:text-sm">
+                    <div class="liquid-glass-card rounded-2xl p-5 space-y-2">
+                        <h4 class="font-extrabold text-slate-900 flex items-center gap-2">
+                            <i class="fa-solid fa-box-open text-indigo-600"></i> Produk Akhir (Karya Peserta Didik)
+                        </h4>
+                        <ol class="list-decimal list-inside space-y-1.5 text-slate-700">
+                            <li><strong>Video kampanye literasi digital</strong> (durasi 60–90 detik, rasio 9:16) beserta poster/thumbnail pendukung.</li>
+                            <li><strong>Naskah dan storyboard</strong> (minimal 6 panel).</li>
+                            <li><strong>URL diseminasi:</strong> tautan unggahan video pada kanal media sosial sekolah/ROHIS yang dipilih kelompok (Instagram/TikTok/YouTube Shorts/Facebook), disertai tangkapan layar dan data dampak.</li>
+                            <li>Seluruh karya dan URL dikumpulkan pada <strong>Portal Karya Siswa</strong> melalui Lembar Pengumpulan Karya (Lampiran 7).</li>
+                        </ol>
+                    </div>
+
+                    <div class="liquid-glass-card rounded-2xl p-5 space-y-2">
+                        <h4 class="font-extrabold text-slate-900 flex items-center gap-2">
+                            <i class="fa-solid fa-circle-question text-rose-600"></i> Pertanyaan Pemantik
+                        </h4>
+                        <ol class="list-decimal list-inside space-y-2 text-slate-700">
+                            <li>Mengapa sebagian video pendek langsung menarik perhatian sementara yang lain terlewat begitu saja; elemen multimedia apa yang berperan?</li>
+                            <li>Bagaimana menyampaikan pesan literasi digital kepada teman sebaya tanpa menggurui, yaitu <em>“dengan hikmah dan pelajaran yang baik”</em>?</li>
+                            <li>Kanal mana yang paling tepat menjangkau audiens kita, dan apa tanggung jawab kita setelah karya itu dapat dilihat publik?</li>
+                        </ol>
+                    </div>
+                </div>
+
+                <!-- Lintas Disiplin & 4 Kerangka Pedagogis -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 text-xs">
+                    <div class="p-4 rounded-2xl bg-white/70 border border-white">
+                        <div class="font-bold text-slate-900 mb-1.5"><i class="fa-solid fa-diagram-project text-emerald-600 mr-1"></i> Lintas Disiplin Ilmu</div>
+                        <ul class="space-y-1 text-slate-700">
+                            <li><strong>Bahasa Indonesia:</strong> Naskah persuasif, diksi santun, struktur pembuka–isi–ajakan.</li>
+                            <li><strong>Seni Budaya/DKV:</strong> Komposisi, warna, tipografi, sinematografi dasar.</li>
+                            <li><strong>PAI:</strong> Dakwah bil hikmah, tabayyun, dan adab bermedia.</li>
+                            <li><strong>Mulok Gorontalo:</strong> Kearifan lokal (<em>huyula</em> / gotong royong) di ruang digital.</li>
+                        </ul>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-white/70 border border-white">
+                        <div class="font-bold text-slate-900 mb-1.5"><i class="fa-solid fa-chalkboard text-sky-600 mr-1"></i> Praktik Pedagogis & Kemitraan</div>
+                        <p class="text-slate-700 mb-2"><strong>PjBL + INTROFLEX:</strong> Pertanyaan esensial (P1), perencanaan (P2), produksi (P3), diseminasi (P4–5), presentasi & refleksi (P6).</p>
+                        <p class="text-slate-700"><strong>Kemitraan:</strong> Pembina akun medsos sekolah & ROHIS, guru PAI, B. Indonesia, Seni Budaya, pengelola Portal Karya Siswa.</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-white/70 border border-white">
+                        <div class="font-bold text-slate-900 mb-1.5"><i class="fa-solid fa-laptop-code text-indigo-600 mr-1"></i> Lingkungan & Pemanfaatan Digital</div>
+                        <p class="text-slate-700 mb-2"><strong>Lingkungan:</strong> Kelas, Lab Komputer/Wi-Fi, lingkungan sekolah & Gorontalo, mading sekolah, medsos sekolah/ROHIS.</p>
+                        <p class="text-slate-700"><strong>Digital:</strong> Papan Interaktif Digital, kuis HTML, Canva (poster & QR), CapCut, Google Workspace, Portal Karya Siswa.</p>
+                    </div>
+                </div>
+
+                <!-- Daftar Pustaka -->
+                <div class="p-4 rounded-2xl bg-white/60 border border-white text-xs text-slate-600">
+                    <span class="font-bold text-slate-800 block mb-1">Daftar Pustaka:</span>
+                    Kemendikdasmen RI (2025) <em>CP Informatika Fase E–F</em> • Kemenkominfo RI & Siberkreasi (2021) <em>Modul Literasi Digital</em> • Mayer, R. E. (2009) <em>Multimedia Learning</em> • Al-Qur’an al-Karim (QS. An-Nahl: 125; QS. Al-Hujurat: 6; QS. Qaf: 18) • Shahih al-Bukhari • Modul Terpadu JSIT Wilayah Gorontalo (2025).
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================================= -->
+        <!-- SECTION 2: PENGALAMAN BELAJAR (PERTEMUAN 1 - 6)                           -->
+        <!-- ========================================================================= -->
+        <section id="sec-pertemuan" class="rpm-section hidden space-y-5">
+            <!-- Sub-filter Pertemuan (No-print) -->
+            <div class="liquid-glass rounded-3xl p-4 flex flex-wrap items-center justify-between gap-3 no-print">
+                <div class="flex flex-wrap gap-1.5" id="pertemuanPills">
+                    <button onclick="filterPertemuan('ALL')" id="pbtn-ALL" class="p-pill px-3.5 py-2 rounded-xl text-xs font-bold transition cursor-pointer">Semua (P1–P6)</button>
+                    <button onclick="filterPertemuan(1)" id="pbtn-1" class="p-pill px-3.5 py-2 rounded-xl text-xs font-bold transition cursor-pointer">Pertemuan 1</button>
+                    <button onclick="filterPertemuan(2)" id="pbtn-2" class="p-pill px-3.5 py-2 rounded-xl text-xs font-bold transition cursor-pointer">Pertemuan 2</button>
+                    <button onclick="filterPertemuan(3)" id="pbtn-3" class="p-pill px-3.5 py-2 rounded-xl text-xs font-bold transition cursor-pointer">Pertemuan 3</button>
+                    <button onclick="filterPertemuan(4)" id="pbtn-4" class="p-pill px-3.5 py-2 rounded-xl text-xs font-bold transition cursor-pointer">Pertemuan 4</button>
+                    <button onclick="filterPertemuan(5)" id="pbtn-5" class="p-pill px-3.5 py-2 rounded-xl text-xs font-bold transition cursor-pointer">Pertemuan 5</button>
+                    <button onclick="filterPertemuan(6)" id="pbtn-6" class="p-pill px-3.5 py-2 rounded-xl text-xs font-bold transition cursor-pointer">Pertemuan 6</button>
+                </div>
+                <span class="text-xs font-semibold text-emerald-800 bg-emerald-100/80 px-3 py-1.5 rounded-xl border border-emerald-200">
+                    Alur: Awal → Inti (Memahami, Aplikasi, Merefleksi) → Penutup (4P)
+                </span>
+            </div>
+
+            <div id="pertemuanContainer" class="space-y-6">
+                <!-- Rendered via JS -->
+            </div>
+        </section>
+
+        <!-- ========================================================================= -->
+        <!-- SECTION 3: ASESMEN, RUBRIK, OBSERVASI, TIK, & REFLEKSI                    -->
+        <!-- ========================================================================= -->
+        <section id="sec-asesmen" class="rpm-section hidden space-y-6">
+            
+            <!-- Ringkasan Asesmen Awal, Proses, Akhir -->
+            <div class="liquid-glass rounded-3xl p-5 sm:p-7 space-y-5 print-avoid-break">
+                <div class="flex items-center gap-3 pb-3 border-b border-white/70">
+                    <div class="w-9 h-9 rounded-2xl bg-gradient-to-br from-indigo-600 to-sky-600 text-white flex items-center justify-center font-bold shadow-sm">C</div>
+                    <div>
+                        <h3 class="text-lg sm:text-xl font-extrabold text-slate-900">Asesmen Pembelajaran</h3>
+                        <p class="text-xs text-slate-600">Asesmen Awal (Diagnostik), Proses (Formatif), dan Akhir (Sumatif & Ketuntasan)</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 text-xs sm:text-sm">
+                    <div class="liquid-glass-card rounded-2xl p-4 space-y-2">
+                        <div class="font-extrabold text-sky-900 flex items-center gap-2">
+                            <span class="w-6 h-6 rounded-lg bg-sky-600 text-white flex items-center justify-center text-xs">1</span>
+                            Asesmen Awal Pembelajaran
+                        </div>
+                        <p class="text-slate-700 leading-relaxed">
+                            Dilakukan pada awal <strong>Pertemuan 1</strong> melalui kuis diagnostik lisan/tertulis singkat mengenai jenis media digital, kebiasaan bermedia sosial, dan pengalaman membuat konten, untuk memetakan kesiapan peserta didik (High/Middle/Low).
+                        </p>
+                    </div>
+
+                    <div class="liquid-glass-card rounded-2xl p-4 space-y-2">
+                        <div class="font-extrabold text-emerald-900 flex items-center gap-2">
+                            <span class="w-6 h-6 rounded-lg bg-emerald-600 text-white flex items-center justify-center text-xs">2</span>
+                            Asesmen Proses (Formatif)
+                        </div>
+                        <p class="text-slate-700 leading-relaxed">
+                            <strong>Bentuk:</strong> LKPD 1–6, observasi unjuk kerja kelompok, pitching, penilaian sejawat (<em>peer review</em>), dan checklist etika & kesiapan unggah.<br>
+                            <strong>Tujuan:</strong> Memantau perkembangan proyek, mendeteksi kendala teknis/etis sejak dini, dan meningkatkan kolaborasi.
+                        </p>
+                    </div>
+
+                    <div class="liquid-glass-card rounded-2xl p-4 space-y-2">
+                        <div class="font-extrabold text-amber-900 flex items-center gap-2">
+                            <span class="w-6 h-6 rounded-lg bg-amber-600 text-white flex items-center justify-center text-xs">3</span>
+                            Asesmen Akhir (Sumatif)
+                        </div>
+                        <p class="text-slate-700 leading-relaxed">
+                            <strong>Bentuk:</strong> Kuis uraian (TP 2.1), portofolio karya (TP 2.2), rencana diseminasi (TP 3.1), presentasi & URL diseminasi aktif (TP 3.2).<br>
+                            <strong>Ketuntasan:</strong> Minimal kategori <strong>Baik (nilai ≥ 71)</strong> dan URL diseminasi aktif di kanal sekolah/ROHIS.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 1. Instrumen Asesmen Sumatif (Kuis Uraian & Kunci) -->
+            <div class="liquid-glass rounded-3xl p-5 sm:p-7 space-y-4 print-page-break">
+                <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-white/70">
+                    <h4 class="text-base sm:text-lg font-extrabold text-slate-900">1. Instrumen Asesmen Sumatif: Soal Uraian, Kunci Jawaban & Penskoran (Total Skor 100)</h4>
+                    <button onclick="toggleKunci()" id="btnToggleKunci" class="no-print px-3.5 py-1.5 rounded-xl bg-emerald-600 text-white text-xs font-semibold hover:bg-emerald-700 transition cursor-pointer">
+                        <i class="fa-solid fa-eye-slash mr-1"></i> Sembunyikan Kunci
+                    </button>
+                </div>
+
+                <div class="space-y-3 text-xs sm:text-sm" id="soalContainer">
+                    <!-- Soal 1 -->
+                    <div class="p-4 rounded-2xl bg-white/75 border border-white print-avoid-break">
+                        <div class="flex justify-between items-start gap-2 font-bold text-slate-900 mb-1">
+                            <span>Soal 1 (Konsep Multimedia — TP 2.1 — LOTS)</span>
+                            <span class="px-2 py-0.5 rounded bg-slate-800 text-white text-xs">Skor Maks: 15</span>
+                        </div>
+                        <p class="text-slate-700">Sebutkan empat elemen multimedia dan jelaskan peran masing-masing dalam sebuah video kampanye literasi digital.</p>
+                        <div class="kunci-box mt-2.5 p-3 rounded-xl bg-emerald-50/90 border border-emerald-200 text-xs text-emerald-950">
+                            <strong>Kunci Jawaban:</strong> Teks — menegaskan pesan kunci, subtitle, dan ajakan (4); Gambar — menarik perhatian dan memperjelas ide secara visual (4); Audio — narasi, musik, dan efek suara yang menjelaskan dan membangun suasana (4); Video — menggabungkan gerak, urutan, dan waktu untuk bercerita (3).
+                        </div>
+                    </div>
+
+                    <!-- Soal 2 -->
+                    <div class="p-4 rounded-2xl bg-white/75 border border-white print-avoid-break">
+                        <div class="flex justify-between items-start gap-2 font-bold text-slate-900 mb-1">
+                            <span>Soal 2 (Analisis Konten — TP 2.1 — HOTS)</span>
+                            <span class="px-2 py-0.5 rounded bg-slate-800 text-white text-xs">Skor Maks: 20</span>
+                        </div>
+                        <p class="text-slate-700">Sebuah poster kampanye “Waspada Hoaks” memuat empat paragraf teks panjang berukuran kecil berwarna abu-abu di atas gambar latar yang ramai dan berwarna terang, tanpa sumber informasi, dan tanpa ajakan bertindak.<br>
+                        a. Identifikasi tiga pelanggaran kaidah komunikasi efektif pada poster tersebut.<br>
+                        b. Usulkan perbaikan untuk masing-masing pelanggaran.<br>
+                        c. Tuliskan pesan inti poster tersebut dalam satu kalimat.</p>
+                        <div class="kunci-box mt-2.5 p-3 rounded-xl bg-emerald-50/90 border border-emerald-200 text-xs text-emerald-950">
+                            <strong>Kunci Jawaban:</strong> a. Pelanggaran: teks terlalu panjang & kecil; kontras warna rendah & latar ramai; tidak ada sumber/ajakan bertindak (3x3=9). b. Perbaikan: ringkas jadi 1–2 kalimat ukuran besar; latar sederhana & warna kontras; cantumkan sumber dan ajakan seperti “Cek sebelum bagikan” (3x3=9). c. Pesan inti: “Periksa kebenaran berita sebelum membagikannya” (2).
+                        </div>
+                    </div>
+
+                    <!-- Soal 3 -->
+                    <div class="p-4 rounded-2xl bg-white/75 border border-white print-avoid-break">
+                        <div class="flex justify-between items-start gap-2 font-bold text-slate-900 mb-1">
+                            <span>Soal 3 (Pemilihan Format — TP 2.2 — MOTS)</span>
+                            <span class="px-2 py-0.5 rounded bg-slate-800 text-white text-xs">Skor Maks: 15</span>
+                        </div>
+                        <p class="text-slate-700">Sebuah kelompok ingin menyampaikan pesan “Cek dulu sebelum membagikan berita” kepada siswa usia 13–17 tahun. Pilih satu format utama (poster, infografis, atau video pendek) dan jelaskan tiga alasan pemilihannya.</p>
+                        <div class="kunci-box mt-2.5 p-3 rounded-xl bg-emerald-50/90 border border-emerald-200 text-xs text-emerald-950">
+                            <strong>Kunci Jawaban:</strong> Video pendek vertikal atau infografis dengan 3 alasan logis: sesuai kebiasaan audiens remaja, singkat dan mudah dibagikan, perpaduan visual dan audio memperkuat pesan, atau mudah dibaca di gawai (3 alasan x 5 = 15).
+                        </div>
+                    </div>
+
+                    <!-- Soal 4 -->
+                    <div class="p-4 rounded-2xl bg-white/75 border border-white print-avoid-break">
+                        <div class="flex justify-between items-start gap-2 font-bold text-slate-900 mb-1">
+                            <span>Soal 4 (Etika Produksi — TP 2.2 — MOTS)</span>
+                            <span class="px-2 py-0.5 rounded bg-slate-800 text-white text-xs">Skor Maks: 15</span>
+                        </div>
+                        <p class="text-slate-700">Sebuah kelompok memakai lagu populer berhak cipta sebagai musik latar, menampilkan wajah teman tanpa izin, dan menyebut statistik tanpa sumber.<br>
+                        a. Sebutkan tiga masalah etis pada produksi tersebut.<br>
+                        b. Jelaskan solusi untuk masing-masing masalah.</p>
+                        <div class="kunci-box mt-2.5 p-3 rounded-xl bg-emerald-50/90 border border-emerald-200 text-xs text-emerald-950">
+                            <strong>Kunci Jawaban:</strong> a. Pelanggaran hak cipta musik; pelanggaran privasi/izin tampil; informasi tanpa sumber (3x3=9). b. Gunakan musik berlisensi terbuka; minta izin tertulis/lisan atau pemeran yang bersedia; cantumkan sumber data kredibel (3x2=6).
+                        </div>
+                    </div>
+
+                    <!-- Soal 5 -->
+                    <div class="p-4 rounded-2xl bg-white/75 border border-white print-avoid-break">
+                        <div class="flex justify-between items-start gap-2 font-bold text-slate-900 mb-1">
+                            <span>Soal 5 (Kanal dan Strategi — TP 3.1 — HOTS)</span>
+                            <span class="px-2 py-0.5 rounded bg-slate-800 text-white text-xs">Skor Maks: 20</span>
+                        </div>
+                        <p class="text-slate-700">Sebuah kelompok menyasar remaja usia 15–17 tahun di sekolah dengan video vertikal berdurasi 60 detik. Akun sekolah/ROHIS tersedia di Instagram, YouTube, dan Facebook.<br>
+                        a. Pilih satu kanal utama dan jelaskan tiga alasannya berdasarkan kriteria pemilihan kanal.<br>
+                        b. Tentukan satu waktu unggah dan alasannya.<br>
+                        c. Sebutkan dua indikator keberhasilan selain jumlah suka.</p>
+                        <div class="kunci-box mt-2.5 p-3 rounded-xl bg-emerald-50/90 border border-emerald-200 text-xs text-emerald-950">
+                            <strong>Kunci Jawaban:</strong> a. Instagram Reels atau YouTube Shorts dengan 3 alasan: kesesuaian audiens remaja, format vertikal, jangkauan, dan kemudahan moderasi (12). b. Sore/malam hari di luar jam pelajaran saat audiens aktif (4). c. Jangkauan/tayangan, simpan, bagikan, atau kualitas komentar (4).
+                        </div>
+                    </div>
+
+                    <!-- Soal 6 -->
+                    <div class="p-4 rounded-2xl bg-white/75 border border-white print-avoid-break">
+                        <div class="flex justify-between items-start gap-2 font-bold text-slate-900 mb-1">
+                            <span>Soal 6 (Etika Diseminasi — TP 3.2 — HOTS)</span>
+                            <span class="px-2 py-0.5 rounded bg-slate-800 text-white text-xs">Skor Maks: 15</span>
+                        </div>
+                        <p class="text-slate-700">Setelah video diunggah, muncul komentar “Ini hoaks, kalian sok tahu!” tanpa bukti, serta komentar yang menyinggung kelompok lain. Jelaskan tiga langkah menanggapinya secara santun dan bertanggung jawab.</p>
+                        <div class="kunci-box mt-2.5 p-3 rounded-xl bg-emerald-50/90 border border-emerald-200 text-xs text-emerald-950">
+                            <strong>Kunci Jawaban:</strong> (1) Periksa kembali data & sumber, akui jika keliru (5); (2) Tanggapi tenang, santun, dan sertakan bukti/sumber tanpa emosi (5); (3) Untuk komentar yang menyinggung, sembunyikan/laporkan sesuai kebijakan kanal, koordinasi dengan pembina akun, dan jadikan bahan evaluasi (5).
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. Rubrik Penilaian Lengkap -->
+            <div class="liquid-glass rounded-3xl p-5 sm:p-7 space-y-5 print-page-break">
+                <h4 class="text-base sm:text-lg font-extrabold text-slate-900 pb-3 border-b border-white/70">2. Rubrik Penilaian Lengkap</h4>
+
+                <div class="p-3.5 rounded-2xl bg-white/75 border border-white text-xs sm:text-sm">
+                    <strong>a. Rubrik Kuis Tertulis (TP 2.1):</strong> Nilai Kuis = (Total Skor Perolehan / 100) × 100. Kriteria: <strong>0–60</strong> (Mulai Berkembang), <strong>61–70</strong> (Sedang Berkembang), <strong>71–80</strong> (Cakap/Baik), <strong>81–100</strong> (Mahir/Sangat Baik).
+                </div>
+
+                <!-- Rubrik Produk -->
+                <div class="space-y-2 print-avoid-break">
+                    <div class="text-xs sm:text-sm font-bold text-emerald-900">b. Rubrik Produk: Video Kampanye dan Poster (TP 2.2) — Nilai = (Total Skor / 24) × 100 (Tuntas ≥ 71 / Skor ≥ 18)</div>
+                    <div class="overflow-x-auto custom-scrollbar rounded-2xl border border-white/80">
+                        <table class="w-full text-left border-collapse text-xs bg-white/70">
+                            <thead>
+                                <tr class="bg-emerald-800 text-white">
+                                    <th class="p-2.5 border-r border-white/20 w-44">Aspek Penilaian</th>
+                                    <th class="p-2.5 border-r border-white/20">Skor 1 (Kurang)</th>
+                                    <th class="p-2.5 border-r border-white/20">Skor 2 (Cukup)</th>
+                                    <th class="p-2.5 border-r border-white/20">Skor 3 (Baik)</th>
+                                    <th class="p-2.5">Skor 4 (Sangat Baik)</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-200/70">
+                                <tr>
+                                    <td class="p-2.5 font-bold">Kesesuaian pesan dan akurasi isi</td>
+                                    <td class="p-2.5">Pesan tidak jelas atau tidak sesuai tema; banyak informasi keliru.</td>
+                                    <td class="p-2.5">Pesan cukup jelas namun ada informasi kurang akurat atau tanpa sumber.</td>
+                                    <td class="p-2.5">Pesan jelas, sesuai tema literasi digital, dan akurat dengan sumber.</td>
+                                    <td class="p-2.5">Pesan sangat jelas, akurat, bersumber kredibel, dan menyentuh kebutuhan audiens.</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-2.5 font-bold">Kreativitas</td>
+                                    <td class="p-2.5">Ide meniru atau tidak ada ide baru; visual dan audio monoton.</td>
+                                    <td class="p-2.5">Ide cukup menarik namun kurang orisinal; visual dan audio seadanya.</td>
+                                    <td class="p-2.5">Ide orisinal; visual dan audio menarik dan mendukung pesan.</td>
+                                    <td class="p-2.5">Ide sangat orisinal dan segar; visual, audio, dan alur sangat memikat serta khas lokal.</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-2.5 font-bold">Kaidah komunikasi efektif</td>
+                                    <td class="p-2.5">Tidak ada hook dan ajakan; pesan bertele-tele.</td>
+                                    <td class="p-2.5">Hook atau ajakan ada namun lemah; ada bagian bertele-tele.</td>
+                                    <td class="p-2.5">Hook kuat, pesan ringkas, ada ajakan bertindak, dan teks terbaca.</td>
+                                    <td class="p-2.5">Hook sangat kuat, alur padat dan runtut, ajakan persuasif, dan semua teks sangat terbaca.</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-2.5 font-bold">Kualitas teknis</td>
+                                    <td class="p-2.5">Gambar goyang/gelap; audio tidak jelas; durasi dan rasio tidak sesuai.</td>
+                                    <td class="p-2.5">Teknis cukup namun ada gangguan gambar/audio; subtitle tidak konsisten.</td>
+                                    <td class="p-2.5">Gambar stabil, audio jelas, ada subtitle, durasi 60–90 detik, rasio 9:16.</td>
+                                    <td class="p-2.5">Teknis sangat rapi, transisi dan audio seimbang, subtitle akurat, dan siap tayang.</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-2.5 font-bold">Etika digital dan hak cipta</td>
+                                    <td class="p-2.5">Ada pelanggaran izin, privasi, atau hak cipta.</td>
+                                    <td class="p-2.5">Sebagian izin dan sumber belum lengkap.</td>
+                                    <td class="p-2.5">Izin, sumber, dan lisensi musik/gambar lengkap; tidak ada konten bermasalah.</td>
+                                    <td class="p-2.5">Seluruhnya lengkap serta menunjukkan kepedulian etika (kredit, disclaimer, dan bahasa sangat santun).</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-2.5 font-bold">Integrasi nilai Islami / kearifan lokal Gorontalo</td>
+                                    <td class="p-2.5">Tidak tampak.</td>
+                                    <td class="p-2.5">Tampak namun hanya tempelan.</td>
+                                    <td class="p-2.5">Terintegrasi wajar dalam pesan atau visual.</td>
+                                    <td class="p-2.5">Terintegrasi kuat dan bermakna, selaras dengan dakwah bil hikmah.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Rubrik Presentasi & Diseminasi -->
+                <div class="space-y-2 print-avoid-break">
+                    <div class="text-xs sm:text-sm font-bold text-teal-900">c. Rubrik Presentasi, Diseminasi, dan URL Karya (TP 3.1 & TP 3.2) — Nilai = (Total Skor / 24) × 100 (Tuntas ≥ 71 / Skor ≥ 18)</div>
+                    <div class="overflow-x-auto custom-scrollbar rounded-2xl border border-white/80">
+                        <table class="w-full text-left border-collapse text-xs bg-white/70">
+                            <thead>
+                                <tr class="bg-teal-800 text-white">
+                                    <th class="p-2.5 border-r border-white/20 w-44">Aspek Penilaian</th>
+                                    <th class="p-2.5 border-r border-white/20">Skor 1 (Kurang)</th>
+                                    <th class="p-2.5 border-r border-white/20">Skor 2 (Cukup)</th>
+                                    <th class="p-2.5 border-r border-white/20">Skor 3 (Baik)</th>
+                                    <th class="p-2.5">Skor 4 (Sangat Baik)</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-200/70">
+                                <tr>
+                                    <td class="p-2.5 font-bold">Ketepatan kanal dan strategi</td>
+                                    <td class="p-2.5">Kanal dipilih tanpa alasan; strategi tidak lengkap.</td>
+                                    <td class="p-2.5">Kanal dipilih dengan alasan umum; strategi kurang terukur.</td>
+                                    <td class="p-2.5">Kanal sesuai audiens dengan alasan berbasis data; strategi lengkap (jadwal, caption, tagar, ajakan).</td>
+                                    <td class="p-2.5">Kanal dan strategi sangat tepat, berbasis data polling, dan memiliki indikator serta target terukur.</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-2.5 font-bold">Kesesuaian pesan & penyampaian</td>
+                                    <td class="p-2.5">Penyampaian tidak jelas dan tidak menjawab pertanyaan.</td>
+                                    <td class="p-2.5">Penyampaian cukup namun kurang sistematis.</td>
+                                    <td class="p-2.5">Penyampaian jelas, sistematis, dan menjawab pertanyaan dengan baik.</td>
+                                    <td class="p-2.5">Penyampaian sangat jelas, percaya diri, dan merespons pertanyaan secara kritis.</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-2.5 font-bold">Etika digital dalam diseminasi</td>
+                                    <td class="p-2.5">Unggahan tidak melalui verifikasi; ada komentar ditanggapi dengan kasar.</td>
+                                    <td class="p-2.5">Verifikasi sebagian; tanggapan komentar kurang santun.</td>
+                                    <td class="p-2.5">Verifikasi lengkap; komentar ditanggapi santun dan informatif.</td>
+                                    <td class="p-2.5">Verifikasi lengkap dan moderasi komentar teladan, serta menunjukkan tanggung jawab jejak digital.</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-2.5 font-bold">URL diseminasi dan bukti</td>
+                                    <td class="p-2.5">URL tidak aktif/tidak dikumpulkan.</td>
+                                    <td class="p-2.5">URL ada namun tidak publik atau bukti kurang lengkap.</td>
+                                    <td class="p-2.5">URL aktif dan publik, disertai tangkapan layar dan data dampak.</td>
+                                    <td class="p-2.5">URL aktif dan publik, bukti dan data dampak lengkap dan tertata di Portal Karya Siswa.</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-2.5 font-bold">Analisis dampak dan refleksi</td>
+                                    <td class="p-2.5">Tidak ada analisis.</td>
+                                    <td class="p-2.5">Analisis hanya menyebut angka.</td>
+                                    <td class="p-2.5">Analisis membandingkan target dan hasil serta memberi rekomendasi.</td>
+                                    <td class="p-2.5">Analisis mendalam, rekomendasi konkret, dan refleksi nilai Islam yang bermakna.</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-2.5 font-bold">Kolaborasi kelompok</td>
+                                    <td class="p-2.5">Hanya dikerjakan satu-dua anggota.</td>
+                                    <td class="p-2.5">Pembagian peran ada namun tidak seimbang.</td>
+                                    <td class="p-2.5">Seluruh anggota berkontribusi aktif sesuai peran.</td>
+                                    <td class="p-2.5">Kerja sama sangat solid dan saling mendukung dengan peran seimbang.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Rubrik Sikap -->
+                <div class="p-4 rounded-2xl bg-amber-50/75 border border-amber-200/70 text-xs space-y-1.5 print-avoid-break">
+                    <div class="font-bold text-amber-950 text-sm">d. Rubrik Penilaian Sikap (Profil Lulusan & Nilai INTROFLEX/JSIT)</div>
+                    <ul class="list-disc list-inside space-y-1 text-slate-800">
+                        <li><strong>Kreativitas (Olah Pikir & Olah Rasa):</strong> Menghasilkan ide orisinal, berani mencoba, dan menyempurnakan karya berdasarkan umpan balik.</li>
+                        <li><strong>Etika Digital / Kewargaan (Olah Hati):</strong> Menghormati hak cipta, privasi, dan martabat orang lain; jujur terhadap sumber informasi.</li>
+                        <li><strong>Adab Dakwah dan Tabayyun (Keimanan):</strong> Menyampaikan pesan dengan hikmah dan bahasa santun, serta memeriksa kebenaran sebelum menyebarkan.</li>
+                        <li><strong>Kolaborasi dan Tanggung Jawab (Olah Raga):</strong> Menjalankan peran, saling membantu, dan menyelesaikan tugas tepat waktu.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- 3. Lembar Observasi & KKTP (TIK) -->
+            <div class="liquid-glass rounded-3xl p-5 sm:p-7 space-y-5 print-page-break">
+                <h4 class="text-base sm:text-lg font-extrabold text-slate-900 pb-3 border-b border-white/70">3. Lembar Observasi & Kriteria Ketercapaian Tujuan Pembelajaran (TIK)</h4>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 text-xs">
+                    <!-- Lembar Observasi Sikap -->
+                    <div class="space-y-1.5 print-avoid-break">
+                        <div class="font-bold text-slate-800">a. Lembar Observasi Sikap & Profil Lulusan (6 Pertemuan)</div>
+                        <table class="w-full text-left border-collapse bg-white/75 rounded-xl overflow-hidden">
+                            <thead>
+                                <tr class="bg-slate-800 text-white">
+                                    <th class="p-2 w-8">No</th>
+                                    <th class="p-2">Nama Murid</th>
+                                    <th class="p-2 text-center">Kreativitas</th>
+                                    <th class="p-2 text-center">Etika Digital</th>
+                                    <th class="p-2 text-center">Adab & Tabayyun</th>
+                                    <th class="p-2 text-center">Kolaborasi</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-200">
+                                <tr><td class="p-2">1</td><td class="p-2"></td><td class="p-2"></td><td class="p-2"></td><td class="p-2"></td><td class="p-2"></td></tr>
+                                <tr><td class="p-2">2</td><td class="p-2"></td><td class="p-2"></td><td class="p-2"></td><td class="p-2"></td><td class="p-2"></td></tr>
+                                <tr><td class="p-2">3</td><td class="p-2"></td><td class="p-2"></td><td class="p-2"></td><td class="p-2"></td><td class="p-2"></td></tr>
+                                <tr><td class="p-2">4</td><td class="p-2"></td><td class="p-2"></td><td class="p-2"></td><td class="p-2"></td><td class="p-2"></td></tr>
+                            </tbody>
+                        </table>
+                        <p class="text-[11px] text-slate-500">Keterangan Skor: Sangat Baik (SB), Baik (B), Cukup (C), Kurang (K).</p>
+                    </div>
+
+                    <!-- Lembar Observasi Diskusi -->
+                    <div class="space-y-1.5 print-avoid-break">
+                        <div class="font-bold text-slate-800">b. Lembar Observasi Diskusi & Kerja Kelompok</div>
+                        <table class="w-full text-left border-collapse bg-white/75 rounded-xl overflow-hidden">
+                            <thead>
+                                <tr class="bg-slate-800 text-white">
+                                    <th class="p-2 w-8">No</th>
+                                    <th class="p-2">Nama Murid</th>
+                                    <th class="p-2 text-center">Keaktifan</th>
+                                    <th class="p-2 text-center">Kontribusi</th>
+                                    <th class="p-2 text-center">Kerja Sama</th>
+                                    <th class="p-2 text-center">Tugas</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-200">
+                                <tr><td class="p-2">1</td><td class="p-2"></td><td class="p-2"></td><td class="p-2"></td><td class="p-2"></td><td class="p-2"></td></tr>
+                                <tr><td class="p-2">2</td><td class="p-2"></td><td class="p-2"></td><td class="p-2"></td><td class="p-2"></td><td class="p-2"></td></tr>
+                                <tr><td class="p-2">3</td><td class="p-2"></td><td class="p-2"></td><td class="p-2"></td><td class="p-2"></td><td class="p-2"></td></tr>
+                                <tr><td class="p-2">4</td><td class="p-2"></td><td class="p-2"></td><td class="p-2"></td><td class="p-2"></td><td class="p-2"></td></tr>
+                            </tbody>
+                        </table>
+                        <p class="text-[11px] text-slate-500">Keterangan Skor: 4 = Sangat Baik, 3 = Baik, 2 = Cukup, 1 = Kurang.</p>
+                    </div>
+                </div>
+
+                <!-- Lembar Verifikasi URL Diseminasi -->
+                <div class="space-y-1.5 text-xs print-avoid-break">
+                    <div class="font-bold text-slate-800">c. Lembar Verifikasi URL Diseminasi (Diisi Guru / Pembina Akun)</div>
+                    <table class="w-full text-left border-collapse bg-white/75 rounded-xl overflow-hidden">
+                        <thead>
+                            <tr class="bg-emerald-800 text-white">
+                                <th class="p-2 w-8">No</th>
+                                <th class="p-2">Kelompok</th>
+                                <th class="p-2">Kanal Terpilih</th>
+                                <th class="p-2 text-center">URL Aktif & Publik</th>
+                                <th class="p-2 text-center">Sesuai Rencana</th>
+                                <th class="p-2 text-center">Bukti & Dampak</th>
+                                <th class="p-2 text-center">Terunggah di Portal</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-200">
+                            <tr><td class="p-2">1</td><td class="p-2"></td><td class="p-2"></td><td class="p-2"></td><td class="p-2"></td><td class="p-2"></td><td class="p-2"></td></tr>
+                            <tr><td class="p-2">2</td><td class="p-2"></td><td class="p-2"></td><td class="p-2"></td><td class="p-2"></td><td class="p-2"></td><td class="p-2"></td></tr>
+                            <tr><td class="p-2">3</td><td class="p-2"></td><td class="p-2"></td><td class="p-2"></td><td class="p-2"></td><td class="p-2"></td><td class="p-2"></td></tr>
+                            <tr><td class="p-2">4</td><td class="p-2"></td><td class="p-2"></td><td class="p-2"></td><td class="p-2"></td><td class="p-2"></td><td class="p-2"></td></tr>
+                        </tbody>
+                    </table>
+                    <p class="text-[11px] text-slate-500">Isi dengan ✓ (ya) atau ✗ (belum) dan tuliskan catatan tindak lanjut bila perlu.</p>
+                </div>
+
+                <!-- Kriteria Ketercapaian Indikator Tujuan Pembelajaran (TIK) -->
+                <div class="space-y-2 text-xs print-avoid-break">
+                    <div class="font-bold text-slate-900 text-sm">Kriteria Ketercapaian Indikator Tujuan Pembelajaran (TIK) — Materi 2 & 3</div>
+                    <div class="overflow-x-auto custom-scrollbar rounded-2xl border border-white/80">
+                        <table class="w-full text-left border-collapse bg-white/75">
+                            <thead>
+                                <tr class="bg-slate-800 text-white">
+                                    <th class="p-2.5 w-44">Aspek / Kriteria</th>
+                                    <th class="p-2.5">Mulai Berkembang (0–60)</th>
+                                    <th class="p-2.5">Sedang Berkembang (61–70)</th>
+                                    <th class="p-2.5">Cakap / Baik (71–80)</th>
+                                    <th class="p-2.5">Mahir / Sangat Baik (81–100)</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-200">
+                                <tr>
+                                    <td class="p-2.5 font-bold">Indikator 1 (TP 2.1):<br>Menjelaskan konsep multimedia & kaidah komunikasi efektif</td>
+                                    <td class="p-2.5">Belum dapat menyebutkan elemen multimedia dan kaidah komunikasi.</td>
+                                    <td class="p-2.5">Dapat menyebutkan sebagian elemen dan kaidah namun penjelasan kurang tepat.</td>
+                                    <td class="p-2.5">Dapat menjelaskan elemen multimedia dan kaidah komunikasi efektif dengan tepat serta mengaitkannya dengan contoh konten.</td>
+                                    <td class="p-2.5">Dapat menjelaskan dan menganalisis konten secara kritis, mengusulkan perbaikan, dan menjelaskan alasannya berdasarkan kaidah komunikasi.</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-2.5 font-bold">Indikator 2 (TP 2.2):<br>Memproduksi video kampanye & poster pendukung</td>
+                                    <td class="p-2.5">Produk belum selesai atau tidak sesuai tema.</td>
+                                    <td class="p-2.5">Produk selesai namun pesan kurang jelas atau kualitas teknis kurang.</td>
+                                    <td class="p-2.5">Produk sesuai tema, pesan jelas, kreatif, dan memenuhi etika digital.</td>
+                                    <td class="p-2.5">Produk sangat kreatif, pesan kuat dan akurat, teknis rapi, etika terjaga, dan khas lokal.</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-2.5 font-bold">Indikator 3 (TP 3.1):<br>Menentukan kanal & strategi diseminasi sesuai audiens</td>
+                                    <td class="p-2.5">Belum dapat menentukan kanal atau audiens.</td>
+                                    <td class="p-2.5">Menentukan kanal namun alasan kurang berbasis data; strategi tidak lengkap.</td>
+                                    <td class="p-2.5">Menentukan kanal dan strategi (jadwal, caption, tagar, ajakan) sesuai audiens dengan alasan jelas.</td>
+                                    <td class="p-2.5">Menentukan kanal dan strategi berbasis data audiens, dengan indikator dan target terukur serta rencana moderasi.</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-2.5 font-bold">Indikator 4 (TP 3.2):<br>Mendiseminasikan konten & mempresentasikan hasil</td>
+                                    <td class="p-2.5">Konten belum diunggah atau URL tidak tersedia.</td>
+                                    <td class="p-2.5">Konten diunggah namun verifikasi etika/URL/bukti kurang lengkap; presentasi kurang sistematis.</td>
+                                    <td class="p-2.5">Konten diunggah dengan etika terjaga, URL aktif, dan presentasi jelas dengan data dampak.</td>
+                                    <td class="p-2.5">Diseminasi dan moderasi teladan, URL dan bukti lengkap, serta presentasi dan rekomendasi sangat kritis.</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-2.5 font-bold">Berkolaborasi dalam kelompok proyek</td>
+                                    <td class="p-2.5">Tidak berpartisipasi aktif.</td>
+                                    <td class="p-2.5">Berpartisipasi namun pasif.</td>
+                                    <td class="p-2.5">Berpartisipasi aktif sesuai peran.</td>
+                                    <td class="p-2.5">Sangat aktif, membantu anggota lain, dan menghasilkan karya kelompok berkualitas tinggi.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Refleksi Guru dan Murid (4P) -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs print-avoid-break">
+                    <div class="p-4 rounded-2xl bg-emerald-50/75 border border-emerald-200/80 space-y-1.5">
+                        <div class="font-extrabold text-emerald-950 text-sm">Refleksi Guru (Model 4P)</div>
+                        <ul class="list-disc list-inside space-y-1 text-slate-800">
+                            <li>Apakah strategi INTROFLEX Terpadu dengan PjBL efektif membantu peserta didik memahami konsep multimedia dan menghasilkan karya berkualitas?</li>
+                            <li>Apa yang dapat saya lakukan untuk meningkatkan efektivitas pembelajaran pada pertemuan berikutnya?</li>
+                            <li>Apakah seluruh kelompok dapat memproduksi dan mendiseminasikan konten dengan etika digital yang terjaga?</li>
+                            <li>Bagaimana membantu peserta didik yang kesulitan secara teknis maupun kolaborasi?</li>
+                            <li>Apakah integrasi nilai Islam (QS. An-Nahl: 125 & hadits) menyentuh dimensi Olah Hati peserta didik?</li>
+                            <li>Apakah kolaborasi dengan pembina akun sekolah/ROHIS berjalan lancar pada alur persetujuan unggah?</li>
+                        </ul>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-sky-50/75 border border-sky-200/80 space-y-1.5">
+                        <div class="font-extrabold text-sky-950 text-sm">Refleksi Murid (Perasaan, Peristiwa, Pembelajaran, Penerapan)</div>
+                        <ul class="list-disc list-inside space-y-1 text-slate-800">
+                            <li>Bagaimana perasaanmu selama membuat dan menyebarkan video kampanye ini?</li>
+                            <li>Peristiwa atau momen apa yang paling berkesan selama enam pertemuan ini?</li>
+                            <li>Pembelajaran atau keterampilan baru apa yang kamu peroleh dan paling berguna ke depan?</li>
+                            <li>Bagaimana kamu akan menerapkan keterampilan dan etika bermedia ini dalam kehidupan sehari-hari?</li>
+                            <li>Komitmen apa yang ingin kamu ambil sebagai pelajar Muslim dalam menyampaikan kebaikan secara santun dan benar di ruang digital?</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================================= -->
+        <!-- SECTION 4: LAMPIRAN LKPD 1 - 7                                            -->
+        <!-- ========================================================================= -->
+        <section id="sec-lkpd" class="rpm-section hidden space-y-5">
+            <!-- Sub-filter LKPD (No-print) -->
+            <div class="liquid-glass rounded-3xl p-4 flex flex-wrap items-center justify-between gap-3 no-print">
+                <div class="flex flex-wrap gap-1.5" id="lkpdPills">
+                    <button onclick="filterLKPD('ALL')" id="lbtn-ALL" class="l-pill px-3 py-2 rounded-xl text-xs font-bold transition cursor-pointer">Semua (1–7)</button>
+                    <button onclick="filterLKPD(1)" id="lbtn-1" class="l-pill px-3 py-2 rounded-xl text-xs font-bold transition cursor-pointer">LKPD 1</button>
+                    <button onclick="filterLKPD(2)" id="lbtn-2" class="l-pill px-3 py-2 rounded-xl text-xs font-bold transition cursor-pointer">LKPD 2</button>
+                    <button onclick="filterLKPD(3)" id="lbtn-3" class="l-pill px-3 py-2 rounded-xl text-xs font-bold transition cursor-pointer">LKPD 3</button>
+                    <button onclick="filterLKPD(4)" id="lbtn-4" class="l-pill px-3 py-2 rounded-xl text-xs font-bold transition cursor-pointer">LKPD 4</button>
+                    <button onclick="filterLKPD(5)" id="lbtn-5" class="l-pill px-3 py-2 rounded-xl text-xs font-bold transition cursor-pointer">LKPD 5</button>
+                    <button onclick="filterLKPD(6)" id="lbtn-6" class="l-pill px-3 py-2 rounded-xl text-xs font-bold transition cursor-pointer">LKPD 6</button>
+                    <button onclick="filterLKPD(7)" id="lbtn-7" class="l-pill px-3 py-2 rounded-xl text-xs font-bold transition cursor-pointer">Lampiran 7 (Karya & URL)</button>
+                </div>
+                <button onclick="executePrint('lkpd')" class="px-3.5 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold shadow-sm transition cursor-pointer">
+                    <i class="fa-solid fa-print mr-1.5"></i> Cetak LKPD Terpilih
+                </button>
+            </div>
+
+            <div id="lkpdContainer" class="space-y-6">
+                <!-- Rendered via JS -->
+            </div>
+        </section>
+
+        <!-- ==================== LEMBAR PENGESAHAN FORMAL (SELALU TAMPIL DI BAWAH & CETAK) ==================== -->
+        <section id="sec-pengesahan" class="liquid-glass rounded-3xl p-5 sm:p-6 print-avoid-break">
+            <div class="flex items-center gap-2.5 mb-4 pb-2.5 border-b border-white/60">
+                <div class="w-8 h-8 rounded-xl bg-emerald-500/15 text-emerald-700 flex items-center justify-center">
+                    <i class="fa-solid fa-file-signature text-base"></i>
+                </div>
+                <h3 class="text-base font-extrabold text-slate-900">Lembar Pengesahan Rencana Pembelajaran Mendalam</h3>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 text-xs sm:text-sm">
+                <div class="p-4 rounded-2xl bg-white/60 border border-white/85">
+                    <p class="text-slate-500 text-xs mb-1">Mengetahui,</p>
+                    <p class="font-semibold text-slate-800">Kepala SMA Islam Terpadu Al Ishlah Gorontalo</p>
+                    <div class="h-14"></div>
+                    <p class="font-bold text-slate-900 underline decoration-emerald-500/50 underline-offset-4">Herlis Setiawan Karim</p>
+                    <p class="text-xs text-slate-500 mt-1">NIP/NIY. ..................................................</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-white/60 border border-white/85">
+                    <p class="text-slate-500 text-xs mb-1">Gorontalo, Juli 2026</p>
+                    <p class="font-semibold text-slate-800">Penyusun / Guru Mata Pelajaran</p>
+                    <div class="h-14"></div>
+                    <p class="font-bold text-slate-900 underline decoration-emerald-500/50 underline-offset-4">Rahmat Djafar, S.Pd., Gr.</p>
+                    <p class="text-xs text-slate-500 mt-1">NIP/NIY. ..................................................</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="px-4 sm:px-6 pb-6 pt-2 mt-4 no-print">
+        <div class="max-w-7xl mx-auto liquid-glass rounded-2xl px-5 py-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-600">
+            <div class="flex items-center gap-2 font-medium">
+                <img src="https://iili.io/CewognV.png" alt="Logo" class="w-6 h-6 object-contain" onerror="this.style.display='none'">
+                <span>&copy; 2026 SMA Islam Terpadu Al Ishlah Gorontalo • RPM Literasi Digital (INTROFLEX & PjBL)</span>
+            </div>
+            <div>
+                Fase E / Kelas X • Semester 1 (Gasal) • TA 2026/2027
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== MODAL 1: PROFIL GURU PENYUSUN (FOTO FULL KIRI, TEKS KANAN) ==================== -->
+    <div id="modalProfil" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/45 backdrop-blur-md transition-opacity no-print">
+        <div class="liquid-glass-modal rounded-3xl max-w-3xl w-full max-h-[90vh] overflow-y-auto custom-scrollbar transform transition-all relative">
+            <button onclick="closeModal('modalProfil')" class="absolute top-4 right-4 z-20 w-9 h-9 rounded-full bg-white/80 hover:bg-white border border-white text-slate-700 flex items-center justify-center shadow-sm transition cursor-pointer" title="Tutup">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="flex flex-col md:flex-row items-stretch">
+                <!-- Sisi Kiri: Foto Profil Full Tanpa Terpotong -->
+                <div class="md:w-5/12 bg-gradient-to-br from-emerald-600/20 via-teal-500/15 to-cyan-500/20 p-5 sm:p-6 flex items-center justify-center border-b md:border-b-0 md:border-r border-white/60">
+                    <div class="w-full flex items-center justify-center rounded-2xl bg-white/55 p-2 border border-white/85 shadow-md">
+                        <img 
+                            src="https://iili.io/of4TfLB.png" 
+                            alt="Foto Profil Rahmat Djafar, S.Pd., Gr." 
+                            class="w-full h-auto max-h-[380px] md:max-h-[440px] object-contain rounded-xl"
+                            onerror="this.onerror=null; this.src='https://placehold.co/320x420/059669/ffffff?text=Rahmat+Djafar';"
+                        >
+                    </div>
+                </div>
+
+                <!-- Sisi Kanan: Informasi Teks Profil Penyusun -->
+                <div class="md:w-7/12 p-6 sm:p-7 flex flex-col justify-between text-left">
+                    <div>
+                        <div class="inline-flex items-center gap-2 bg-emerald-500/15 border border-emerald-500/25 px-3 py-1 rounded-full text-emerald-800 text-xs font-bold mb-3">
+                            <i class="fa-solid fa-id-card"></i> Profil Guru Penyusun
+                        </div>
+
+                        <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900 leading-tight pr-8">
+                            Rahmat Djafar, S.Pd., Gr.
+                        </h3>
+                        <p class="text-sm font-semibold text-emerald-700 mt-1">
+                            Guru Mata Pelajaran Informatika / Koding & Kecerdasan Artifisial
+                        </p>
+
+                        <div class="mt-5 space-y-3 bg-white/70 rounded-2xl p-4 border border-white/90 shadow-inner text-xs sm:text-sm">
+                            <div class="flex items-start gap-3">
+                                <i class="fa-solid fa-school text-emerald-600 mt-1 w-4 text-center flex-shrink-0"></i>
+                                <div>
+                                    <div class="text-slate-400 text-[11px] uppercase tracking-wider font-semibold">Satuan Pendidikan</div>
+                                    <div class="font-semibold text-slate-800">SMA Islam Terpadu Al Ishlah Gorontalo</div>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <i class="fa-solid fa-chalkboard-user text-emerald-600 mt-1 w-4 text-center flex-shrink-0"></i>
+                                <div>
+                                    <div class="text-slate-400 text-[11px] uppercase tracking-wider font-semibold">Jenjang / Fase Ampuan</div>
+                                    <div class="font-semibold text-slate-800">Fase E (Kelas X) • Semester 1 (Gasal)</div>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <i class="fa-solid fa-calendar-check text-emerald-600 mt-1 w-4 text-center flex-shrink-0"></i>
+                                <div>
+                                    <div class="text-slate-400 text-[11px] uppercase tracking-wider font-semibold">Tahun Pelajaran</div>
+                                    <div class="font-semibold text-slate-800">2026 / 2027</div>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <i class="fa-solid fa-award text-emerald-600 mt-1 w-4 text-center flex-shrink-0"></i>
+                                <div>
+                                    <div class="text-slate-400 text-[11px] uppercase tracking-wider font-semibold">Pendekatan Pembelajaran</div>
+                                    <div class="font-semibold text-slate-800">Pembelajaran Mendalam (Deep Learning) • INTROFLEX Terpadu (JSIT) & PjBL</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-6 flex justify-end">
+                        <button onclick="closeModal('modalProfil')" class="w-full sm:w-auto px-6 py-2.5 rounded-2xl bg-slate-900/90 hover:bg-slate-900 text-white text-sm font-semibold shadow-md transition cursor-pointer">
+                            Tutup Profil
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL 2: PUSAT CETAK DOKUMEN PROFESIONAL ==================== -->
+    <div id="modalPrint" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/45 backdrop-blur-md no-print">
+        <div class="liquid-glass-modal rounded-3xl max-w-xl w-full overflow-hidden">
+            <div class="px-6 py-4 bg-gradient-to-r from-emerald-700 to-teal-700 text-white flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <i class="fa-solid fa-print text-amber-300 text-lg"></i>
+                    <div>
+                        <h3 class="font-bold text-base sm:text-lg">Cetak Dokumen RPM Profesional</h3>
+                        <p class="text-[11px] text-emerald-100">Otomatis dilengkapi Kop Surat Resmi SMAIT Al Ishlah & Lembar Pengesahan</p>
+                    </div>
+                </div>
+                <button onclick="closeModal('modalPrint')" class="w-8 h-8 rounded-full bg-white/20 hover:bg-white/35 text-white flex items-center justify-center transition cursor-pointer">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="p-6 space-y-3 text-sm">
+                <p class="text-xs text-slate-600 mb-2">Pilih bagian dokumen yang ingin Anda cetak atau simpan sebagai PDF (Ukuran Kertas A4):</p>
+
+                <button onclick="executePrint('all')" class="w-full text-left p-4 rounded-2xl bg-white/80 hover:bg-emerald-50 border border-emerald-200/80 transition flex items-center justify-between gap-3 cursor-pointer group shadow-xs">
+                    <div class="flex items-center gap-3.5">
+                        <div class="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center flex-shrink-0">
+                            <i class="fa-solid fa-book"></i>
+                        </div>
+                        <div>
+                            <div class="font-bold text-slate-900 group-hover:text-emerald-800">1. Cetak Dokumen RPM Lengkap</div>
+                            <div class="text-xs text-slate-600">Mencetak seluruh bagian: Identifikasi, Desain, Pertemuan 1–6, Asesmen, Rubrik, & LKPD 1–7.</div>
+                        </div>
+                    </div>
+                    <i class="fa-solid fa-arrow-right text-slate-400 group-hover:text-emerald-600"></i>
+                </button>
+
+                <button onclick="executePrint('modul')" class="w-full text-left p-4 rounded-2xl bg-white/80 hover:bg-sky-50 border border-sky-200/80 transition flex items-center justify-between gap-3 cursor-pointer group shadow-xs">
+                    <div class="flex items-center gap-3.5">
+                        <div class="w-10 h-10 rounded-xl bg-sky-600 text-white flex items-center justify-center flex-shrink-0">
+                            <i class="fa-solid fa-file-contract"></i>
+                        </div>
+                        <div>
+                            <div class="font-bold text-slate-900 group-hover:text-sky-800">2. Cetak Modul Inti Guru (Tanpa LKPD)</div>
+                            <div class="text-xs text-slate-600">Mencetak Identifikasi, Desain Pembelajaran, Langkah Pertemuan 1–6, serta Instrumen Asesmen.</div>
+                        </div>
+                    </div>
+                    <i class="fa-solid fa-arrow-right text-slate-400 group-hover:text-sky-600"></i>
+                </button>
+
+                <button onclick="executePrint('lkpd')" class="w-full text-left p-4 rounded-2xl bg-white/80 hover:bg-amber-50 border border-amber-200/80 transition flex items-center justify-between gap-3 cursor-pointer group shadow-xs">
+                    <div class="flex items-center gap-3.5">
+                        <div class="w-10 h-10 rounded-xl bg-amber-600 text-white flex items-center justify-center flex-shrink-0">
+                            <i class="fa-solid fa-copy"></i>
+                        </div>
+                        <div>
+                            <div class="font-bold text-slate-900 group-hover:text-amber-800">3. Cetak Bundel LKPD Siswa (Lampiran 1–7)</div>
+                            <div class="text-xs text-slate-600">Mencetak seluruh Lembar Kerja Peserta Didik (LKPD 1–6) & Lembar Pengumpulan Karya (Lampiran 7).</div>
+                        </div>
+                    </div>
+                    <i class="fa-solid fa-arrow-right text-slate-400 group-hover:text-amber-600"></i>
+                </button>
+
+                <button onclick="executePrint('current')" class="w-full text-left p-4 rounded-2xl bg-white/80 hover:bg-slate-100 border border-slate-200/80 transition flex items-center justify-between gap-3 cursor-pointer group shadow-xs">
+                    <div class="flex items-center gap-3.5">
+                        <div class="w-10 h-10 rounded-xl bg-slate-700 text-white flex items-center justify-center flex-shrink-0">
+                            <i class="fa-solid fa-window-maximize"></i>
+                        </div>
+                        <div>
+                            <div class="font-bold text-slate-900">4. Cetak Tab Aktif Saat Ini</div>
+                            <div class="text-xs text-slate-600">Hanya mencetak bagian yang sedang Anda buka di layar sekarang.</div>
+                        </div>
+                    </div>
+                    <i class="fa-solid fa-arrow-right text-slate-400 group-hover:text-slate-800"></i>
+                </button>
+            </div>
+
+            <div class="px-6 py-3.5 bg-white/60 border-t border-white/80 text-right">
+                <button onclick="closeModal('modalPrint')" class="px-5 py-2 rounded-xl bg-slate-900 text-white text-xs sm:text-sm font-semibold hover:bg-slate-800 transition cursor-pointer">
+                    Batal
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== JAVASCRIPT DATA & INTERACTIVE LOGIC ==================== -->
+    <script>
+        // Data Lengkap Pengalaman Belajar Pertemuan 1 - 6
+        const pertemuanData = [
+            {
+                no: 1,
+                judul: "Pertemuan 1: Konsep Multimedia dan Kaidah Komunikasi Efektif dalam Konten Digital",
+                tp: "TP 2.1 (2 x 40 menit)",
+                materi: "Materi 2 — Konsep Multimedia & Komunikasi Efektif",
+                awal: [
+                    "Guru memberi salam, menyapa peserta didik dengan hangat, menanyakan kabar, dan mengambil presensi.",
+                    "Peserta didik dan guru berdoa bersama, dilanjutkan murojaah hafalan Qur’an sesuai jadwal kelas.",
+                    "Guru melakukan apersepsi: “Berapa lama kamu menonton video pendek setiap hari? Konten apa yang terakhir kamu bagikan, dan mengapa?”",
+                    "Guru melaksanakan asesmen diagnostik berupa kuis singkat (jenis media digital, kebiasaan bermedia sosial, dan pengalaman membuat konten) untuk memetakan kesiapan peserta didik.",
+                    "Guru menyampaikan topik, tujuan pembelajaran, gambaran proyek akhir (video kampanye literasi digital, URL diseminasi di media sosial yang dipilih, dan pengumpulan karya di Portal Karya Siswa), serta asesmen yang akan dilakukan.",
+                    "Guru membagi peserta didik ke dalam kelompok proyek heterogen (4–5 orang per kelompok) yang tetap hingga Pertemuan 6."
+                ],
+                memahami: [
+                    {
+                        tahap: "1. Telaah — “Sadari Masalahnya, Telaah Konsepnya” (Pengetahuan Esensial)",
+                        guru: "INTROFLEX — Individualisasi: Menayangkan tiga contoh konten kampanye literasi digital di papan interaktif digital (poster, infografis, dan video pendek). Memantik: “Elemen apa yang membuat pesan itu sampai kepadamu? Apa yang membuatmu berhenti menggulir layar?”",
+                        murid: "Mengamati contoh konten, mencatat kesan awal, dan menyampaikan dugaan tentang elemen yang membuat konten efektif (Olah Rasa: rasa ingin tahu)."
+                    },
+                    {
+                        tahap: "2. Eksplorasi — “Cari Tahu, Buktikan Sendiri” (Pengetahuan Aplikatif)",
+                        guru: "INTROFLEX — Interaksi & Observasi: Memperkenalkan konsep multimedia (teks, gambar, audio, video) serta kaidah komunikasi efektif (tujuan jelas, kenali audiens, satu pesan utama, ringkas, visual terbaca & berkontras, bahasa santun, ajakan bertindak). Membagikan LKPD 1 dan mengajak peserta didik mengikuti kuis interaktif HTML di papan interaktif digital.",
+                        murid: "Olah Pikir menganalisis setiap contoh konten secara berkelompok menggunakan LKPD 1, memberi penilaian awal berdasarkan daftar kaidah komunikasi efektif, dan menuliskan usulan perbaikan."
+                    },
+                    {
+                        tahap: "3. Rumuskan — “Simpulkan Konsepnya” (Pengetahuan Nilai dan Karakter)",
+                        guru: "INTROFLEX — Observasi: Membimbing kelompok merumuskan daftar periksa (checklist) kaidah komunikasi efektif serta meluruskan miskonsepsi (“makin banyak teks dan efek makin bagus” atau “viral berarti berhasil”).",
+                        murid: "Menyusun checklist 5–7 poin kaidah komunikasi efektif dengan bahasa sendiri dan menyimpulkan bahwa kekuatan konten terletak pada keselarasan elemen multimedia dengan pesan dan audiens."
+                    }
+                ],
+                aplikasi: [
+                    "<strong>4. Presentasikan — “Ayo Bagikan Temuanmu dengan Gembira”:</strong> Perwakilan 1–2 kelompok memaparkan hasil analisis dan checklist; kelompok lain menanggapi dengan santun (melatih adab berkomentar).",
+                    "<strong>5. Aplikasikan — “Uji Kemampuanmu”:</strong><br>• <em>Tingkat 1 (Mengidentifikasi):</em> Menyebutkan elemen multimedia dan fungsinya pada sebuah contoh konten.<br>• <em>Tingkat 2 (Menganalisis):</em> Menilai sebuah konten menggunakan checklist dan mengusulkan perbaikan.<br>• <em>Tingkat 3 (Menerapkan):</em> Memilih tema kampanye kelompok (hoaks dan tabayyun, jejak digital, perundungan siber, privasi dan keamanan akun, atau kearifan lokal Gorontalo seperti <em>huyula</em> di ruang digital), lalu menulis pesan inti satu kalimat dan audiens sasaran.",
+                    "<strong>6. Duniawi — “Apa Manfaatnya Buatmu?”:</strong> Guru (INTROFLEX — Interaksi) memandu diskusi keterkaitan keterampilan konten dengan studi, organisasi, dan profesi masa depan (jurnalistik, pemasaran digital UMKM Gorontalo). Peserta didik berpikir kritis mengaitkannya dengan peluang karier (Olah Hati)."
+                ],
+                ukhrowi: "Guru (INTROFLEX — Refleksi) membacakan QS. An-Nahl: 125 tentang berdakwah “dengan hikmah dan pelajaran yang baik” dan mengajak peserta didik menemukan hikmahnya: konten yang santun dan menarik adalah wujud dakwah digital yang bijak. Peserta didik menuliskan refleksi singkat dalam jurnal pribadi tentang niat dan pesan kebaikan yang ingin disampaikan.",
+                penutup: [
+                    "Refleksi Pembelajaran: peserta didik menyampaikan poin penting yang dipelajari dengan metode 4P secara lisan.",
+                    "Evaluasi Pembelajaran: guru melakukan evaluasi proses melalui observasi unjuk kerja kelompok dan LKPD.",
+                    "Guru menyampaikan gambaran kegiatan pertemuan berikutnya: pra-produksi, yaitu menyusun naskah dan storyboard video kampanye.",
+                    "Guru menutup pembelajaran dengan hamdalah dan salam."
+                ]
+            },
+            {
+                no: 2,
+                judul: "Pertemuan 2: Pra-Produksi: Perencanaan, Naskah, dan Storyboard Video Kampanye",
+                tp: "TP 2.2 (2 x 40 menit)",
+                materi: "Materi 2 — Pra-Produksi & Verifikasi Fakta",
+                awal: [
+                    "Guru memberi salam, menyapa peserta didik dengan hangat, menanyakan kabar, dan mengambil presensi.",
+                    "Peserta didik dan guru berdoa bersama, dilanjutkan murojaah hafalan Qur’an sesuai jadwal kelas.",
+                    "Guru melakukan apersepsi dengan mengaitkan checklist kaidah komunikasi efektif Pertemuan 1 dengan pertanyaan: “Bagaimana mengubah satu pesan inti menjadi video 60–90 detik?”",
+                    "Guru menyampaikan tujuan pembelajaran pertemuan kedua dan meminta kelompok melanjutkan tema serta pesan inti yang telah dipilih."
+                ],
+                memahami: [
+                    {
+                        tahap: "1. Telaah — “Sadari Masalahnya, Telaah Konsepnya” (Pengetahuan Esensial)",
+                        guru: "INTROFLEX — Individualisasi: Menampilkan contoh naskah 60 detik berpola Hook–Isi–Ajakan dan contoh storyboard sederhana di papan interaktif digital. Memantik: “Bagaimana pesan yang benar, ringkas, dan santun dapat dirancang sebelum kamera dinyalakan?”",
+                        murid: "Mengamati contoh dan menyampaikan dugaan awal tentang bagian paling penting dalam perencanaan video."
+                    },
+                    {
+                        tahap: "2. Eksplorasi — “Cari Tahu, Buktikan Sendiri” (Pengetahuan Aplikatif)",
+                        guru: "INTROFLEX — Interaksi & Observasi: Memperkenalkan tahap produksi (pra-produksi, produksi, pasca-produksi), struktur naskah (hook 5–10 detik, 2–3 poin isi, penutup & ajakan), storyboard & shot list, prinsip visual dan audio, serta etika produksi (sumber fakta, izin tampil, perlindungan data pribadi, hak cipta). Membagikan LKPD 2.",
+                        murid: "Olah Pikir menyusun naskah dan storyboard minimal 6 panel secara kolaboratif, membagi peran tim (penulis naskah, sutradara, pemeran/narator, juru kamera, penyunting, desainer poster, penanggung jawab fakta & etika), serta memverifikasi setiap fakta dengan minimal dua sumber kredibel."
+                    },
+                    {
+                        tahap: "3. Rumuskan — “Simpulkan Konsepnya” (Pengetahuan Nilai dan Karakter)",
+                        guru: "INTROFLEX — Observasi: Membimbing kelompok merumuskan “resep video kampanye efektif” dan daftar risiko etika yang harus dihindari.",
+                        murid: "Menuliskan resep video kampanye dan daftar risiko etika dengan bahasa sendiri."
+                    }
+                ],
+                aplikasi: [
+                    "<strong>4. Presentasikan — “Ayo Bagikan Temuanmu dengan Gembira”:</strong> Setiap kelompok melakukan pitching 2 menit (ide, pesan inti, audiens, dan garis besar storyboard); kelompok lain dan guru memberi umpan balik “dua bintang dan satu harapan”.",
+                    "<strong>5. Aplikasikan — “Uji Kemampuanmu”:</strong><br>• <em>Tingkat 1 (Melengkapi):</em> Menyelesaikan naskah dengan durasi tiap bagian.<br>• <em>Tingkat 2 (Merancang):</em> Menyempurnakan storyboard berdasarkan umpan balik.<br>• <em>Tingkat 3 (Merencanakan):</em> Menyusun jadwal produksi dan checklist etika produksi (izin tampil dan lokasi pengambilan gambar).",
+                    "<strong>6. Duniawi — “Apa Manfaatnya Buatmu?”:</strong> Guru memandu diskusi bagaimana perencanaan matang menghemat waktu dan biaya produksi konten bagi UMKM atau organisasi. Peserta didik mengaitkan perencanaan dengan efisiensi kerja tim (Olah Hati)."
+                ],
+                ukhrowi: "Guru (INTROFLEX — Refleksi) mengajak peserta didik menghayati amanah menyampaikan informasi dan perintah tabayyun sebelum menyebarkan berita (QS. Al-Hujurat: 6). Peserta didik menuliskan komitmen kelompok untuk memeriksa kebenaran informasi sebelum dimuat dalam video.",
+                penutup: [
+                    "Refleksi Pembelajaran: peserta didik menyampaikan poin penting yang dipelajari dengan metode 4P secara lisan.",
+                    "Evaluasi Pembelajaran: guru melakukan evaluasi proses melalui observasi unjuk kerja kelompok dan LKPD.",
+                    "Guru menyampaikan gambaran kegiatan pertemuan berikutnya: produksi dan pasca-produksi (merekam, menyunting, dan membuat poster).",
+                    "Guru menutup pembelajaran dengan hamdalah dan salam."
+                ]
+            },
+            {
+                no: 3,
+                judul: "Pertemuan 3: Produksi dan Pasca-Produksi: Merekam, Menyunting, dan Mengumpulkan Karya ke Portal",
+                tp: "TP 2.2 (2 x 40 menit)",
+                materi: "Materi 2 — Produksi, Pasca-Produksi & Pengumpulan Karya",
+                awal: [
+                    "Guru memberi salam, menyapa peserta didik dengan hangat, menanyakan kabar, dan mengambil presensi.",
+                    "Peserta didik dan guru berdoa bersama, dilanjutkan murojaah hafalan Qur’an sesuai jadwal kelas.",
+                    "Guru melakukan apersepsi dengan meminta kelompok menunjukkan naskah dan storyboard hasil revisi.",
+                    "Guru menyampaikan tujuan pembelajaran dan alur kerja: perekaman di kelas/lingkungan sekolah dilanjutkan sebagai tugas terstruktur di luar jam pelajaran (maksimal 5 hari) dengan titik pantau (checkpoint) guru."
+                ],
+                memahami: [
+                    {
+                        tahap: "1. Telaah — “Sadari Masalahnya, Telaah Konsepnya” (Pengetahuan Esensial)",
+                        guru: "INTROFLEX — Individualisasi: Menampilkan perbandingan dua versi cuplikan (sebelum dan sesudah penyuntingan) di papan interaktif digital. Memantik: “Apa yang berubah? Mengapa versi kedua lebih efektif menyampaikan pesan?”",
+                        murid: "Mengamati perbedaan dan menyampaikan dugaan tentang teknik yang digunakan."
+                    },
+                    {
+                        tahap: "2. Eksplorasi — “Cari Tahu, Buktikan Sendiri” (Pengetahuan Aplikatif)",
+                        guru: "INTROFLEX — Interaksi & Observasi: Mendemonstrasikan teknik dasar perekaman (stabil, pencahayaan, framing vertikal 9:16, audio bersih), penyuntingan (memotong, menyusun urutan, subtitle, narasi, musik berlisensi, transisi, ekspor), serta pembuatan poster/thumbnail di Canva. Membagikan LKPD 3.",
+                        murid: "Olah Raga & Olah Pikir: merekam sebagian bidikan, menyunting draf video 60–90 detik, membuat poster/thumbnail, serta melakukan penilaian sejawat (peer review) antarkelompok menggunakan rubrik dan menyusun tiga perbaikan prioritas."
+                    },
+                    {
+                        tahap: "3. Rumuskan — “Simpulkan Konsepnya” (Pengetahuan Nilai dan Karakter)",
+                        guru: "INTROFLEX — Observasi: Membimbing kelompok merumuskan prinsip produksi konten edukatif yang kreatif dan bertanggung jawab (pesan jelas, visual & audio mendukung, sumber & izin lengkap).",
+                        murid: "Menuliskan tiga pelajaran utama dari proses produksi dan perbaikan yang akan dilakukan."
+                    }
+                ],
+                aplikasi: [
+                    "<strong>4. Presentasikan — “Ayo Bagikan Temuanmu dengan Gembira”:</strong> Galeri Karya: setiap kelompok menayangkan cuplikan draf video dan poster; kelompok lain memberi umpan balik santun.",
+                    "<strong>5. Aplikasikan — “Uji Kemampuanmu”:</strong><br>• <em>Tingkat 1 (Memproduksi):</em> Menyelesaikan draf video sesuai naskah dan storyboard.<br>• <em>Tingkat 2 (Mencipta):</em> Menyelesaikan poster/thumbnail pendukung (disiapkan juga untuk mading/buletin sekolah).<br>• <em>Tingkat 3 (Menyerahkan):</em> Mengunggah video final versi 1, poster, naskah, dan storyboard ke Portal Karya Siswa.",
+                    "<strong>6. Duniawi — “Apa Manfaatnya Buatmu?”:</strong> Guru memandu diskusi bagaimana keterampilan produksi multimedia membuka peluang kewirausahaan dan kontribusi kepada masyarakat. Peserta didik mengaitkannya dengan peluang ekonomi kreatif dan pengabdian sosial (Olah Hati)."
+                ],
+                ukhrowi: "Guru (INTROFLEX — Refleksi) mengajak peserta didik merenungkan bahwa karya yang dibuat dengan itqan (teliti dan sungguh-sungguh) dan niat baik bernilai ibadah. Peserta didik menuliskan refleksi singkat tentang niat dan ketekunan selama proses produksi.",
+                penutup: [
+                    "Refleksi Pembelajaran dengan metode 4P.",
+                    "Evaluasi Sumatif Materi 2: kuis TP 2.1 (Soal 1–4, sekitar 15 menit) dan penilaian portofolio produk (video dan poster) menggunakan rubrik.",
+                    "Guru menyampaikan gambaran materi pertemuan berikutnya: analisis audiens, pemilihan kanal, dan strategi diseminasi.",
+                    "Guru menutup pembelajaran dengan hamdalah dan salam."
+                ]
+            },
+            {
+                no: 4,
+                judul: "Pertemuan 4: Analisis Audiens, Pemilihan Kanal, dan Strategi Diseminasi",
+                tp: "TP 3.1 (2 x 40 menit)",
+                materi: "Materi 3 — Analisis Audiens & Rencana Diseminasi",
+                awal: [
+                    "Guru memberi salam, menyapa peserta didik dengan hangat, menanyakan kabar, dan mengambil presensi.",
+                    "Peserta didik dan guru berdoa bersama, dilanjutkan murojaah hafalan Qur’an sesuai jadwal kelas.",
+                    "Guru melakukan apersepsi: “Videomu sudah jadi. Siapa yang akan menontonnya, dan di mana mereka paling mudah menemukannya?”",
+                    "Guru membacakan hadits “sampaikanlah dariku walau satu ayat” (HR. Bukhari) sebagai pengantar bahwa karya baik perlu disampaikan dengan cara yang tepat.",
+                    "Guru menyampaikan tujuan pembelajaran Materi 3 dan kebijakan diseminasi: konten diunggah melalui akun media sosial sekolah/ROHIS dengan pendampingan pembina akun."
+                ],
+                memahami: [
+                    {
+                        tahap: "1. Telaah — “Sadari Masalahnya, Telaah Konsepnya” (Pengetahuan Esensial)",
+                        guru: "INTROFLEX — Individualisasi: Menyajikan kasus ilustrasi video yang sama diunggah pada kanal dan jam berbeda menghasilkan jangkauan berbeda. Memantik: “Bagaimana menentukan kanal yang tepat, dan apa risiko ketika konten menjadi publik?”",
+                        murid: "Menyampaikan dugaan faktor yang memengaruhi keberhasilan penyebaran konten."
+                    },
+                    {
+                        tahap: "2. Eksplorasi — “Cari Tahu, Buktikan Sendiri” (Pengetahuan Aplikatif)",
+                        guru: "INTROFLEX — Interaksi & Observasi: Memperkenalkan profil audiens, karakteristik kanal (Instagram, TikTok, YouTube Shorts, Facebook), dan unsur strategi diseminasi (waktu unggah, caption, tagar, kolaborasi, moderasi komentar, indikator). Memandu polling mini (Google Forms) dan membagikan LKPD 4.",
+                        murid: "Olah Pikir menganalisis hasil polling untuk menentukan profil audiens, mengisi matriks pemilihan kanal (kesesuaian audiens, format, jangkauan, keamanan akun, kemudahan moderasi), lalu menetapkan satu kanal utama."
+                    },
+                    {
+                        tahap: "3. Rumuskan — “Simpulkan Konsepnya” (Pengetahuan Nilai dan Karakter)",
+                        guru: "INTROFLEX — Observasi: Membimbing kelompok merumuskan prinsip memilih kanal: sesuai audiens, sesuai format, aman, santun, dan terukur.",
+                        murid: "Menyimpulkan alasan pemilihan kanal berdasarkan data, bukan sekadar kebiasaan pribadi."
+                    }
+                ],
+                aplikasi: [
+                    "<strong>4. Presentasikan — “Ayo Bagikan Temuanmu dengan Gembira”:</strong> Setiap kelompok mempresentasikan rencana diseminasi selama 2 menit; kelompok lain memberi masukan tentang ketepatan kanal dan strategi.",
+                    "<strong>5. Aplikasikan — “Uji Kemampuanmu”:</strong><br>• <em>Tingkat 1 (Mengidentifikasi):</em> Menuliskan profil audiens sasaran.<br>• <em>Tingkat 2 (Menganalisis):</em> Mengisi matriks pemilihan kanal dan menjelaskan alasan memilih kanal utama.<br>• <em>Tingkat 3 (Merencanakan):</em> Menyusun rencana diseminasi lengkap (kanal, jadwal, caption, tagar, ajakan bertindak, indikator, dan rencana moderasi komentar).",
+                    "<strong>6. Duniawi — “Apa Manfaatnya Buatmu?”:</strong> Guru memandu diskusi bagaimana pemilihan kanal tepat membantu UMKM, organisasi, atau lembaga menjangkau masyarakat secara efisien. Peserta didik mengaitkannya dengan pemasaran digital dan kampanye sosial (Olah Hati)."
+                ],
+                ukhrowi: "Guru (INTROFLEX — Refleksi) mengajak peserta didik menjaga niat: menyebarkan kebaikan karena Allah, bukan semata-mata mengejar jumlah suka atau pengikut. Peserta didik menuliskan komitmen niat dan adab dalam menyebarkan konten kebaikan.",
+                penutup: [
+                    "Refleksi Pembelajaran: peserta didik menyampaikan poin penting yang dipelajari dengan metode 4P secara lisan.",
+                    "Evaluasi Pembelajaran: guru melakukan evaluasi proses melalui observasi unjuk kerja kelompok dan LKPD.",
+                    "Guru menyampaikan gambaran kegiatan pertemuan berikutnya: etika digital dan pelaksanaan unggah (diseminasi) melalui kanal sekolah/ROHIS.",
+                    "Guru menutup pembelajaran dengan hamdalah dan salam."
+                ]
+            },
+            {
+                no: 5,
+                judul: "Pertemuan 5: Etika Digital dan Pelaksanaan Diseminasi melalui Kanal Sekolah/ROHIS",
+                tp: "TP 3.2 (2 x 40 menit)",
+                materi: "Materi 3 — Audit Etika & Pelaksanaan Unggah Publik",
+                awal: [
+                    "Guru memberi salam, menyapa peserta didik dengan hangat, menanyakan kabar, dan mengambil presensi.",
+                    "Peserta didik dan guru berdoa bersama, dilanjutkan murojaah hafalan Qur’an sesuai jadwal kelas.",
+                    "Guru melakukan apersepsi dengan mengaitkan rencana diseminasi Pertemuan 4 dan pertanyaan: “Apa yang harus dipastikan sebelum konten dilihat publik?”",
+                    "Guru menyampaikan tujuan pembelajaran dan alur pertemuan: audit etika, persetujuan pembina, unggah, dan pencatatan URL."
+                ],
+                memahami: [
+                    {
+                        tahap: "1. Telaah — “Sadari Masalahnya, Telaah Konsepnya” (Pengetahuan Esensial)",
+                        guru: "INTROFLEX — Individualisasi: Menyajikan kasus etika ilustrasi (menampilkan wajah teman tanpa izin, lagu berhak cipta, data tanpa sumber, komentar mengejek). Memantik: “Apa tanggung jawab pembuat konten setelah karyanya menjadi publik?”",
+                        murid: "Mengidentifikasi pelanggaran etika pada kasus dan menyampaikan dugaan penanganannya."
+                    },
+                    {
+                        tahap: "2. Eksplorasi — “Cari Tahu, Buktikan Sendiri” (Pengetahuan Aplikatif)",
+                        guru: "INTROFLEX — Interaksi & Observasi: Membagikan LKPD 5 berisi checklist etika dan kesiapan unggah (9 kriteria), memfasilitasi audit silang, memberi persetujuan unggah (gerbang persetujuan guru/pembina), dan mendampingi pengunggahan melalui akun sekolah/ROHIS bersama admin.",
+                        murid: "Olah Pikir & Olah Rasa: mengaudit konten sendiri dan kelompok lain, merevisi, menyiapkan caption final, mengunggah video bersama admin akun, mencatat URL unggahan & tangkapan layar, lalu mengisi Lampiran 7 di Portal Karya Siswa."
+                    },
+                    {
+                        tahap: "3. Rumuskan — “Simpulkan Konsepnya” (Pengetahuan Nilai dan Karakter)",
+                        guru: "INTROFLEX — Observasi: Membimbing kelompok merumuskan “aturan emas diseminasi”: benar, izin, santun, aman, dan bertanggung jawab.",
+                        murid: "Menuliskan aturan emas diseminasi dengan bahasa sendiri dan menempelkannya pada rencana diseminasi."
+                    }
+                ],
+                aplikasi: [
+                    "<strong>4. Presentasikan — “Ayo Bagikan Temuanmu dengan Gembira”:</strong> Simulasi merespons komentar (bermain peran): setiap kelompok menanggapi komentar positif, kritik, dan komentar negatif/hoaks dengan santun di hadapan kelas.",
+                    "<strong>5. Aplikasikan — “Uji Kemampuanmu”:</strong><br>• <em>Tingkat 1 (Mengaudit):</em> Melengkapi checklist etika dan kesiapan unggah.<br>• <em>Tingkat 2 (Mendiseminasikan):</em> Memastikan URL unggahan aktif dan publik, lalu mengumpulkan URL dan tangkapan layar di Portal Karya Siswa.<br>• <em>Tingkat 3 (Memantau):</em> Mencatat data dampak 24–72 jam (tayangan, jangkauan, suka, komentar, bagikan) serta menanggapi komentar secara santun.",
+                    "<strong>6. Duniawi — “Apa Manfaatnya Buatmu?”:</strong> Guru memandu diskusi bagaimana jejak digital yang baik membantu reputasi pribadi, sekolah, dan peluang studi atau pekerjaan. Peserta didik mengaitkan etika diseminasi dengan reputasi digital (Olah Hati)."
+                ],
+                ukhrowi: "Guru (INTROFLEX — Refleksi) mengajak peserta didik merenungkan bahwa setiap ucapan dan tulisan tercatat (QS. Qaf: 18) sehingga unggahan harus dijaga kebenaran dan adabnya. Peserta didik menuliskan refleksi tentang tanggung jawab di ruang digital sebagai bentuk takwa.",
+                penutup: [
+                    "Refleksi Pembelajaran: peserta didik menyampaikan poin penting yang dipelajari dengan metode 4P secara lisan.",
+                    "Evaluasi Pembelajaran: guru melakukan evaluasi proses melalui observasi unjuk kerja kelompok dan LKPD.",
+                    "Guru menyampaikan gambaran kegiatan pertemuan berikutnya: presentasi hasil diseminasi, evaluasi dampak, dan refleksi akhir.",
+                    "Guru menutup pembelajaran dengan hamdalah dan salam."
+                ]
+            },
+            {
+                no: 6,
+                judul: "Pertemuan 6: Presentasi Hasil Diseminasi, Evaluasi Dampak, dan Refleksi Akhir",
+                tp: "TP 3.2 (2 x 40 menit)",
+                materi: "Materi 3 — Presentasi, Evaluasi Dampak & Gelar Karya QR",
+                awal: [
+                    "Guru memberi salam, menyapa peserta didik dengan hangat, menanyakan kabar, dan mengambil presensi.",
+                    "Peserta didik dan guru berdoa bersama, dilanjutkan murojaah hafalan Qur’an sesuai jadwal kelas.",
+                    "Guru melakukan apersepsi dengan menayangkan daftar URL diseminasi seluruh kelompok yang telah terkumpul di Portal Karya Siswa.",
+                    "Guru menyampaikan tujuan pembelajaran terakhir serta mekanisme asesmen sumatif (presentasi kelompok dan portofolio akhir)."
+                ],
+                memahami: [
+                    {
+                        tahap: "1. Telaah — “Sadari Masalahnya, Telaah Konsepnya” (Pengetahuan Esensial)",
+                        guru: "INTROFLEX — Individualisasi: Menampilkan halaman Portal Karya Siswa (karya dan URL seluruh kelompok) di papan interaktif digital. Memantik: “Apa yang berhasil dan apa yang perlu diperbaiki? Dampak apa yang kita harapkan lebih dari sekadar angka?”",
+                        murid: "Mengamati karya dan data dampak, menyampaikan penilaian awal terhadap kampanye kelompok sendiri."
+                    },
+                    {
+                        tahap: "2. Eksplorasi — “Cari Tahu, Buktikan Sendiri” (Pengetahuan Aplikatif)",
+                        guru: "INTROFLEX — Interaksi & Observasi: Membagikan LKPD 6 (laporan dampak diseminasi dan evaluasi) dan membimbing analisis data dampak (membandingkan target vs hasil, menafsirkan komentar, menyusun rekomendasi perbaikan).",
+                        murid: "Olah Pikir menganalisis data dampak (tayangan, jangkauan, suka, simpan, bagikan, komentar), merumuskan rekomendasi, dan menyiapkan presentasi 5 menit + tanya jawab 3 menit."
+                    },
+                    {
+                        tahap: "3. Rumuskan — “Simpulkan Konsepnya” (Pengetahuan Nilai dan Karakter)",
+                        guru: "INTROFLEX — Observasi: Membimbing kelompok merumuskan kesimpulan: kampanye efektif memerlukan pesan yang tepat, kanal yang tepat, dan etika yang terjaga.",
+                        murid: "Menyusun kesimpulan tertulis tentang keterkaitan produksi, kanal, etika, dan dampak."
+                    }
+                ],
+                aplikasi: [
+                    "<strong>4. Presentasikan — “Ayo Bagikan Temuanmu dengan Gembira”:</strong> Setiap kelompok mempresentasikan video (dibuka dari URL diseminasi), rencana diseminasi, data dampak, dan rekomendasi; dinilai guru dan teman sejawat menggunakan rubrik.",
+                    "<strong>5. Aplikasikan — “Uji Kemampuanmu”:</strong><br>• <em>Tingkat 1 (Melaporkan):</em> Melengkapi laporan dampak dan tautan URL diseminasi.<br>• <em>Tingkat 2 (Mengevaluasi):</em> Menyusun rekomendasi perbaikan konten dan strategi.<br>• <em>Tingkat 3 (Menindaklanjuti):</em> Menyiapkan poster dengan kode QR yang mengarah ke URL diseminasi untuk dipasang pada mading/buletin sekolah.",
+                    "<strong>6. Duniawi — “Apa Manfaatnya Buatmu?”:</strong> Guru memandu diskusi bagaimana pengalaman membuat dan menyebarkan kampanye menyiapkan murid menjadi warga digital yang kreatif dan bertanggung jawab (Olah Hati)."
+                ],
+                ukhrowi: "Guru (INTROFLEX — Refleksi) mengajak peserta didik bersyukur atas seluruh proses dan mengaitkannya kembali dengan QS. An-Nahl: 125 serta hadits “sampaikanlah dariku walau satu ayat”: karya yang diniatkan karena Allah dan disampaikan dengan hikmah menjadi syiar kebaikan. Peserta didik menuliskan refleksi akhir komitmen pembuat konten.",
+                penutup: [
+                    "Refleksi Pembelajaran keseluruhan (Pertemuan 1–6) dengan metode 4P.",
+                    "Evaluasi Sumatif Akhir: penilaian presentasi kelompok dan portofolio akhir (video, poster, naskah/storyboard, URL diseminasi, laporan dampak, dan refleksi).",
+                    "Peserta didik memastikan seluruh karya dan URL diseminasi telah terkumpul di Portal Karya Siswa.",
+                    "Guru menyampaikan keterkaitan materi dengan topik literasi digital selanjutnya dan menutup dengan hamdalah, doa kafaratul majelis, dan salam."
+                ]
+            }
+        ];
+
+        // Data Lengkap LKPD 1 - 7
+        const lkpdData = [
+            {
+                id: 1,
+                kode: "LAMPIRAN 1: LKPD PERTEMUAN 1",
+                judul: "Konsep Multimedia dan Kaidah Komunikasi Efektif dalam Konten Digital",
+                tiu: "Menjelaskan konsep multimedia (teks, gambar, audio, video) serta kaidah komunikasi efektif dalam konten digital. (TP 2.1)",
+                tik: [
+                    "[TIK 1.1] Peserta didik dapat mengidentifikasi elemen multimedia dan fungsinya pada contoh konten.",
+                    "[TIK 1.2] Peserta didik dapat menilai konten digital berdasarkan kaidah komunikasi efektif.",
+                    "[TIK 1.3] Peserta didik dapat menentukan tema, pesan inti, dan audiens kampanye literasi digital kelompok."
+                ],
+                html: `
+                    <div class="space-y-3 text-xs">
+                        <div>
+                            <div class="font-bold text-slate-900 mb-1">1. Telaah (Sadari Masalahnya, Telaah Konsepnya)</div>
+                            <p class="text-slate-700 mb-1">Amati tiga contoh konten yang ditayangkan guru (poster, infografis, video pendek). Tuliskan kesan pertamamu: bagian mana yang paling menarik perhatianmu dan mengapa?</p>
+                            <div class="h-14 border border-slate-300 rounded-lg bg-white/80 p-2 text-slate-400">Ruang Jawaban:</div>
+                        </div>
+                        <div>
+                            <div class="font-bold text-slate-900 mb-1">2. Eksplorasi — Tabel Analisis Contoh Konten (Beri tanda ✓)</div>
+                            <table class="w-full text-left border-collapse bg-white">
+                                <thead>
+                                    <tr class="bg-emerald-800 text-white">
+                                        <th class="p-2">Konten</th><th class="p-2 text-center">Teks</th><th class="p-2 text-center">Gambar</th><th class="p-2 text-center">Audio</th><th class="p-2 text-center">Video</th><th class="p-2">Pesan Utama & Audiens</th><th class="p-2">Kekuatan</th><th class="p-2">Kelemahan</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-200">
+                                    <tr><td class="p-2 font-semibold">Konten 1 (Poster)</td><td class="p-2"></td><td class="p-2"></td><td class="p-2"></td><td class="p-2"></td><td class="p-2"></td><td class="p-2"></td><td class="p-2"></td></tr>
+                                    <tr><td class="p-2 font-semibold">Konten 2 (Infografis)</td><td class="p-2"></td><td class="p-2"></td><td class="p-2"></td><td class="p-2"></td><td class="p-2"></td><td class="p-2"></td><td class="p-2"></td></tr>
+                                    <tr><td class="p-2 font-semibold">Konten 3 (Video)</td><td class="p-2"></td><td class="p-2"></td><td class="p-2"></td><td class="p-2"></td><td class="p-2"></td><td class="p-2"></td><td class="p-2"></td></tr>
+                                </tbody>
+                            </table>
+                            <div class="mt-2 p-2.5 rounded-lg bg-slate-50 border border-slate-200">
+                                <span class="font-bold">Kaidah komunikasi efektif (centang jika terpenuhi pada konten pilihanmu):</span><br>
+                                ☐ Tujuan & satu pesan utama jelas &nbsp;|&nbsp; ☐ Sesuai audiens &nbsp;|&nbsp; ☐ Ringkas & tidak bertele-tele &nbsp;|&nbsp; ☐ Visual terbaca (kontras, ukuran, tata letak) &nbsp;|&nbsp; ☐ Audio jelas &nbsp;|&nbsp; ☐ Bahasa santun & benar &nbsp;|&nbsp; ☐ Ada ajakan bertindak (CTA)
+                            </div>
+                        </div>
+                        <div>
+                            <div class="font-bold text-slate-900 mb-1">3. Rumuskan (Simpulkan Konsepnya)</div>
+                            <p class="text-slate-700">1) Tuliskan checklist kaidah komunikasi efektif versi kelompokmu (5–7 poin) dengan bahasa sendiri.<br>2) Mengapa konten yang banyak teks dan efek belum tentu efektif?</p>
+                            <div class="h-14 border border-slate-300 rounded-lg bg-white/80 p-2 mt-1 text-slate-400">Ruang Jawaban:</div>
+                        </div>
+                        <div>
+                            <div class="font-bold text-slate-900 mb-1">4. Aplikasikan — Arah Kampanye Kelompok</div>
+                            <table class="w-full text-left border-collapse bg-white">
+                                <thead><tr class="bg-slate-800 text-white"><th class="p-2 w-1/2">Komponen</th><th class="p-2">Isian Kelompok</th></tr></thead>
+                                <tbody class="divide-y divide-slate-200">
+                                    <tr><td class="p-2">Tema kampanye (hoaks & tabayyun / jejak digital / perundungan siber / privasi akun / kearifan lokal Gorontalo di ruang digital)</td><td class="p-2"></td></tr>
+                                    <tr><td class="p-2">Pesan inti (satu kalimat)</td><td class="p-2"></td></tr>
+                                    <tr><td class="p-2">Audiens sasaran</td><td class="p-2"></td></tr>
+                                    <tr><td class="p-2">Tujuan kampanye (perubahan yang diharapkan pada audiens)</td><td class="p-2"></td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div>
+                            <div class="font-bold text-slate-900 mb-1">5. Duniawi & Ukhrowi</div>
+                            <p class="text-slate-700"><strong>Duniawi:</strong> Tuliskan satu manfaat keterampilan membuat konten baik bagi studi/pekerjaan masa depan. <strong>Ukhrowi:</strong> Bagaimana kampanye kelompokmu mencerminkan dakwah bil hikmah (QS. An-Nahl: 125)?</p>
+                            <div class="h-14 border border-slate-300 rounded-lg bg-white/80 p-2 mt-1 text-slate-400">Ruang Jawaban:</div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                id: 2,
+                kode: "LAMPIRAN 2: LKPD PERTEMUAN 2",
+                judul: "Pra-Produksi: Naskah, Storyboard, dan Pembagian Peran Video Kampanye",
+                tiu: "Merancang konten video kampanye literasi digital yang efektif dan beretika. (TP 2.2)",
+                tik: [
+                    "[TIK 2.1] Peserta didik dapat menyusun naskah video 60–90 detik berpola Hook–Isi–Ajakan.",
+                    "[TIK 2.2] Peserta didik dapat menyusun storyboard minimal 6 panel dan membagi peran produksi.",
+                    "[TIK 2.3] Peserta didik dapat memverifikasi fakta dan menyusun checklist etika produksi."
+                ],
+                html: `
+                    <div class="space-y-3 text-xs">
+                        <div class="p-2.5 bg-white/80 rounded-lg border border-slate-300 font-semibold">
+                            1. Telaah — Pesan inti kelompok: ........................................................................ | Audiens: ..................................................
+                        </div>
+                        <div>
+                            <div class="font-bold text-slate-900 mb-1">2a. Eksplorasi — Naskah Video (Hook–Isi–Ajakan, Total 60–90 Detik)</div>
+                            <table class="w-full text-left border-collapse bg-white">
+                                <thead><tr class="bg-emerald-800 text-white"><th class="p-2 w-40">Bagian</th><th class="p-2 w-20">Durasi</th><th class="p-2">Narasi / Teks di Layar</th><th class="p-2">Visual</th><th class="p-2">Audio</th></tr></thead>
+                                <tbody class="divide-y divide-slate-200">
+                                    <tr><td class="p-2 font-semibold">Hook (5–10 detik)</td><td class="p-2"></td><td class="p-2"></td><td class="p-2"></td><td class="p-2"></td></tr>
+                                    <tr><td class="p-2 font-semibold">Isi Poin 1</td><td class="p-2"></td><td class="p-2"></td><td class="p-2"></td><td class="p-2"></td></tr>
+                                    <tr><td class="p-2 font-semibold">Isi Poin 2</td><td class="p-2"></td><td class="p-2"></td><td class="p-2"></td><td class="p-2"></td></tr>
+                                    <tr><td class="p-2 font-semibold">Isi Poin 3 (opsional)</td><td class="p-2"></td><td class="p-2"></td><td class="p-2"></td><td class="p-2"></td></tr>
+                                    <tr><td class="p-2 font-semibold">Penutup + Ajakan (CTA)</td><td class="p-2"></td><td class="p-2"></td><td class="p-2"></td><td class="p-2"></td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div>
+                            <div class="font-bold text-slate-900 mb-1">2b. Storyboard (Minimal 6 Panel)</div>
+                            <table class="w-full text-left border-collapse bg-white">
+                                <thead><tr class="bg-slate-800 text-white"><th class="p-2 w-12">Panel</th><th class="p-2">Sketsa / Deskripsi Visual</th><th class="p-2 w-28">Jenis Bidikan</th><th class="p-2">Teks & Audio</th><th class="p-2 w-16">Durasi</th></tr></thead>
+                                <tbody class="divide-y divide-slate-200">
+                                    <tr><td class="p-2 text-center font-bold">1</td><td class="p-2 h-8"></td><td class="p-2"></td><td class="p-2"></td><td class="p-2"></td></tr>
+                                    <tr><td class="p-2 text-center font-bold">2</td><td class="p-2 h-8"></td><td class="p-2"></td><td class="p-2"></td><td class="p-2"></td></tr>
+                                    <tr><td class="p-2 text-center font-bold">3</td><td class="p-2 h-8"></td><td class="p-2"></td><td class="p-2"></td><td class="p-2"></td></tr>
+                                    <tr><td class="p-2 text-center font-bold">4</td><td class="p-2 h-8"></td><td class="p-2"></td><td class="p-2"></td><td class="p-2"></td></tr>
+                                    <tr><td class="p-2 text-center font-bold">5</td><td class="p-2 h-8"></td><td class="p-2"></td><td class="p-2"></td><td class="p-2"></td></tr>
+                                    <tr><td class="p-2 text-center font-bold">6</td><td class="p-2 h-8"></td><td class="p-2"></td><td class="p-2"></td><td class="p-2"></td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                            <div>
+                                <div class="font-bold text-slate-900 mb-1">2c. Pembagian Peran Tim</div>
+                                <table class="w-full text-left border-collapse bg-white">
+                                    <thead><tr class="bg-slate-800 text-white"><th class="p-1.5">Peran</th><th class="p-1.5">Nama Anggota</th><th class="p-1.5">Tugas Utama</th></tr></thead>
+                                    <tbody class="divide-y divide-slate-200">
+                                        <tr><td class="p-1.5">Penulis naskah</td><td class="p-1.5"></td><td class="p-1.5"></td></tr>
+                                        <tr><td class="p-1.5">Sutradara</td><td class="p-1.5"></td><td class="p-1.5"></td></tr>
+                                        <tr><td class="p-1.5">Pemeran / narator</td><td class="p-1.5"></td><td class="p-1.5"></td></tr>
+                                        <tr><td class="p-1.5">Juru kamera</td><td class="p-1.5"></td><td class="p-1.5"></td></tr>
+                                        <tr><td class="p-1.5">Penyunting video</td><td class="p-1.5"></td><td class="p-1.5"></td></tr>
+                                        <tr><td class="p-1.5">Desainer poster</td><td class="p-1.5"></td><td class="p-1.5"></td></tr>
+                                        <tr><td class="p-1.5">PJ Fakta & Etika</td><td class="p-1.5"></td><td class="p-1.5"></td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="space-y-2">
+                                <div>
+                                    <div class="font-bold text-slate-900 mb-1">2d. Verifikasi Fakta (Min. 2 Sumber Kredibel)</div>
+                                    <table class="w-full text-left border-collapse bg-white">
+                                        <thead><tr class="bg-slate-800 text-white"><th class="p-1.5">Pernyataan</th><th class="p-1.5">Sumber 1 & 2</th><th class="p-1.5">Status</th></tr></thead>
+                                        <tbody class="divide-y divide-slate-200">
+                                            <tr><td class="p-1.5 h-7"></td><td class="p-1.5"></td><td class="p-1.5"></td></tr>
+                                            <tr><td class="p-1.5 h-7"></td><td class="p-1.5"></td><td class="p-1.5"></td></tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                                <div>
+                                    <div class="font-bold text-slate-900 mb-1">4. Aplikasikan — Jadwal & Izin Produksi</div>
+                                    <table class="w-full text-left border-collapse bg-white">
+                                        <thead><tr class="bg-slate-800 text-white"><th class="p-1.5">Tanggal</th><th class="p-1.5">Lokasi & Perangkat</th><th class="p-1.5">PJ</th><th class="p-1.5">Izin (✓)</th></tr></thead>
+                                        <tbody class="divide-y divide-slate-200">
+                                            <tr><td class="p-1.5 h-7"></td><td class="p-1.5"></td><td class="p-1.5"></td><td class="p-1.5"></td></tr>
+                                            <tr><td class="p-1.5 h-7"></td><td class="p-1.5"></td><td class="p-1.5"></td><td class="p-1.5"></td></tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                            <div class="h-12 border border-slate-300 rounded-lg bg-white/80 p-2 text-slate-600"><strong>3. Rumuskan:</strong> Resep video kampanye efektif & 3 risiko etika:</div>
+                            <div class="h-12 border border-slate-300 rounded-lg bg-white/80 p-2 text-slate-600"><strong>5. Ukhrowi:</strong> Komitmen tabayyun (QS. Al-Hujurat: 6):</div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                id: 3,
+                kode: "LAMPIRAN 3: LKPD PERTEMUAN 3",
+                judul: "Produksi dan Pasca-Produksi: Perekaman, Penyuntingan, Poster, dan Pengumpulan Karya",
+                tiu: "Memproduksi konten multimedia edukatif (video dan poster) secara kreatif dan bertanggung jawab. (TP 2.2)",
+                tik: [
+                    "[TIK 3.1] Peserta didik dapat merekam dan menyunting video kampanye 60–90 detik berformat vertikal 9:16.",
+                    "[TIK 3.2] Peserta didik dapat membuat poster/thumbnail yang selaras dengan video.",
+                    "[TIK 3.3] Peserta didik dapat memberi dan menerima umpan balik sejawat serta mengumpulkan karya di Portal Karya Siswa."
+                ],
+                html: `
+                    <div class="space-y-3 text-xs">
+                        <div>
+                            <div class="font-bold text-slate-900 mb-1">1. Telaah — Tiga perubahan utama sebelum & sesudah penyuntingan:</div>
+                            <div class="h-12 border border-slate-300 rounded-lg bg-white/80 p-2 text-slate-400">Ruang Jawaban:</div>
+                        </div>
+                        <div>
+                            <div class="font-bold text-slate-900 mb-1">2. Eksplorasi — Daftar Periksa Teknis Produksi</div>
+                            <table class="w-full text-left border-collapse bg-white">
+                                <thead><tr class="bg-emerald-800 text-white"><th class="p-2 w-32">Aspek</th><th class="p-2">Kriteria Kualitas</th><th class="p-2 w-20 text-center">Sudah (✓)</th><th class="p-2 w-48">Perlu Perbaikan</th></tr></thead>
+                                <tbody class="divide-y divide-slate-200">
+                                    <tr><td class="p-2 font-semibold">Visual</td><td class="p-2">Gambar stabil, cukup cahaya, framing vertikal 9:16.</td><td class="p-2"></td><td class="p-2"></td></tr>
+                                    <tr><td class="p-2 font-semibold">Audio</td><td class="p-2">Narasi jelas; musik tidak menutupi suara; musik berlisensi terbuka.</td><td class="p-2"></td><td class="p-2"></td></tr>
+                                    <tr><td class="p-2 font-semibold">Teks/Subtitle</td><td class="p-2">Terbaca, kontras, dan sesuai narasi.</td><td class="p-2"></td><td class="p-2"></td></tr>
+                                    <tr><td class="p-2 font-semibold">Durasi</td><td class="p-2">60–90 detik; hook di 5–10 detik pertama.</td><td class="p-2"></td><td class="p-2"></td></tr>
+                                    <tr><td class="p-2 font-semibold">Poster/Thumbnail</td><td class="p-2">Selaras tema, terbaca, dan memuat judul pesan.</td><td class="p-2"></td><td class="p-2"></td></tr>
+                                    <tr><td class="p-2 font-semibold">Etika</td><td class="p-2">Izin tampil lengkap; tidak ada data pribadi; sumber dicantumkan.</td><td class="p-2"></td><td class="p-2"></td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div>
+                            <div class="font-bold text-slate-900 mb-1">3. Rumuskan — Umpan Balik Sejawat (Kelompok Pemberi Umpan Balik: .......................................)</div>
+                            <table class="w-full text-left border-collapse bg-white">
+                                <thead><tr class="bg-slate-800 text-white"><th class="p-2 w-1/2">Dua Bintang (Hal yang sudah baik)</th><th class="p-2">Satu Harapan (Perbaikan prioritas)</th></tr></thead>
+                                <tbody class="divide-y divide-slate-200">
+                                    <tr><td class="p-2 h-10">1.<br>2.</td><td class="p-2 h-10">1.</td></tr>
+                                </tbody>
+                            </table>
+                            <div class="mt-1.5 p-2 bg-white/80 rounded-lg border border-slate-300">Tiga perbaikan prioritas kelompok kami: ..................................................................................................................</div>
+                        </div>
+                        <div>
+                            <div class="font-bold text-slate-900 mb-1">4. Aplikasikan — Pengumpulan ke Portal Karya Siswa</div>
+                            <table class="w-full text-left border-collapse bg-white">
+                                <thead><tr class="bg-slate-800 text-white"><th class="p-2 w-48">Karya</th><th class="p-2">Tautan di Portal Karya Siswa</th><th class="p-2 w-28">Status</th></tr></thead>
+                                <tbody class="divide-y divide-slate-200">
+                                    <tr><td class="p-2 font-semibold">Video final versi 1</td><td class="p-2"></td><td class="p-2"></td></tr>
+                                    <tr><td class="p-2 font-semibold">Poster / thumbnail</td><td class="p-2"></td><td class="p-2"></td></tr>
+                                    <tr><td class="p-2 font-semibold">Naskah dan storyboard</td><td class="p-2"></td><td class="p-2"></td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="h-12 border border-slate-300 rounded-lg bg-white/80 p-2 text-slate-600"><strong>5. Ukhrowi:</strong> Refleksi tentang <em>itqan</em> (kesungguhan dan ketelitian) selama proses produksi:</div>
+                    </div>
+                `
+            },
+            {
+                id: 4,
+                kode: "LAMPIRAN 4: LKPD PERTEMUAN 4",
+                judul: "Analisis Audiens, Pemilihan Kanal, dan Strategi Diseminasi",
+                tiu: "Menentukan kanal dan strategi diseminasi konten multimedia yang sesuai dengan sasaran audiens. (TP 3.1)",
+                tik: [
+                    "[TIK 4.1] Peserta didik dapat menyusun profil audiens berdasarkan data polling.",
+                    "[TIK 4.2] Peserta didik dapat memilih kanal media sosial berdasarkan matriks kriteria.",
+                    "[TIK 4.3] Peserta didik dapat menyusun rencana diseminasi yang terukur dan beretika."
+                ],
+                html: `
+                    <div class="space-y-3 text-xs">
+                        <div class="h-12 border border-slate-300 rounded-lg bg-white/80 p-2 text-slate-600"><strong>1. Telaah:</strong> Mengapa video yang sama memperoleh jangkauan berbeda pada kanal dan waktu unggah yang berbeda?</div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                            <div>
+                                <div class="font-bold text-slate-900 mb-1">2a. Profil Audiens (Hasil Polling Kelas)</div>
+                                <table class="w-full text-left border-collapse bg-white">
+                                    <thead><tr class="bg-slate-800 text-white"><th class="p-2">Aspek</th><th class="p-2">Temuan</th></tr></thead>
+                                    <tbody class="divide-y divide-slate-200">
+                                        <tr><td class="p-2">Rentang usia</td><td class="p-2"></td></tr>
+                                        <tr><td class="p-2">Kanal paling sering digunakan</td><td class="p-2"></td></tr>
+                                        <tr><td class="p-2">Waktu paling aktif</td><td class="p-2"></td></tr>
+                                        <tr><td class="p-2">Jenis konten yang disukai</td><td class="p-2"></td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div>
+                                <div class="font-bold text-slate-900 mb-1">2b. Matriks Pemilihan Kanal (Skor 1–4)</div>
+                                <table class="w-full text-left border-collapse bg-white">
+                                    <thead><tr class="bg-emerald-800 text-white"><th class="p-1.5">Kriteria</th><th class="p-1.5 text-center">IG</th><th class="p-1.5 text-center">TikTok</th><th class="p-1.5 text-center">YT Shorts</th><th class="p-1.5 text-center">FB</th></tr></thead>
+                                    <tbody class="divide-y divide-slate-200">
+                                        <tr><td class="p-1.5">Kesesuaian audiens</td><td class="p-1.5"></td><td class="p-1.5"></td><td class="p-1.5"></td><td class="p-1.5"></td></tr>
+                                        <tr><td class="p-1.5">Format vertikal 60–90 dtk</td><td class="p-1.5"></td><td class="p-1.5"></td><td class="p-1.5"></td><td class="p-1.5"></td></tr>
+                                        <tr><td class="p-1.5">Jangkauan ke target</td><td class="p-1.5"></td><td class="p-1.5"></td><td class="p-1.5"></td><td class="p-1.5"></td></tr>
+                                        <tr><td class="p-1.5">Keamanan akun sekolah</td><td class="p-1.5"></td><td class="p-1.5"></td><td class="p-1.5"></td><td class="p-1.5"></td></tr>
+                                        <tr><td class="p-1.5">Kemudahan moderasi</td><td class="p-1.5"></td><td class="p-1.5"></td><td class="p-1.5"></td><td class="p-1.5"></td></tr>
+                                        <tr class="font-bold bg-slate-50"><td class="p-1.5">Total Skor</td><td class="p-1.5"></td><td class="p-1.5"></td><td class="p-1.5"></td><td class="p-1.5"></td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <div class="p-2 bg-white/80 rounded-lg border border-slate-300 font-semibold">
+                            Kanal utama dipilih: ............................................ | Alasan: ..........................................................................................................
+                        </div>
+                        <div>
+                            <div class="font-bold text-slate-900 mb-1">4. Aplikasikan — Rencana Diseminasi Lengkap</div>
+                            <table class="w-full text-left border-collapse bg-white">
+                                <thead><tr class="bg-slate-800 text-white"><th class="p-2 w-56">Komponen</th><th class="p-2">Rencana Kelompok</th></tr></thead>
+                                <tbody class="divide-y divide-slate-200">
+                                    <tr><td class="p-2 font-semibold">Kanal utama / akun sekolah-ROHIS</td><td class="p-2"></td></tr>
+                                    <tr><td class="p-2 font-semibold">Tanggal & jam unggah (di luar jam pelajaran)</td><td class="p-2"></td></tr>
+                                    <tr><td class="p-2 font-semibold">Caption (hook + pesan + ajakan)</td><td class="p-2"></td></tr>
+                                    <tr><td class="p-2 font-semibold">Tagar (#LiterasiDigital & tagar lokal)</td><td class="p-2"></td></tr>
+                                    <tr><td class="p-2 font-semibold">Ajakan bertindak (Call to Action)</td><td class="p-2"></td></tr>
+                                    <tr><td class="p-2 font-semibold">Indikator & target (tayangan, jangkauan, simpan, bagikan, komentar)</td><td class="p-2"></td></tr>
+                                    <tr><td class="p-2 font-semibold">Rencana moderasi komentar (siapa & bagaimana)</td><td class="p-2"></td></tr>
+                                    <tr><td class="p-2 font-semibold">Penanggung jawab</td><td class="p-2"></td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="h-12 border border-slate-300 rounded-lg bg-white/80 p-2 text-slate-600"><strong>3. Rumuskan & 5. Ukhrowi:</strong> Prinsip memilih kanal & niat menyebarkan kebaikan (HR. Bukhari):</div>
+                    </div>
+                `
+            },
+            {
+                id: 5,
+                kode: "LAMPIRAN 5: LKPD PERTEMUAN 5",
+                judul: "Etika Digital dan Pelaksanaan Diseminasi melalui Kanal Sekolah/ROHIS",
+                tiu: "Mendiseminasikan konten multimedia dengan memperhatikan etika digital. (TP 3.2)",
+                tik: [
+                    "[TIK 5.1] Peserta didik dapat mengaudit konten berdasarkan checklist etika dan kesiapan unggah.",
+                    "[TIK 5.2] Peserta didik dapat mengunggah konten melalui kanal yang dipilih dan memperoleh URL unggahan yang aktif.",
+                    "[TIK 5.3] Peserta didik dapat menanggapi komentar secara santun dan bertanggung jawab."
+                ],
+                html: `
+                    <div class="space-y-3 text-xs">
+                        <div>
+                            <div class="font-bold text-slate-900 mb-1">2. Eksplorasi — Checklist Etika dan Kesiapan Unggah</div>
+                            <table class="w-full text-left border-collapse bg-white">
+                                <thead><tr class="bg-emerald-800 text-white"><th class="p-1.5 w-8">No</th><th class="p-1.5">Kriteria Audit</th><th class="p-1.5 w-12 text-center">Ya</th><th class="p-1.5 w-14 text-center">Tidak</th><th class="p-1.5 w-44">Perbaikan</th></tr></thead>
+                                <tbody class="divide-y divide-slate-200">
+                                    <tr><td class="p-1.5 text-center">1</td><td class="p-1.5">Seluruh pernyataan fakta memiliki sumber kredibel dan telah diverifikasi.</td><td class="p-1.5"></td><td class="p-1.5"></td><td class="p-1.5"></td></tr>
+                                    <tr><td class="p-1.5 text-center">2</td><td class="p-1.5">Seluruh orang yang tampil telah memberi izin (dan wali bila diperlukan).</td><td class="p-1.5"></td><td class="p-1.5"></td><td class="p-1.5"></td></tr>
+                                    <tr><td class="p-1.5 text-center">3</td><td class="p-1.5">Tidak memuat data pribadi (alamat, nomor telepon, akun pribadi) tanpa izin.</td><td class="p-1.5"></td><td class="p-1.5"></td><td class="p-1.5"></td></tr>
+                                    <tr><td class="p-1.5 text-center">4</td><td class="p-1.5">Musik, gambar, dan video berlisensi terbuka atau milik sendiri.</td><td class="p-1.5"></td><td class="p-1.5"></td><td class="p-1.5"></td></tr>
+                                    <tr><td class="p-1.5 text-center">5</td><td class="p-1.5">Bebas SARA, ujaran kebencian, perundungan, dan konten tidak pantas.</td><td class="p-1.5"></td><td class="p-1.5"></td><td class="p-1.5"></td></tr>
+                                    <tr><td class="p-1.5 text-center">6</td><td class="p-1.5">Bahasa santun, tidak menggurui, dan sesuai adab dakwah bil hikmah.</td><td class="p-1.5"></td><td class="p-1.5"></td><td class="p-1.5"></td></tr>
+                                    <tr><td class="p-1.5 text-center">7</td><td class="p-1.5">Kualitas teknis memadai (gambar, audio, subtitle, durasi, rasio).</td><td class="p-1.5"></td><td class="p-1.5"></td><td class="p-1.5"></td></tr>
+                                    <tr><td class="p-1.5 text-center">8</td><td class="p-1.5">Caption, tagar, dan ajakan bertindak sesuai rencana diseminasi.</td><td class="p-1.5"></td><td class="p-1.5"></td><td class="p-1.5"></td></tr>
+                                    <tr><td class="p-1.5 text-center">9</td><td class="p-1.5">Telah mendapat persetujuan guru/pembina akun sebelum unggah.</td><td class="p-1.5"></td><td class="p-1.5"></td><td class="p-1.5"></td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                            <div>
+                                <div class="font-bold text-slate-900 mb-1">4a. Simulasi Menanggapi Komentar</div>
+                                <table class="w-full text-left border-collapse bg-white">
+                                    <thead><tr class="bg-slate-800 text-white"><th class="p-1.5">Jenis Komentar</th><th class="p-1.5">Tanggapan Santun Kelompok</th></tr></thead>
+                                    <tbody class="divide-y divide-slate-200">
+                                        <tr><td class="p-1.5">Positif: “Videonya bagus dan bermanfaat!”</td><td class="p-1.5"></td></tr>
+                                        <tr><td class="p-1.5">Kritik: “Datanya dari mana, ya?”</td><td class="p-1.5"></td></tr>
+                                        <tr><td class="p-1.5">Negatif/hoaks: “Ini bohong, kalian sok tahu!”</td><td class="p-1.5"></td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div>
+                                <div class="font-bold text-slate-900 mb-1">4b. Catatan Unggah (Disalin ke Lampiran 7)</div>
+                                <table class="w-full text-left border-collapse bg-white">
+                                    <thead><tr class="bg-slate-800 text-white"><th class="p-1.5">Komponen</th><th class="p-1.5">Isian</th></tr></thead>
+                                    <tbody class="divide-y divide-slate-200">
+                                        <tr><td class="p-1.5">Kanal / nama akun</td><td class="p-1.5"></td></tr>
+                                        <tr><td class="p-1.5">Tanggal dan jam unggah</td><td class="p-1.5"></td></tr>
+                                        <tr><td class="p-1.5">URL unggahan (aktif & publik)</td><td class="p-1.5">https://</td></tr>
+                                        <tr><td class="p-1.5">Tangkapan layar di Portal (✓)</td><td class="p-1.5"></td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <div class="h-12 border border-slate-300 rounded-lg bg-white/80 p-2 text-slate-600"><strong>3. Rumuskan & 5. Ukhrowi:</strong> Aturan emas diseminasi & refleksi QS. Qaf: 18 (setiap ucapan tercatat):</div>
+                    </div>
+                `
+            },
+            {
+                id: 6,
+                kode: "LAMPIRAN 6: LKPD PERTEMUAN 6",
+                judul: "Laporan Dampak Diseminasi, Presentasi, dan Refleksi Akhir",
+                tiu: "Mempresentasikan hasil diseminasi secara bertanggung jawab dan mengevaluasi dampak kampanye. (TP 3.2)",
+                tik: [
+                    "[TIK 6.1] Peserta didik dapat menganalisis data dampak diseminasi (target versus hasil).",
+                    "[TIK 6.2] Peserta didik dapat menyusun rekomendasi perbaikan konten dan strategi.",
+                    "[TIK 6.3] Peserta didik dapat mempresentasikan video, URL diseminasi, dan hasil evaluasi dengan jelas dan santun."
+                ],
+                html: `
+                    <div class="space-y-3 text-xs">
+                        <div class="p-2 bg-white/80 rounded-lg border border-slate-300 font-semibold">
+                            URL Diseminasi: https://....................................................................................................................................
+                        </div>
+                        <div>
+                            <div class="font-bold text-slate-900 mb-1">2. Eksplorasi — Laporan Data Dampak (24 Jam vs 72 Jam)</div>
+                            <table class="w-full text-left border-collapse bg-white">
+                                <thead><tr class="bg-emerald-800 text-white"><th class="p-2">Indikator</th><th class="p-2 text-center">Target</th><th class="p-2 text-center">Hasil 24 Jam</th><th class="p-2 text-center">Hasil 72 Jam</th><th class="p-2">Catatan Analisis</th></tr></thead>
+                                <tbody class="divide-y divide-slate-200">
+                                    <tr><td class="p-2 font-semibold">Tayangan (Views)</td><td class="p-2"></td><td class="p-2"></td><td class="p-2"></td><td class="p-2"></td></tr>
+                                    <tr><td class="p-2 font-semibold">Jangkauan (Reach)</td><td class="p-2"></td><td class="p-2"></td><td class="p-2"></td><td class="p-2"></td></tr>
+                                    <tr><td class="p-2 font-semibold">Suka (Likes)</td><td class="p-2"></td><td class="p-2"></td><td class="p-2"></td><td class="p-2"></td></tr>
+                                    <tr><td class="p-2 font-semibold">Simpan (Saves)</td><td class="p-2"></td><td class="p-2"></td><td class="p-2"></td><td class="p-2"></td></tr>
+                                    <tr><td class="p-2 font-semibold">Bagikan (Shares)</td><td class="p-2"></td><td class="p-2"></td><td class="p-2"></td><td class="p-2"></td></tr>
+                                    <tr><td class="p-2 font-semibold">Komentar (Jumlah & Kualitas)</td><td class="p-2"></td><td class="p-2"></td><td class="p-2"></td><td class="p-2"></td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div>
+                            <div class="font-bold text-slate-900 mb-1">4a. Aplikasikan — Rekomendasi Perbaikan</div>
+                            <table class="w-full text-left border-collapse bg-white">
+                                <thead><tr class="bg-slate-800 text-white"><th class="p-2">Yang Berhasil</th><th class="p-2">Yang Perlu Diperbaiki</th><th class="p-2">Rekomendasi Konkret</th></tr></thead>
+                                <tbody class="divide-y divide-slate-200">
+                                    <tr><td class="p-2 h-8"></td><td class="p-2"></td><td class="p-2"></td></tr>
+                                    <tr><td class="p-2 h-8"></td><td class="p-2"></td><td class="p-2"></td></tr>
+                                </tbody>
+                            </table>
+                            <div class="mt-1.5 p-2 bg-white/80 rounded-lg border border-slate-300">
+                                <strong>4b. Tindak Lanjut Poster Mading/Buletin dengan Kode QR:</strong> Tautan Poster Canva: ........................................................................
+                            </div>
+                        </div>
+                        <div class="h-12 border border-slate-300 rounded-lg bg-white/80 p-2 text-slate-600"><strong>3. Rumuskan & 5. Ukhrowi:</strong> Kesimpulan efektivitas kampanye & komitmen akhir menjadi pembuat konten yang jujur dan santun:</div>
+                    </div>
+                `
+            },
+            {
+                id: 7,
+                kode: "LAMPIRAN 7: LEMBAR PENGUMPULAN KARYA SISWA DAN URL DISEMINASI",
+                judul: "Formulir Portofolio & Verifikasi Publikasi di Portal Karya Siswa",
+                tiu: "Diisi oleh setiap kelompok dan dikumpulkan pada Portal Karya Siswa setelah konten diunggah (Pertemuan 5) dan diperbarui dengan data dampak (Pertemuan 6).",
+                tik: [],
+                html: `
+                    <div class="space-y-3 text-xs">
+                        <table class="w-full text-left border-collapse bg-white">
+                            <thead><tr class="bg-emerald-900 text-white"><th colspan="2" class="p-2">A. IDENTITAS KARYA</th></tr></thead>
+                            <tbody class="divide-y divide-slate-200">
+                                <tr><td class="p-2 font-semibold w-56">Judul Kampanye</td><td class="p-2"></td></tr>
+                                <tr><td class="p-2 font-semibold">Tema Literasi Digital</td><td class="p-2"></td></tr>
+                                <tr><td class="p-2 font-semibold">Nama Kelompok / Kelas</td><td class="p-2"></td></tr>
+                                <tr><td class="p-2 font-semibold">Nama Anggota dan Peran</td><td class="p-2">1. .................................... (Peran: ................) &nbsp;&nbsp; 2. .................................... (Peran: ................)<br>3. .................................... (Peran: ................) &nbsp;&nbsp; 4. .................................... (Peran: ................)<br>5. .................................... (Peran: ................)</td></tr>
+                                <tr><td class="p-2 font-semibold">Pesan Inti (Satu Kalimat)</td><td class="p-2"></td></tr>
+                                <tr><td class="p-2 font-semibold">Audiens Sasaran</td><td class="p-2"></td></tr>
+                            </tbody>
+                            <thead><tr class="bg-emerald-900 text-white"><th colspan="2" class="p-2">B. KARYA YANG DIKUMPULKAN DI PORTAL KARYA SISWA</th></tr></thead>
+                            <tbody class="divide-y divide-slate-200">
+                                <tr><td class="p-2 font-semibold">Tautan Video Kampanye</td><td class="p-2"></td></tr>
+                                <tr><td class="p-2 font-semibold">Tautan Poster / Thumbnail</td><td class="p-2"></td></tr>
+                                <tr><td class="p-2 font-semibold">Tautan Naskah dan Storyboard</td><td class="p-2"></td></tr>
+                                <tr><td class="p-2 font-semibold">Tautan Rencana Diseminasi</td><td class="p-2"></td></tr>
+                            </tbody>
+                            <thead><tr class="bg-emerald-900 text-white"><th colspan="2" class="p-2">C. DISEMINASI PADA MEDIA SOSIAL YANG DIPILIH</th></tr></thead>
+                            <tbody class="divide-y divide-slate-200">
+                                <tr><td class="p-2 font-semibold">Kanal yang Dipilih</td><td class="p-2">☐ Instagram &nbsp;&nbsp; ☐ TikTok &nbsp;&nbsp; ☐ YouTube Shorts &nbsp;&nbsp; ☐ Facebook &nbsp;&nbsp; ☐ Lainnya: ........................</td></tr>
+                                <tr><td class="p-2 font-semibold">Nama Akun (Sekolah / ROHIS)</td><td class="p-2"></td></tr>
+                                <tr><td class="p-2 font-semibold">URL Diseminasi (Wajib Aktif & Publik)</td><td class="p-2 font-bold">https://</td></tr>
+                                <tr><td class="p-2 font-semibold">Tanggal dan Jam Unggah</td><td class="p-2"></td></tr>
+                                <tr><td class="p-2 font-semibold">Caption dan Tagar</td><td class="p-2"></td></tr>
+                                <tr><td class="p-2 font-semibold">Tangkapan Layar & Admin Pendamping</td><td class="p-2"></td></tr>
+                            </tbody>
+                            <thead><tr class="bg-emerald-900 text-white"><th colspan="2" class="p-2">D. DATA DAMPAK</th></tr></thead>
+                            <tbody class="divide-y divide-slate-200">
+                                <tr><td class="p-2 font-semibold">Setelah 24 Jam</td><td class="p-2">Tayangan: …… &nbsp; Jangkauan: …… &nbsp; Suka: …… &nbsp; Simpan: …… &nbsp; Bagikan: …… &nbsp; Komentar: ……</td></tr>
+                                <tr><td class="p-2 font-semibold">Setelah 72 Jam</td><td class="p-2">Tayangan: …… &nbsp; Jangkauan: …… &nbsp; Suka: …… &nbsp; Simpan: …… &nbsp; Bagikan: …… &nbsp; Komentar: ……</td></tr>
+                                <tr><td class="p-2 font-semibold">Catatan Komentar & Tanggapan</td><td class="p-2"></td></tr>
+                            </tbody>
+                            <thead><tr class="bg-slate-800 text-white"><th colspan="2" class="p-2">E. PERNYATAAN KELOMPOK & VERIFIKASI GURU / PEMBINA AKUN</th></tr></thead>
+                            <tbody class="divide-y divide-slate-200">
+                                <tr>
+                                    <td class="p-2 align-top">
+                                        <strong>Pernyataan Kelompok:</strong><br>
+                                        Kami menyatakan karya ini orisinal, memenuhi etika digital, serta telah mendapat persetujuan pembina sebelum diunggah.<br><br>
+                                        Tanda tangan perwakilan: ........................... Tgl: ............
+                                    </td>
+                                    <td class="p-2 align-top">
+                                        <strong>Verifikasi Guru / Pembina Akun:</strong><br>
+                                        ☐ URL aktif & publik &nbsp; ☐ Sesuai rencana<br>
+                                        ☐ Checklist etika lengkap &nbsp; ☐ Terunggah di portal<br><br>
+                                        Nama & TTD: .......................................... Tgl: ............
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                `
+            }
+        ];
+
+        // State
+        let activeTab = 'desain';
+        let activePertemuan = 'ALL';
+        let activeLKPD = 'ALL';
+        let showKunci = true;
+
+        // Init
+        document.addEventListener('DOMContentLoaded', () => {
+            switchTab('desain');
+            renderPertemuan();
+            renderLKPD();
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    closeModal('modalProfil');
+                    closeModal('modalPrint');
+                }
+            });
+
+            ['modalProfil', 'modalPrint'].forEach(id => {
+                const el = document.getElementById(id);
+                el.addEventListener('click', (e) => {
+                    if (e.target === el) closeModal(id);
+                });
+            });
+        });
+
+        // Switch Main Tab
+        function switchTab(tab) {
+            activeTab = tab;
+            ['desain', 'pertemuan', 'asesmen', 'lkpd'].forEach(t => {
+                const sec = document.getElementById(`sec-${t}`);
+                const btn = document.getElementById(`nav-${t}`);
+                if (t === tab) {
+                    sec.classList.remove('hidden');
+                    btn.className = "main-tab px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold transition flex items-center gap-2 cursor-pointer bg-gradient-to-r from-emerald-600 to-teal-600 text-white shadow-md border border-white/30";
+                } else {
+                    sec.classList.add('hidden');
+                    btn.className = "main-tab px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-semibold transition flex items-center gap-2 cursor-pointer bg-white/60 text-slate-700 hover:bg-white/90 border border-white/80";
+                }
+            });
+        }
+
+        // Render Pertemuan 1 - 6
+        function filterPertemuan(val) {
+            activePertemuan = val;
+            renderPertemuan();
+        }
+
+        function renderPertemuan() {
+            ['ALL', 1, 2, 3, 4, 5, 6].forEach(p => {
+                const btn = document.getElementById(`pbtn-${p}`);
+                if (btn) {
+                    btn.className = (p === activePertemuan)
+                        ? "p-pill px-3.5 py-2 rounded-xl text-xs font-bold transition cursor-pointer bg-emerald-700 text-white shadow-sm"
+                        : "p-pill px-3.5 py-2 rounded-xl text-xs font-semibold transition cursor-pointer bg-white/65 text-slate-700 hover:bg-white";
+                }
+            });
+
+            const list = activePertemuan === 'ALL' ? pertemuanData : pertemuanData.filter(x => x.no === activePertemuan);
+            const container = document.getElementById('pertemuanContainer');
+
+            container.innerHTML = list.map((p, idx) => `
+                <article class="liquid-glass rounded-3xl p-5 sm:p-7 space-y-5 ${idx > 0 ? 'print-page-break' : ''}">
+                    <!-- Header Pertemuan -->
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-white/70">
+                        <div>
+                            <div class="flex items-center gap-2 mb-1">
+                                <span class="px-2.5 py-0.5 rounded-lg bg-emerald-700 text-white text-xs font-bold">${p.tp}</span>
+                                <span class="text-xs font-semibold text-teal-800">${p.materi}</span>
+                            </div>
+                            <h3 class="text-base sm:text-lg font-extrabold text-slate-900">${p.judul}</h3>
+                        </div>
+                    </div>
+
+                    <!-- 1. Kegiatan Awal -->
+                    <div class="p-4 rounded-2xl bg-sky-50/75 border border-sky-200/75 text-xs sm:text-sm space-y-1.5 print-avoid-break">
+                        <div class="font-extrabold text-sky-950 flex items-center gap-2">
+                            <i class="fa-solid fa-play text-sky-600"></i> Kegiatan Awal (Berkesadaran, Bermakna, Menggembirakan) — Pendahuluan
+                        </div>
+                        <ul class="list-disc list-inside space-y-1 text-slate-800">
+                            ${p.awal.map(a => `<li>${a}</li>`).join('')}
+                        </ul>
+                    </div>
+
+                    <!-- 2. Kegiatan Inti -->
+                    <div class="space-y-3 text-xs sm:text-sm">
+                        <div class="font-extrabold text-slate-900 flex items-center gap-2">
+                            <i class="fa-solid fa-gears text-emerald-600"></i> Kegiatan Inti (Berkesadaran, Bermakna, Menggembirakan)
+                        </div>
+
+                        <!-- A. Memahami -->
+                        <div class="space-y-2">
+                            <div class="inline-block px-3 py-1 rounded-xl bg-emerald-100 text-emerald-900 font-bold text-xs">A. Memahami</div>
+                            <div class="grid grid-cols-1 lg:grid-cols-3 gap-3">
+                                ${p.memahami.map(m => `
+                                    <div class="p-3.5 rounded-2xl bg-white/75 border border-white space-y-1.5 print-avoid-break">
+                                        <div class="font-bold text-slate-900 text-xs">${m.tahap}</div>
+                                        <p class="text-xs text-slate-700"><strong>Guru:</strong> ${m.guru}</p>
+                                        <p class="text-xs text-emerald-900 bg-emerald-50/70 p-2 rounded-xl"><strong>Peserta Didik:</strong> ${m.murid}</p>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+
+                        <!-- B. Aplikasi -->
+                        <div class="p-4 rounded-2xl bg-white/75 border border-white space-y-2 print-avoid-break">
+                            <div class="inline-block px-3 py-1 rounded-xl bg-indigo-100 text-indigo-900 font-bold text-xs">B. Aplikasi (Menghubungkan, Menerapkan, Mengembangkan, Berpikir Kritis)</div>
+                            <div class="space-y-1.5 text-xs text-slate-800 leading-relaxed">
+                                ${p.aplikasi.map(ap => `<p>${ap}</p>`).join('')}
+                            </div>
+                        </div>
+
+                        <!-- C. Merefleksi (Ukhrowi) -->
+                        <div class="p-4 rounded-2xl bg-amber-50/80 border border-amber-200/80 space-y-1 print-avoid-break">
+                            <div class="font-bold text-amber-950 text-xs flex items-center gap-1.5">
+                                <i class="fa-solid fa-mosque text-amber-600"></i> C. Merefleksi — 7. Ukhrowi (“Ilmu Ini untuk Allah”)
+                            </div>
+                            <p class="text-xs text-slate-800 leading-relaxed">${p.ukhrowi}</p>
+                        </div>
+                    </div>
+
+                    <!-- 3. Penutup -->
+                    <div class="p-4 rounded-2xl bg-slate-100/80 border border-slate-200/80 text-xs sm:text-sm space-y-1.5 print-avoid-break">
+                        <div class="font-extrabold text-slate-900 flex items-center gap-2">
+                            <i class="fa-solid fa-flag-checkered text-slate-700"></i> Kegiatan Penutup (Metode 4P)
+                        </div>
+                        <ol class="list-decimal list-inside space-y-1 text-slate-800">
+                            ${p.penutup.map(pt => `<li>${pt}</li>`).join('')}
+                        </ol>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        // Render LKPD 1 - 7
+        function filterLKPD(val) {
+            activeLKPD = val;
+            renderLKPD();
+        }
+
+        function renderLKPD() {
+            ['ALL', 1, 2, 3, 4, 5, 6, 7].forEach(l => {
+                const btn = document.getElementById(`lbtn-${l}`);
+                if (btn) {
+                    btn.className = (l === activeLKPD)
+                        ? "l-pill px-3 py-2 rounded-xl text-xs font-bold transition cursor-pointer bg-emerald-700 text-white shadow-sm"
+                        : "l-pill px-3 py-2 rounded-xl text-xs font-semibold transition cursor-pointer bg-white/65 text-slate-700 hover:bg-white";
+                }
+            });
+
+            const list = activeLKPD === 'ALL' ? lkpdData : lkpdData.filter(x => x.id === activeLKPD);
+            const container = document.getElementById('lkpdContainer');
+
+            container.innerHTML = list.map((l, idx) => `
+                <article class="liquid-glass rounded-3xl p-5 sm:p-7 space-y-4 ${idx > 0 ? 'print-page-break' : ''}">
+                    <div class="border-b-2 border-emerald-800 pb-3">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <span class="px-3 py-1 rounded-lg bg-emerald-800 text-white text-xs font-extrabold tracking-wide">${l.kode}</span>
+                            <span class="text-xs font-semibold text-slate-600">Informatika — Literasi Digital • Kelas X / Sem. 1 (2 x 40 Menit)</span>
+                        </div>
+                        <h3 class="text-base sm:text-lg font-extrabold text-slate-900 mt-2">${l.judul}</h3>
+                        ${l.id < 7 ? `<p class="text-xs text-slate-700 mt-1 font-medium">Kelompok / Nama Anggota: ....................................................................................................................................</p>` : ''}
+                    </div>
+
+                    <div class="p-3 rounded-2xl bg-emerald-50/75 border border-emerald-200/80 text-xs text-slate-800">
+                        <strong>Tujuan:</strong> ${l.tiu}
+                        ${l.tik.length > 0 ? `<ul class="list-disc list-inside mt-1 space-y-0.5 text-slate-700">${l.tik.map(t => `<li>${t}</li>`).join('')}</ul>` : ''}
+                    </div>
+
+                    ${l.html}
+                </article>
+            `).join('');
+        }
+
+        // Toggle Kunci Jawaban
+        function toggleKunci() {
+            showKunci = !showKunci;
+            const boxes = document.querySelectorAll('.kunci-box');
+            const btn = document.getElementById('btnToggleKunci');
+            boxes.forEach(b => {
+                if (showKunci) b.classList.remove('hidden');
+                else b.classList.add('hidden');
+            });
+            btn.innerHTML = showKunci
+                ? '<i class="fa-solid fa-eye-slash mr-1"></i> Sembunyikan Kunci'
+                : '<i class="fa-solid fa-eye mr-1"></i> Tampilkan Kunci';
+        }
+
+        // Professional Print Controller
+        function executePrint(mode) {
+            closeModal('modalPrint');
+
+            const sections = {
+                desain: document.getElementById('sec-desain'),
+                pertemuan: document.getElementById('sec-pertemuan'),
+                asesmen: document.getElementById('sec-asesmen'),
+                lkpd: document.getElementById('sec-lkpd'),
+                pengesahan: document.getElementById('sec-pengesahan')
+            };
+
+            // Reset print classes
+            Object.values(sections).forEach(el => {
+                el.classList.remove('print-section-active', 'print-section-hidden');
+            });
+
+            if (mode === 'all') {
+                Object.values(sections).forEach(el => el.classList.add('print-section-active'));
+            } else if (mode === 'modul') {
+                sections.desain.classList.add('print-section-active');
+                sections.pertemuan.classList.add('print-section-active');
+                sections.asesmen.classList.add('print-section-active');
+                sections.lkpd.classList.add('print-section-hidden');
+                sections.pengesahan.classList.add('print-section-active');
+            } else if (mode === 'lkpd') {
+                sections.desain.classList.add('print-section-hidden');
+                sections.pertemuan.classList.add('print-section-hidden');
+                sections.asesmen.classList.add('print-section-hidden');
+                sections.lkpd.classList.add('print-section-active');
+                sections.pengesahan.classList.add('print-section-hidden');
+            } else if (mode === 'current') {
+                Object.keys(sections).forEach(k => {
+                    if (k === activeTab || k === 'pengesahan') {
+                        sections[k].classList.add('print-section-active');
+                    } else {
+                        sections[k].classList.add('print-section-hidden');
+                    }
+                });
+            }
+
+            setTimeout(() => {
+                window.print();
+                // Restore normal screen visibility after print dialog closes
+                Object.values(sections).forEach(el => {
+                    el.classList.remove('print-section-active', 'print-section-hidden');
+                });
+                switchTab(activeTab);
+            }, 150);
+        }
+
+        // Modal Utilities
+        function openModal(id) {
+            const modal = document.getElementById(id);
+            if (modal) {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+                document.body.style.overflow = 'hidden';
+            }
+        }
+
+        function closeModal(id) {
+            const modal = document.getElementById(id);
+            if (modal) {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+                document.body.style.overflow = '';
+            }
+        }
+    </script>
+</body>
+</html>
+                
