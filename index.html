@@ -1,0 +1,1639 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ATP Interaktif Koding & KA - SMAIT Al Ishlah Gorontalo</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#ecfdf5',
+                            100: '#d1fae5',
+                            200: '#a7f3d0',
+                            500: '#10b981',
+                            600: '#059669',
+                            700: '#047857',
+                            800: '#065f46',
+                            900: '#064e3b',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #e0f7f1 0%, #e8f4fd 45%, #eef2ff 75%, #ecfdf5 100%);
+            background-attachment: fixed;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Ambient Liquid Aurora Background Blobs */
+        .liquid-canvas {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            overflow: hidden;
+            pointer-events: none;
+            background: radial-gradient(circle at 15% 15%, rgba(16, 185, 129, 0.22), transparent 45%),
+                        radial-gradient(circle at 85% 20%, rgba(14, 165, 233, 0.22), transparent 45%),
+                        radial-gradient(circle at 75% 85%, rgba(99, 102, 241, 0.16), transparent 50%),
+                        radial-gradient(circle at 20% 80%, rgba(20, 184, 166, 0.20), transparent 45%);
+        }
+
+        .liquid-blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(70px);
+            opacity: 0.65;
+            animation: liquidFloat 18s ease-in-out infinite alternate;
+        }
+
+        .blob-1 {
+            width: 420px;
+            height: 420px;
+            background: linear-gradient(135deg, #34d399, #06b6d4);
+            top: -100px;
+            left: -80px;
+            animation-duration: 20s;
+        }
+
+        .blob-2 {
+            width: 380px;
+            height: 380px;
+            background: linear-gradient(135deg, #38bdf8, #818cf8);
+            top: 25%;
+            right: -100px;
+            animation-duration: 24s;
+            animation-delay: -5s;
+        }
+
+        .blob-3 {
+            width: 360px;
+            height: 360px;
+            background: linear-gradient(135deg, #2dd4bf, #a7f3d0);
+            bottom: -90px;
+            left: 25%;
+            animation-duration: 22s;
+            animation-delay: -10s;
+        }
+
+        @keyframes liquidFloat {
+            0% { transform: translate(0px, 0px) scale(1) rotate(0deg); }
+            50% { transform: translate(35px, -25px) scale(1.08) rotate(12deg); }
+            100% { transform: translate(-25px, 30px) scale(0.95) rotate(-8deg); }
+        }
+
+        /* Core Liquid Glass Surfaces */
+        .liquid-glass {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.68) 0%, rgba(255, 255, 255, 0.44) 100%);
+            backdrop-filter: blur(22px) saturate(180%);
+            -webkit-backdrop-filter: blur(22px) saturate(180%);
+            border: 1px solid rgba(255, 255, 255, 0.72);
+            box-shadow: 0 12px 36px -10px rgba(6, 78, 59, 0.12),
+                        inset 0 1.5px 1px rgba(255, 255, 255, 0.9),
+                        inset 0 -1px 1px rgba(255, 255, 255, 0.25);
+        }
+
+        .liquid-glass-card {
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.45) 100%);
+            backdrop-filter: blur(20px) saturate(180%);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
+            border: 1px solid rgba(255, 255, 255, 0.78);
+            box-shadow: 0 10px 30px -8px rgba(15, 23, 42, 0.08),
+                        inset 0 1.5px 1px rgba(255, 255, 255, 0.95);
+            transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease;
+        }
+
+        .liquid-glass-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(16, 185, 129, 0.45);
+            box-shadow: 0 20px 42px -12px rgba(6, 78, 59, 0.16),
+                        inset 0 1.5px 2px rgba(255, 255, 255, 1);
+        }
+
+        .liquid-glass-hero {
+            background: linear-gradient(135deg, rgba(6, 95, 70, 0.78) 0%, rgba(13, 148, 136, 0.72) 55%, rgba(15, 118, 110, 0.80) 100%);
+            backdrop-filter: blur(26px) saturate(190%);
+            -webkit-backdrop-filter: blur(26px) saturate(190%);
+            border: 1px solid rgba(255, 255, 255, 0.32);
+            box-shadow: 0 20px 50px -15px rgba(6, 78, 59, 0.32),
+                        inset 0 1.5px 1px rgba(255, 255, 255, 0.42);
+        }
+
+        .liquid-glass-modal {
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.88) 0%, rgba(248, 250, 252, 0.76) 100%);
+            backdrop-filter: blur(28px) saturate(190%);
+            -webkit-backdrop-filter: blur(28px) saturate(190%);
+            border: 1px solid rgba(255, 255, 255, 0.85);
+            box-shadow: 0 25px 60px -12px rgba(15, 23, 42, 0.28),
+                        inset 0 1.5px 1px rgba(255, 255, 255, 0.95);
+        }
+
+        .liquid-pill-track {
+            background: rgba(255, 255, 255, 0.45);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.65);
+            box-shadow: inset 0 2px 4px rgba(15, 23, 42, 0.05);
+        }
+
+        .liquid-input {
+            background: rgba(255, 255, 255, 0.62);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.04);
+        }
+
+        .liquid-input:focus {
+            background: rgba(255, 255, 255, 0.9);
+            border-color: rgba(16, 185, 129, 0.6);
+            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.18);
+        }
+
+        /* Custom scrollbar for table */
+        .custom-scrollbar::-webkit-scrollbar {
+            height: 8px;
+            width: 8px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.4);
+            border-radius: 8px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: rgba(100, 116, 139, 0.35);
+            border-radius: 8px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: rgba(100, 116, 139, 0.55);
+        }
+        /* Print Styles */
+        @media print {
+            .no-print, .liquid-canvas { display: none !important; }
+            body { background: white !important; }
+            .liquid-glass, .liquid-glass-card, .liquid-glass-hero {
+                background: white !important;
+                backdrop-filter: none !important;
+                box-shadow: none !important;
+                border: 1px solid #e2e8f0 !important;
+                color: #0f172a !important;
+            }
+            .print-break { page-break-inside: avoid; }
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased min-h-screen flex flex-col relative">
+
+    <!-- ==================== AMBIENT LIQUID AURORA BACKGROUND ==================== -->
+    <div class="liquid-canvas no-print" aria-hidden="true">
+        <div class="liquid-blob blob-1"></div>
+        <div class="liquid-blob blob-2"></div>
+        <div class="liquid-blob blob-3"></div>
+    </div>
+
+    <!-- ==================== STICKY LIQUID GLASS NAVBAR ==================== -->
+    <header class="sticky top-0 z-40 px-3 sm:px-6 pt-3 no-print">
+        <div class="max-w-7xl mx-auto liquid-glass rounded-2xl sm:rounded-3xl px-4 sm:px-6">
+            <div class="flex items-center justify-between h-16 sm:h-20 gap-3">
+                <!-- Logo & School Identity -->
+                <div class="flex items-center gap-3 min-w-0">
+                    <div class="flex-shrink-0 w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-white/75 border border-white/90 p-1.5 flex items-center justify-center shadow-sm">
+                        <img 
+                            src="https://iili.io/CewognV.png" 
+                            alt="Logo SMAIT Al Ishlah Gorontalo" 
+                            class="w-full h-full object-contain rounded-lg"
+                            onerror="this.onerror=null; this.src='https://placehold.co/100x100/059669/ffffff?text=SIT';"
+                        >
+                    </div>
+                    <div class="truncate">
+                        <h1 class="text-sm sm:text-base md:text-lg font-extrabold text-slate-900 truncate leading-tight">
+                            ATP Koding & Kecerdasan Artifisial
+                        </h1>
+                        <p class="text-xs sm:text-sm text-emerald-700 font-semibold truncate">
+                            SMA Islam Terpadu Al Ishlah Gorontalo
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="flex items-center gap-2 sm:gap-2.5 flex-shrink-0">
+                    <button 
+                        onclick="openModal('modalPanduan')" 
+                        class="inline-flex items-center gap-2 px-3 py-2 sm:px-4 sm:py-2.5 rounded-2xl text-xs sm:text-sm font-semibold text-slate-700 bg-white/60 hover:bg-white/90 border border-white/80 shadow-sm transition cursor-pointer"
+                        title="Catatan Analisis Kurikulum & Pembelajaran Mendalam"
+                    >
+                        <i class="fa-solid fa-book-open text-emerald-600"></i>
+                        <span class="hidden md:inline">Panduan PM</span>
+                    </button>
+
+                    <!-- Tombol Profil Guru (Hanya menampilkan foto & info guru saat diklik) -->
+                    <button 
+                        onclick="openModal('modalProfil')" 
+                        class="inline-flex items-center gap-2 px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-2xl text-xs sm:text-sm font-semibold text-white bg-gradient-to-r from-emerald-500/95 to-teal-500/95 hover:from-emerald-600 hover:to-teal-600 border border-white/35 shadow-md hover:shadow-lg transition cursor-pointer"
+                    >
+                        <i class="fa-solid fa-user-tie"></i>
+                        <span>Profil</span>
+                    </button>
+
+                    <button 
+                        onclick="window.print()" 
+                        class="inline-flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-2xl text-slate-700 bg-white/60 hover:bg-white/90 border border-white/80 shadow-sm transition cursor-pointer"
+                        title="Cetak Halaman ATP"
+                    >
+                        <i class="fa-solid fa-print"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== HERO & SUMMARY STATS (LIQUID GLASS) ==================== -->
+    <section class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-6">
+        <div class="liquid-glass-hero rounded-3xl text-white p-6 sm:p-8 relative overflow-hidden">
+            <!-- Subtle Specular Glare Overlay -->
+            <div class="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-white/10 blur-3xl pointer-events-none"></div>
+            <div class="absolute -bottom-24 -left-16 w-64 h-64 rounded-full bg-cyan-300/15 blur-3xl pointer-events-none"></div>
+
+            <div class="relative z-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+                <div class="space-y-2.5 max-w-2xl">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/15 backdrop-blur-md text-emerald-50 text-xs font-semibold border border-white/25 shadow-sm">
+                        <i class="fa-solid fa-microchip text-amber-300"></i>
+                        <span>Kurikulum Pembelajaran Mendalam (BSKAP 2025) • TA 2026/2027</span>
+                    </div>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight drop-shadow-sm">
+                        Alur Tujuan Pembelajaran (ATP)
+                    </h2>
+                    <p class="text-sm sm:text-base text-emerald-50/90 leading-relaxed">
+                        Pemetaan terpadu Fase E (Kelas X) dan Fase F (Kelas XI & XII) yang memadukan kompetensi Koding & Kecerdasan Artifisial, 8 Dimensi Profil Lulusan, serta Internalisasi Nilai Islam khas Sekolah Islam Terpadu.
+                    </p>
+                </div>
+
+                <!-- Dynamic Summary Glass Pods -->
+                <div class="grid grid-cols-3 gap-3 sm:gap-4 w-full lg:w-auto">
+                    <div class="bg-white/15 backdrop-blur-xl border border-white/30 rounded-2xl p-3.5 sm:p-4 text-center shadow-inner">
+                        <div class="text-xs text-emerald-100 font-medium mb-1">Tujuan (TP)</div>
+                        <div id="statTotalTP" class="text-xl sm:text-2xl font-extrabold text-white">7</div>
+                        <div class="text-[11px] text-emerald-100/80">Ditampilkan</div>
+                    </div>
+                    <div class="bg-white/15 backdrop-blur-xl border border-white/30 rounded-2xl p-3.5 sm:p-4 text-center shadow-inner">
+                        <div class="text-xs text-emerald-100 font-medium mb-1">Alokasi Waktu</div>
+                        <div id="statTotalJP" class="text-xl sm:text-2xl font-extrabold text-amber-300">36 JP</div>
+                        <div class="text-[11px] text-emerald-100/80">2 JP / Minggu</div>
+                    </div>
+                    <div class="bg-white/15 backdrop-blur-xl border border-white/30 rounded-2xl p-3.5 sm:p-4 text-center shadow-inner">
+                        <div class="text-xs text-emerald-100 font-medium mb-1">Fase Aktif</div>
+                        <div id="statFase" class="text-xl sm:text-2xl font-extrabold text-white">Fase E</div>
+                        <div id="statKelasSem" class="text-[11px] text-emerald-100/80">X • Ganjil</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== MAIN INTERACTIVE WORKSPACE ==================== -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
+
+        <!-- Control Panel: Class Tabs, Semester Switcher, Search & View Toggle -->
+        <div class="liquid-glass rounded-3xl p-4 sm:p-5 space-y-4 no-print">
+            <!-- Row 1: Class & Semester Selectors -->
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <!-- Class Tabs -->
+                <div class="flex flex-wrap gap-2" role="tablist">
+                    <button onclick="setKelas('X')" id="tab-X" class="kelas-tab px-4 py-2.5 rounded-2xl text-sm font-semibold transition flex items-center gap-2 cursor-pointer">
+                        <i class="fa-solid fa-layer-group"></i> Kelas X <span class="text-xs opacity-80">(Fase E)</span>
+                    </button>
+                    <button onclick="setKelas('XI')" id="tab-XI" class="kelas-tab px-4 py-2.5 rounded-2xl text-sm font-semibold transition flex items-center gap-2 cursor-pointer">
+                        <i class="fa-solid fa-code"></i> Kelas XI <span class="text-xs opacity-80">(Fase F)</span>
+                    </button>
+                    <button onclick="setKelas('XII')" id="tab-XII" class="kelas-tab px-4 py-2.5 rounded-2xl text-sm font-semibold transition flex items-center gap-2 cursor-pointer">
+                        <i class="fa-solid fa-robot"></i> Kelas XII <span class="text-xs opacity-80">(Fase F)</span>
+                    </button>
+                </div>
+
+                <!-- Semester Pills -->
+                <div class="inline-flex liquid-pill-track p-1 rounded-2xl self-start md:self-auto">
+                    <button onclick="setSemester('Ganjil')" id="sem-Ganjil" class="sem-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer">
+                        Semester Ganjil
+                    </button>
+                    <button onclick="setSemester('Genap')" id="sem-Genap" class="sem-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer">
+                        Semester Genap
+                    </button>
+                    <button onclick="setSemester('Semua')" id="sem-Semua" class="sem-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer">
+                        Semua
+                    </button>
+                </div>
+            </div>
+
+            <hr class="border-white/60">
+
+            <!-- Row 2: Search, Element Filter, View Mode -->
+            <div class="flex flex-col lg:flex-row gap-3 items-stretch lg:items-center justify-between">
+                <!-- Search Box -->
+                <div class="relative flex-grow max-w-md">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+                    <input 
+                        type="text" 
+                        id="searchInput" 
+                        oninput="renderATP()"
+                        placeholder="Cari materi, TP, nilai Islam, atau asesmen..." 
+                        class="w-full pl-10 pr-4 py-2.5 rounded-2xl liquid-input outline-none text-sm text-slate-800 placeholder-slate-400 transition"
+                    >
+                </div>
+
+                <div class="flex flex-wrap items-center gap-3">
+                    <!-- Element Filter -->
+                    <div class="relative flex-grow sm:flex-grow-0">
+                        <select 
+                            id="elemenFilter" 
+                            onchange="renderATP()"
+                            class="w-full sm:w-64 appearance-none pl-3.5 pr-9 py-2.5 rounded-2xl liquid-input outline-none text-sm font-semibold text-slate-700 cursor-pointer transition"
+                        >
+                            <option value="Semua">Semua Elemen</option>
+                            <option value="Berpikir Komputasional">Berpikir Komputasional</option>
+                            <option value="Literasi Digital">Literasi Digital</option>
+                            <option value="Algoritma Pemrograman">Algoritma Pemrograman</option>
+                            <option value="Analisis Data">Analisis Data</option>
+                            <option value="Literasi dan Etika KA">Literasi dan Etika KA</option>
+                            <option value="Pemanfaatan & Pengembangan KA">Pemanfaatan & Pengembangan KA</option>
+                        </select>
+                        <i class="fa-solid fa-chevron-down absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs pointer-events-none"></i>
+                    </div>
+
+                    <!-- View Toggle -->
+                    <div class="inline-flex liquid-pill-track p-1 rounded-2xl">
+                        <button onclick="setViewMode('card')" id="view-card" class="view-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-medium flex items-center gap-1.5 transition cursor-pointer">
+                            <i class="fa-solid fa-grip"></i> Kartu
+                        </button>
+                        <button onclick="setViewMode('table')" id="view-table" class="view-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-medium flex items-center gap-1.5 transition cursor-pointer">
+                            <i class="fa-solid fa-table"></i> Tabel
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dynamic Capaian Pembelajaran (CP) Box -->
+        <div id="cpContainer" class="liquid-glass rounded-3xl p-4 sm:p-5">
+            <div class="flex items-start justify-between gap-3 cursor-pointer" onclick="toggleCP()">
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white flex items-center justify-center flex-shrink-0 shadow-sm">
+                        <i class="fa-solid fa-bullseye text-sm"></i>
+                    </div>
+                    <div>
+                        <h3 id="cpTitle" class="text-sm sm:text-base font-extrabold text-emerald-950">
+                            Capaian Pembelajaran Elemen Terkait
+                        </h3>
+                        <p class="text-xs text-emerald-700 font-medium">Klik untuk menyembunyikan/menampilkan rincian CP</p>
+                    </div>
+                </div>
+                <i id="cpChevron" class="fa-solid fa-chevron-up text-emerald-700 mt-1 transition-transform"></i>
+            </div>
+            <div id="cpContent" class="mt-3.5 pt-3.5 border-t border-white/60 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 text-xs sm:text-sm text-slate-700">
+                <!-- Populated dynamically by JS -->
+            </div>
+        </div>
+
+        <!-- ATP Content Area (Cards or Table) -->
+        <div id="atpContainer">
+            <!-- Populated dynamically by JS -->
+        </div>
+
+        <!-- Empty State (if search has no results) -->
+        <div id="emptyState" class="hidden liquid-glass rounded-3xl p-10 text-center space-y-3">
+            <div class="w-14 h-14 rounded-2xl bg-white/70 border border-white text-slate-400 flex items-center justify-center mx-auto text-2xl shadow-sm">
+                <i class="fa-solid fa-folder-open"></i>
+            </div>
+            <h4 class="text-base font-bold text-slate-800">Data ATP tidak ditemukan</h4>
+            <p class="text-sm text-slate-600 max-w-md mx-auto">Coba ubah kata kunci pencarian atau reset filter elemen untuk melihat seluruh Tujuan Pembelajaran.</p>
+            <button onclick="resetFilters()" class="px-4 py-2 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 text-white text-sm font-semibold hover:from-emerald-700 hover:to-teal-700 shadow-md transition cursor-pointer">
+                Reset Filter
+            </button>
+        </div>
+
+        <!-- Lembar Pengesahan Section -->
+        <section class="liquid-glass rounded-3xl p-5 sm:p-6 print-break">
+            <div class="flex items-center gap-2.5 mb-5 pb-3 border-b border-white/60">
+                <div class="w-8 h-8 rounded-xl bg-emerald-500/15 text-emerald-700 flex items-center justify-center">
+                    <i class="fa-solid fa-file-signature text-base"></i>
+                </div>
+                <h3 class="text-base font-extrabold text-slate-900">Lembar Pengesahan Dokumen ATP</h3>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 text-sm">
+                <div class="p-4 rounded-2xl bg-white/55 border border-white/80 shadow-xs">
+                    <p class="text-slate-500 text-xs mb-1">Mengetahui,</p>
+                    <p class="font-semibold text-slate-800">Kepala SMA Islam Terpadu Al Ishlah Gorontalo</p>
+                    <div class="h-14"></div>
+                    <p class="font-bold text-slate-900 underline decoration-emerald-500/50 underline-offset-4">Herlis Setiawan Karim</p>
+                    <p class="text-xs text-slate-500 mt-1">NIP/NIY. ..................................................</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-white/55 border border-white/80 shadow-xs">
+                    <p class="text-slate-500 text-xs mb-1">Gorontalo, Juli 2026</p>
+                    <p class="font-semibold text-slate-800">Penyusun / Guru Mata Pelajaran</p>
+                    <div class="h-14"></div>
+                    <p class="font-bold text-slate-900 underline decoration-emerald-500/50 underline-offset-4">Rahmat Djafar, S.Pd., Gr.</p>
+                    <p class="text-xs text-slate-500 mt-1">NIP/NIY. ..................................................</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="px-4 sm:px-6 pb-6 pt-2 mt-4 no-print">
+        <div class="max-w-7xl mx-auto liquid-glass rounded-2xl px-5 py-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-600">
+            <div class="flex items-center gap-2 font-medium">
+                <img 
+                    src="https://iili.io/CewognV.png" 
+                    alt="Logo" 
+                    class="w-6 h-6 object-contain"
+                    onerror="this.style.display='none'"
+                >
+                <span>&copy; 2026 SMA Islam Terpadu Al Ishlah Gorontalo • Mata Pelajaran Koding & KA</span>
+            </div>
+            <div>
+                Mengacu pada Panduan Mata Pelajaran Koding & KA (BSKAP Kemendikdasmen, 2025)
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== MODAL 1: PROFIL GURU (Hanya muncul saat klik tombol Profil) ==================== -->
+    <div id="modalProfil" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/45 backdrop-blur-md transition-opacity">
+        <div class="liquid-glass-modal rounded-3xl max-w-3xl w-full max-h-[90vh] overflow-y-auto custom-scrollbar transform transition-all relative">
+            <!-- Tombol Tutup di Pojok Kanan Atas -->
+            <button onclick="closeModal('modalProfil')" class="absolute top-4 right-4 z-20 w-9 h-9 rounded-full bg-white/75 hover:bg-white border border-white text-slate-700 flex items-center justify-center shadow-sm transition cursor-pointer" title="Tutup">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="flex flex-col md:flex-row items-stretch">
+                <!-- Sisi Kiri: Foto Profil Full Tanpa Terpotong -->
+                <div class="md:w-5/12 bg-gradient-to-br from-emerald-600/20 via-teal-500/15 to-cyan-500/20 p-5 sm:p-6 flex items-center justify-center border-b md:border-b-0 md:border-r border-white/60">
+                    <div class="w-full flex items-center justify-center rounded-2xl bg-white/50 p-2 border border-white/80 shadow-md">
+                        <img 
+                            src="https://iili.io/of4TfLB.png" 
+                            alt="Foto Profil Rahmat Djafar, S.Pd., Gr." 
+                            class="w-full h-auto max-h-[380px] md:max-h-[440px] object-contain rounded-xl"
+                            onerror="this.onerror=null; this.src='https://placehold.co/320x420/059669/ffffff?text=Rahmat+Djafar';"
+                        >
+                    </div>
+                </div>
+
+                <!-- Sisi Kanan: Informasi Teks Profil Penyusun -->
+                <div class="md:w-7/12 p-6 sm:p-7 flex flex-col justify-between text-left">
+                    <div>
+                        <div class="inline-flex items-center gap-2 bg-emerald-500/15 border border-emerald-500/25 px-3 py-1 rounded-full text-emerald-800 text-xs font-bold mb-3">
+                            <i class="fa-solid fa-id-card"></i> Profil Guru Penyusun
+                        </div>
+
+                        <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900 leading-tight pr-8">
+                            Rahmat Djafar, S.Pd., Gr.
+                        </h3>
+                        <p class="text-sm font-semibold text-emerald-700 mt-1">
+                            Guru Mata Pelajaran Koding & Kecerdasan Artifisial
+                        </p>
+
+                        <div class="mt-5 space-y-3 bg-white/65 rounded-2xl p-4 border border-white/85 shadow-inner text-xs sm:text-sm">
+                            <div class="flex items-start gap-3">
+                                <i class="fa-solid fa-school text-emerald-600 mt-1 w-4 text-center flex-shrink-0"></i>
+                                <div>
+                                    <div class="text-slate-400 text-[11px] uppercase tracking-wider font-semibold">Satuan Pendidikan</div>
+                                    <div class="font-semibold text-slate-800">SMA Islam Terpadu Al Ishlah Gorontalo</div>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <i class="fa-solid fa-chalkboard-user text-emerald-600 mt-1 w-4 text-center flex-shrink-0"></i>
+                                <div>
+                                    <div class="text-slate-400 text-[11px] uppercase tracking-wider font-semibold">Jenjang Ampuan</div>
+                                    <div class="font-semibold text-slate-800">Fase E (Kelas X) & Fase F (Kelas XI & XII)</div>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <i class="fa-solid fa-calendar-check text-emerald-600 mt-1 w-4 text-center flex-shrink-0"></i>
+                                <div>
+                                    <div class="text-slate-400 text-[11px] uppercase tracking-wider font-semibold">Tahun Pelajaran</div>
+                                    <div class="font-semibold text-slate-800">2026 / 2027 (Semester Ganjil & Genap)</div>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <i class="fa-solid fa-award text-emerald-600 mt-1 w-4 text-center flex-shrink-0"></i>
+                                <div>
+                                    <div class="text-slate-400 text-[11px] uppercase tracking-wider font-semibold">Fokus Kurikulum</div>
+                                    <div class="font-semibold text-slate-800">Pembelajaran Mendalam (Deep Learning) & Integrasi Nilai Islam SIT</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-6 flex justify-end">
+                        <button onclick="closeModal('modalProfil')" class="w-full sm:w-auto px-6 py-2.5 rounded-2xl bg-slate-900/90 hover:bg-slate-900 text-white text-sm font-semibold shadow-md transition cursor-pointer">
+                            Tutup Profil
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL 2: DETAIL TUJUAN PEMBELAJARAN ==================== -->
+    <div id="modalDetail" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/45 backdrop-blur-md">
+        <div class="liquid-glass-modal rounded-3xl max-w-2xl w-full max-h-[90vh] flex flex-col overflow-hidden">
+            <!-- Header -->
+            <div class="px-6 py-4 bg-white/55 border-b border-white/75 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-2 flex-wrap">
+                    <span id="detKode" class="px-3 py-1 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 text-white text-xs font-bold shadow-xs">10.1</span>
+                    <span id="detElemen" class="px-3 py-1 rounded-xl bg-sky-100/80 border border-sky-200/70 text-sky-900 text-xs font-semibold">Elemen</span>
+                    <span id="detJP" class="px-3 py-1 rounded-xl bg-amber-100/80 border border-amber-200/70 text-amber-900 text-xs font-bold">6 JP</span>
+                </div>
+                <button onclick="closeModal('modalDetail')" class="w-8 h-8 rounded-full bg-white/70 hover:bg-white border border-white text-slate-600 flex items-center justify-center transition cursor-pointer flex-shrink-0 shadow-xs">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Body -->
+            <div class="p-6 overflow-y-auto custom-scrollbar space-y-4 text-sm">
+                <div>
+                    <div class="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1">Materi Inti</div>
+                    <h3 id="detMateri" class="text-lg sm:text-xl font-extrabold text-slate-900"></h3>
+                </div>
+
+                <div class="p-4 rounded-2xl bg-emerald-50/75 border border-emerald-200/70">
+                    <div class="text-xs font-bold text-emerald-800 uppercase tracking-wider mb-1 flex items-center gap-1.5">
+                        <i class="fa-solid fa-bullseye"></i> Tujuan Pembelajaran
+                    </div>
+                    <p id="detTP" class="text-slate-800 font-medium leading-relaxed"></p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="p-4 rounded-2xl bg-white/65 border border-white/85">
+                        <div class="text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5 flex items-center gap-1.5">
+                            <i class="fa-solid fa-brain text-indigo-600"></i> Kompetensi (Behaviour)
+                        </div>
+                        <p id="detKompetensi" class="text-slate-700 leading-relaxed"></p>
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-amber-50/70 border border-amber-200/70">
+                        <div class="text-xs font-bold text-amber-900 uppercase tracking-wider mb-1.5 flex items-center gap-1.5">
+                            <i class="fa-solid fa-mosque text-amber-600"></i> Kekhasan SIT (Nilai Islam)
+                        </div>
+                        <p id="detSIT" class="text-slate-800 leading-relaxed"></p>
+                    </div>
+                </div>
+
+                <div class="p-4 rounded-2xl bg-sky-50/70 border border-sky-200/70">
+                    <div class="text-xs font-bold text-sky-900 uppercase tracking-wider mb-1.5 flex items-center gap-1.5">
+                        <i class="fa-solid fa-clipboard-check text-sky-600"></i> Asesmen (Condition)
+                    </div>
+                    <p id="detAsesmen" class="text-slate-800 leading-relaxed"></p>
+                </div>
+
+                <div class="p-4 rounded-2xl bg-white/65 border border-white/85">
+                    <div class="text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5 flex items-center gap-1.5">
+                        <i class="fa-solid fa-school-flag text-emerald-600"></i> Karakteristik / Potensi Sekolah Terkait
+                    </div>
+                    <p id="detPotensi" class="text-slate-700 leading-relaxed"></p>
+                </div>
+
+                <div>
+                    <div class="text-xs font-bold text-slate-700 uppercase tracking-wider mb-2 flex items-center gap-1.5">
+                        <i class="fa-solid fa-star text-amber-500"></i> Dimensi Profil Lulusan
+                    </div>
+                    <div id="detDPL" class="flex flex-wrap gap-2"></div>
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <div class="px-6 py-3.5 bg-white/55 border-t border-white/75 flex items-center justify-between gap-3">
+                <button onclick="copyCurrentTP()" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/25 text-emerald-800 text-xs sm:text-sm font-semibold transition cursor-pointer">
+                    <i class="fa-regular fa-copy"></i> Salin Ringkasan TP
+                </button>
+                <button onclick="closeModal('modalDetail')" class="px-5 py-2 rounded-xl bg-slate-900/90 hover:bg-slate-900 text-white text-xs sm:text-sm font-semibold transition cursor-pointer">
+                    Tutup
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL 3: PANDUAN PEMBELAJARAN MENDALAM ==================== -->
+    <div id="modalPanduan" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/45 backdrop-blur-md">
+        <div class="liquid-glass-modal rounded-3xl max-w-2xl w-full max-h-[90vh] flex flex-col overflow-hidden">
+            <div class="px-6 py-4 bg-gradient-to-r from-emerald-700/90 to-teal-700/90 text-white flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <i class="fa-solid fa-book-open text-amber-300"></i>
+                    <h3 class="font-bold text-base sm:text-lg">Catatan Analisis Kurikulum & Pembelajaran Mendalam</h3>
+                </div>
+                <button onclick="closeModal('modalPanduan')" class="w-8 h-8 rounded-full bg-white/20 hover:bg-white/35 border border-white/30 text-white flex items-center justify-center transition cursor-pointer">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="p-6 overflow-y-auto custom-scrollbar space-y-5 text-sm text-slate-700 leading-relaxed">
+                <p class="bg-emerald-50/80 border border-emerald-200/80 rounded-2xl p-4 text-emerald-950">
+                    Dokumen Alur Tujuan Pembelajaran (ATP) ini disusun berdasarkan <strong>Panduan Mata Pelajaran Koding dan Kecerdasan Artifisial (BSKAP Kemendikdasmen, 2025)</strong> dengan pendekatan <strong>Pembelajaran Mendalam (Deep Learning)</strong>.
+                </p>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="p-4 rounded-2xl bg-white/65 border border-white/85">
+                        <h4 class="font-bold text-slate-900 mb-2 flex items-center gap-2">
+                            <i class="fa-solid fa-compass text-emerald-600"></i> 3 Prinsip Pembelajaran
+                        </h4>
+                        <ul class="space-y-1.5 list-disc list-inside">
+                            <li><strong>Berkesadaran</strong> (<em>mindful</em>)</li>
+                            <li><strong>Bermakna</strong> (<em>meaningful</em>)</li>
+                            <li><strong>Menggembirakan</strong> (<em>joyful</em>)</li>
+                        </ul>
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-white/65 border border-white/85">
+                        <h4 class="font-bold text-slate-900 mb-2 flex items-center gap-2">
+                            <i class="fa-solid fa-arrows-spin text-teal-600"></i> 3 Pengalaman Belajar
+                        </h4>
+                        <ul class="space-y-1.5 list-disc list-inside">
+                            <li><strong>Memahami</strong> (konstruksi konsep)</li>
+                            <li><strong>Mengaplikasi</strong> (kontekstual & proyek)</li>
+                            <li><strong>Merefleksi</strong> (evaluasi & regulasi diri)</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="p-4 rounded-2xl bg-white/65 border border-white/85">
+                    <h4 class="font-bold text-slate-900 mb-2.5 flex items-center gap-2">
+                        <i class="fa-solid fa-graduation-cap text-amber-600"></i> 8 Dimensi Profil Lulusan
+                    </h4>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 rounded-full bg-white/85 border border-white text-xs font-semibold text-slate-700 shadow-xs">1. Keimanan & Ketakwaan terhadap Tuhan YME</span>
+                        <span class="px-3 py-1 rounded-full bg-white/85 border border-white text-xs font-semibold text-slate-700 shadow-xs">2. Kewargaan</span>
+                        <span class="px-3 py-1 rounded-full bg-white/85 border border-white text-xs font-semibold text-slate-700 shadow-xs">3. Penalaran Kritis</span>
+                        <span class="px-3 py-1 rounded-full bg-white/85 border border-white text-xs font-semibold text-slate-700 shadow-xs">4. Kreativitas</span>
+                        <span class="px-3 py-1 rounded-full bg-white/85 border border-white text-xs font-semibold text-slate-700 shadow-xs">5. Kolaborasi</span>
+                        <span class="px-3 py-1 rounded-full bg-white/85 border border-white text-xs font-semibold text-slate-700 shadow-xs">6. Kemandirian</span>
+                        <span class="px-3 py-1 rounded-full bg-white/85 border border-white text-xs font-semibold text-slate-700 shadow-xs">7. Kesehatan</span>
+                        <span class="px-3 py-1 rounded-full bg-white/85 border border-white text-xs font-semibold text-slate-700 shadow-xs">8. Komunikasi</span>
+                    </div>
+                </div>
+
+                <div class="p-4 rounded-2xl bg-amber-50/75 border border-amber-200/80 text-amber-950">
+                    <h4 class="font-bold mb-1 flex items-center gap-2">
+                        <i class="fa-regular fa-clock text-amber-700"></i> Alokasi Waktu (JP)
+                    </h4>
+                    <p class="text-xs sm:text-sm">
+                        Dirancang dengan asumsi standar mata pelajaran pilihan <strong>2 JP per minggu</strong> (36 JP per semester untuk Kelas X, XI, dan XII Ganjil; serta 32 JP untuk Kelas XII Genap). Total keseluruhan 3 jenjang adalah <strong>212 JP (40 Tujuan Pembelajaran)</strong> dan bersifat fleksibel sesuai KOSP.
+                    </p>
+                </div>
+            </div>
+            <div class="px-6 py-3.5 bg-white/55 border-t border-white/75 text-right">
+                <button onclick="closeModal('modalPanduan')" class="px-5 py-2 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white text-sm font-semibold shadow-sm transition cursor-pointer">
+                    Mengerti
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== TOAST NOTIFICATION ==================== -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 px-4 py-3 rounded-2xl bg-slate-900/85 backdrop-blur-xl border border-white/20 text-white text-sm font-medium shadow-2xl">
+        <i class="fa-solid fa-circle-check text-emerald-400"></i>
+        <span id="toastMsg">Berhasil disalin!</span>
+    </div>
+
+    <!-- ==================== JAVASCRIPT DATA & LOGIC ==================== -->
+    <script>
+        // Capaian Pembelajaran (CP) per Kelas & Semester
+        const cpData = {
+            "X-Ganjil": [
+                { elemen: "Berpikir Komputasional", desc: "Menerapkan berpikir komputasional untuk memecahkan permasalahan sehari-hari yang kompleks." },
+                { elemen: "Literasi Digital", desc: "Menerapkan produksi dan diseminasi konten digital dalam bentuk sajian multimedia." },
+                { elemen: "Algoritma Pemrograman", desc: "Membandingkan beberapa algoritma dan menerapkan algoritma pemrograman untuk menghasilkan aplikasi." }
+            ],
+            "X-Genap": [
+                { elemen: "Analisis Data", desc: "Memahami konsep dasar basis data dan menerapkan pengolahan data pada basis data." },
+                { elemen: "Literasi dan Etika KA", desc: "Memahami bagaimana KA mengenali pola citra dan suara, memahami profesi di bidang KA, serta memahami tanggung jawab etika dan hukum manusia atas penggunaan KA." },
+                { elemen: "Pemanfaatan & Pengembangan KA", desc: "Menerapkan prompt engineering pada KA generatif, mengevaluasi konten berbasis KA, dan memahami AI system design melalui proses design thinking." }
+            ],
+            "XI-Ganjil": [
+                { elemen: "Berpikir Komputasional", desc: "Menerapkan berpikir komputasional untuk memecahkan permasalahan kompleks di kehidupan masyarakat." },
+                { elemen: "Literasi Digital", desc: "Menerapkan produksi dan diseminasi konten digital tingkat lanjut untuk mendukung pengembangan aplikasi dan KA." },
+                { elemen: "Algoritma Pemrograman", desc: "Memahami algoritma, menerapkan pemrograman berorientasi objek, dan menerapkan engineering process." },
+                { elemen: "Analisis Data", desc: "Memahami data encoding." }
+            ],
+            "XI-Genap": [
+                { elemen: "Analisis Data", desc: "Menerapkan basis data dalam pengembangan aplikasi." },
+                { elemen: "Literasi dan Etika KA", desc: "Memahami dampak KA terhadap ketenagakerjaan dan memahami bahwa pengembang KA harus bertanggung jawab serta mematuhi prinsip human-centered dan etika." },
+                { elemen: "Pemanfaatan & Pengembangan KA", desc: "Memahami dasar-dasar algoritma Machine Learning, dasar-dasar Natural Language Processing, dan mengembangkan model KA sederhana." }
+            ],
+            "XII-Ganjil": [
+                { elemen: "Berpikir Komputasional", desc: "Menerapkan berpikir komputasional untuk melakukan prediksi berdasarkan data." },
+                { elemen: "Literasi Digital", desc: "Menerapkan produksi dan diseminasi konten digital tingkat lanjut untuk mendukung pengembangan aplikasi dan KA." },
+                { elemen: "Algoritma Pemrograman", desc: "Mengembangkan aplikasi untuk perangkat Internet of Things (IoT) atau aplikasi kompleks lainnya." }
+            ],
+            "XII-Genap": [
+                { elemen: "Analisis Data", desc: "Memahami mahadata (big data)." },
+                { elemen: "Literasi dan Etika KA", desc: "Memahami dampak KA terhadap ekonomi dan bidang lainnya serta prinsip etika pengembangan KA." },
+                { elemen: "Pemanfaatan & Pengembangan KA", desc: "Mengembangkan aplikasi dengan menggunakan model KA yang sudah ada dan menyelesaikan permasalahan sederhana dalam kehidupan sehari-hari dengan menggunakan KA." }
+            ]
+        };
+
+        // Seluruh Data ATP (40 Tujuan Pembelajaran dari Dokumen Resmi)
+        const atpData = [
+            // ================= KELAS X - GANJIL =================
+            {
+                kode: "10.1", kelas: "X", fase: "Fase E", semester: "Ganjil",
+                elemen: "Berpikir Komputasional",
+                materi: "Pemecahan Masalah Kompleks Sehari-hari",
+                tp: "Menerapkan berpikir komputasional (dekomposisi, pengenalan pola, abstraksi, algoritma) untuk memecahkan permasalahan kompleks sehari-hari.",
+                kompetensi: "Menganalisis akar masalah kompleks dan merancang solusi sistematis dalam bentuk diagram alir/pseudocode.",
+                sit: "Tafakkur & Sunnatullah: Mensyukuri karunia akal untuk berpikir teratur dan mencari solusi maslahat (QS. Ali Imran: 190-191).",
+                asesmen: "Asesmen Proses & Sumatif: Studi kasus pemecahan masalah nyata (unplugged/plugged) dan penyusunan peta konsep/diagram alir solusi.",
+                jp: 6,
+                dpl: ["Penalaran Kritis", "Kreativitas", "Kemandirian"],
+                potensi: "Pengelolaan jadwal piket/kegiatan asrama/sekolah, antrean kantin sehat, dan pengelolaan sampah lingkungan SMAIT Al Ishlah."
+            },
+            {
+                kode: "10.2", kelas: "X", fase: "Fase E", semester: "Ganjil",
+                elemen: "Literasi Digital",
+                materi: "Konsep Multimedia",
+                tp: "Memahami konsep, elemen, dan prinsip desain sajian multimedia yang efektif dan beretika.",
+                kompetensi: "Menjelaskan karakteristik elemen multimedia (teks, gambar, audio, video, animasi) dan menganalisis kualitas sajiannya.",
+                sit: "Adab Digital & Estetika Islam: Memahami keindahan (Jamal) dan menjaga etika visual (menutup aurat, tidak mengandung unsur haram/hoaks).",
+                asesmen: "Asesmen Awal & Formatif: Analisis studi kasus perbandingan kualitas konten multimedia pada LKPD dan jurnal refleksi diri.",
+                jp: 4,
+                dpl: ["Penalaran Kritis", "Komunikasi", "Keimanan & Ketakwaan"],
+                potensi: "Pemanfaatan Lab Komputer, perpustakaan digital, dan media informasi sekolah (mading digital/TV informasi)."
+            },
+            {
+                kode: "10.3", kelas: "X", fase: "Fase E", semester: "Ganjil",
+                elemen: "Literasi Digital",
+                materi: "Teknik Produksi Konten Multimedia",
+                tp: "Menerapkan teknik produksi konten digital dalam bentuk sajian multimedia interaktif.",
+                kompetensi: "Merancang naskah/storyboard dan memproduksi konten multimedia menggunakan aplikasi desain/editing.",
+                sit: "Itqan (Profesionalisme) & Dakwah Kreatif: Berkarya secara sungguh-sungguh untuk menyebarkan pesan kebaikan (Amar Ma'ruf).",
+                asesmen: "Asesmen Sumatif (Produk): Proyek pembuatan video edukasi/infografis interaktif berbasis storyboard.",
+                jp: 6,
+                dpl: ["Kreativitas", "Kolaborasi", "Kemandirian"],
+                potensi: "Integrasi dengan ekstrakurikuler Jurnalistik/Desain Grafis serta promosi budaya Islami dan kearifan lokal Gorontalo."
+            },
+            {
+                kode: "10.4", kelas: "X", fase: "Fase E", semester: "Ganjil",
+                elemen: "Literasi Digital",
+                materi: "Diseminasi Konten Multimedia",
+                tp: "Menerapkan strategi diseminasi konten multimedia secara aman, legal, dan bertanggung jawab di platform digital.",
+                kompetensi: "Mempublikasikan konten multimedia dengan memperhatikan lisensi/HaKI, privasi, dan etika bermedia.",
+                sit: "Qaulan Sadidan (QS. Al-Ahzab: 70) & Tabayyun: Menyebarkan informasi yang benar, santun, dan terverifikasi serta menghargai karya orang lain (tidak plagiat).",
+                asesmen: "Asesmen Kinerja: Unggah portofolio konten digital ke LMS/media sosial sekolah disertai laporan evaluasi jangkauan & etika.",
+                jp: 4,
+                dpl: ["Kewargaan", "Komunikasi", "Keimanan & Ketakwaan"],
+                potensi: "Pemanfaatan kanal media sosial resmi SMAIT Al Ishlah Gorontalo dan kegiatan syiar OSIS/Rohis."
+            },
+            {
+                kode: "10.5", kelas: "X", fase: "Fase E", semester: "Ganjil",
+                elemen: "Algoritma Pemrograman",
+                materi: "Perbandingan Algoritma",
+                tp: "Melakukan perbandingan efisiensi beberapa algoritma pencarian (searching) dan pengurutan (sorting).",
+                kompetensi: "Membandingkan kompleksitas waktu, kelebihan, dan kekurangan berbagai algoritma (Linear/Binary Search; Bubble/Quick/Merge Sort).",
+                sit: "Efisiensi & Menjauhi Tabdzir: Menghargai waktu dan sumber daya agar bekerja efektif dan tidak mubazir (QS. Al-Isra: 27).",
+                asesmen: "Asesmen Formatif & Sumatif: Simulasi visualisasi (VisuAlgo/Python Tutor) dan laporan eksperimen perbandingan waktu eksekusi pada dataset.",
+                jp: 6,
+                dpl: ["Penalaran Kritis", "Kolaborasi", "Komunikasi"],
+                potensi: "Pemanfaatan Lab Komputer, Google Colab, dan studi kasus pencarian data buku perpustakaan/daftar nilai siswa."
+            },
+            {
+                kode: "10.6", kelas: "X", fase: "Fase E", semester: "Ganjil",
+                elemen: "Algoritma Pemrograman",
+                materi: "Pemrograman Berbasis Teks",
+                tp: "Menerapkan algoritma pemrograman berbasis teks (Python/C++) untuk menghasilkan aplikasi sederhana.",
+                kompetensi: "Menulis, mengeksekusi, dan memodifikasi kode program terstruktur (variabel, percabangan, perulangan, fungsi).",
+                sit: "Amanah & Ketekunan (Mujahadah): Melatih kesabaran, ketelitian, dan kejujuran dalam menyusun logika program secara orisinal.",
+                asesmen: "Asesmen Proyek (PjBL): Pembuatan aplikasi berbasis teks sederhana (misal: kalkulator zakat/infaq atau sistem kasir koperasi).",
+                jp: 6,
+                dpl: ["Penalaran Kritis", "Kreativitas", "Kemandirian"],
+                potensi: "Kontekstualisasi dengan kegiatan Koperasi Siswa, perhitungan zakat/infaq sekolah, atau pengolahan nilai harian."
+            },
+            {
+                kode: "10.7", kelas: "X", fase: "Fase E", semester: "Ganjil",
+                elemen: "Algoritma Pemrograman",
+                materi: "Melakukan Debugging",
+                tp: "Menerapkan teknik debugging dan penyempurnaan kode sumber (source code refinement) pada program.",
+                kompetensi: "Mengidentifikasi jenis kesalahan (syntax, runtime, logic error) dan memperbaiki kode agar berjalan optimal.",
+                sit: "Muhasabah (Introspeksi Diri): Membiasakan diri memeriksa kesalahan dengan lapang dada dan terus melakukan perbaikan (Ishlah).",
+                asesmen: "Asesmen Kinerja (Praktik): Tantangan bug-hunting (memperbaiki kode bermasalah) dan dokumentasi log perbaikan kode.",
+                jp: 4,
+                dpl: ["Penalaran Kritis", "Kemandirian"],
+                potensi: "Budaya belajar reflektif dan kolaboratif (peer-review kode antar murid) di laboratorium komputer."
+            },
+
+            // ================= KELAS X - GENAP =================
+            {
+                kode: "10.8", kelas: "X", fase: "Fase E", semester: "Genap",
+                elemen: "Analisis Data",
+                materi: "Konsep Basis Data",
+                tp: "Memahami konsep dasar basis data (skema, tabel, baris, kolom, kunci/key, dan integritas data).",
+                kompetensi: "Menjelaskan struktur basis data relasional dan merancang skema tabel sederhana untuk kebutuhan nyata.",
+                sit: "Amanah Pencatatan (QS. Al-Baqarah: 282): Meneladani perintah mencatat transaksi dan data secara rapi, akurat, dan dapat dipertanggungjawabkan.",
+                asesmen: "Asesmen Formatif: Kuis pemahaman konsep dan perancangan diagram tabel (ERD sederhana) pada LKPD.",
+                jp: 4,
+                dpl: ["Penalaran Kritis", "Kemandirian"],
+                potensi: "Studi kasus pendataan presensi siswa, hafalan Al-Qur'an (mutaba'ah tahfidz), dan inventaris sekolah."
+            },
+            {
+                kode: "10.9", kelas: "X", fase: "Fase E", semester: "Genap",
+                elemen: "Analisis Data",
+                materi: "Perangkat Lunak Basis Data",
+                tp: "Menerapkan penggunaan perangkat lunak manajemen basis data (DBMS) untuk menyimpan dan mengorganisasi data.",
+                kompetensi: "Mengoperasikan perangkat lunak DBMS (misal: SQLite/MySQL/Spreadsheet terstruktur) untuk membuat tabel dan relasi.",
+                sit: "Keteraturan & Keamanan Data: Menjaga kerahasiaan data pribadi orang lain sebagai bentuk menjaga amanah.",
+                asesmen: "Asesmen Kinerja (Praktik): Praktik membuat database sederhana beserta tabel dan input data awal di Lab Komputer.",
+                jp: 4,
+                dpl: ["Kemandirian", "Penalaran Kritis"],
+                potensi: "Pemanfaatan fasilitas Lab Komputer dan perangkat lunak open-source DBMS."
+            },
+            {
+                kode: "10.10", kelas: "X", fase: "Fase E", semester: "Genap",
+                elemen: "Analisis Data",
+                materi: "Perintah-perintah dalam Pengelolaan Basis Data",
+                tp: "Menerapkan perintah-perintah dasar pengelolaan basis data (CRUD/SQL dasar) untuk mengolah informasi.",
+                kompetensi: "Menulis dan menjalankan perintah query untuk menambah, membaca, memperbarui, menyaring, dan menghapus data.",
+                sit: "Sidiq (Integritas Data): Memastikan manipulasi data dilakukan secara jujur, valid, dan tidak memalsukan fakta.",
+                asesmen: "Asesmen Sumatif (Proyek Mini): Proyek sistem pengelolaan data peminjaman buku perpustakaan atau data ekstrakurikuler sekolah.",
+                jp: 6,
+                dpl: ["Penalaran Kritis", "Kreativitas", "Kolaborasi"],
+                potensi: "Kolaborasi lintas mapel (Ekonomi/Perpustakaan) dalam pengelolaan data stok barang koperasi atau katalog buku."
+            },
+            {
+                kode: "10.11", kelas: "X", fase: "Fase E", semester: "Genap",
+                elemen: "Literasi dan Etika KA",
+                materi: "Pengenalan Pola Citra dan Suara oleh KA",
+                tp: "Memahami prinsip kerja Kecerdasan Artifisial dalam mengenali pola citra (computer vision) dan suara (speech recognition).",
+                kompetensi: "Menjelaskan proses input sensor, ekstraksi fitur/pola, dan klasifikasi citra/suara oleh sistem KA.",
+                sit: "Tadabbur Ciptaan Allah: Menyadari kehebatan penglihatan dan pendengaran manusia ciptaan Allah yang jauh melampaui mesin (QS. As-Sajdah: 9).",
+                asesmen: "Asesmen Formatif: Eksperimen klasifikasi gambar/suara (misal: Teachable Machine) dan laporan analisis hasil pengenalan pola.",
+                jp: 4,
+                dpl: ["Penalaran Kritis", "Keimanan & Ketakwaan"],
+                potensi: "Pemanfaatan perangkat digital sekolah dan studi kasus pengenalan objek lokal (misal: klasifikasi jenis tanaman/sampah sekolah)."
+            },
+            {
+                kode: "10.12", kelas: "X", fase: "Fase E", semester: "Genap",
+                elemen: "Literasi dan Etika KA",
+                materi: "Profesi di Bidang Kecerdasan Artifisial",
+                tp: "Memahami berbagai profesi di bidang Kecerdasan Artifisial beserta kompetensi dan peran strategisnya.",
+                kompetensi: "Mengidentifikasi ragam profesi KA (AI Engineer, Data Scientist, AI Ethicist) dan memetakan minat pengembangan diri.",
+                sit: "Ikhtiar & Visi Masa Depan (QS. Al-Hasyr: 18): Mempersiapkan diri menjadi generasi muslim profesional yang bermanfaat bagi umat.",
+                asesmen: "Asesmen Formatif: Eksplorasi karier digital dan penyusunan peta rencana pengembangan diri (refleksi minat bakat).",
+                jp: 2,
+                dpl: ["Kemandirian", "Komunikasi", "Kewargaan"],
+                potensi: "Kolaborasi dengan Guru BK dalam pemetaan minat/bakat dan pengenalan profesi teknologi masa depan."
+            },
+            {
+                kode: "10.13", kelas: "X", fase: "Fase E", semester: "Genap",
+                elemen: "Literasi dan Etika KA",
+                materi: "Konsekuensi Pemanfaatan KA",
+                tp: "Memahami konsekuensi etika, hukum, dan sosial dari pemanfaatan KA serta tanggung jawab manusia dalam pengambilan keputusan.",
+                kompetensi: "Menganalisis risiko KA (bias, pelanggaran privasi, ketergantungan kognitif) dan merumuskan sikap etis pengguna.",
+                sit: "Mas'uliyah (Tanggung Jawab): Menyadari bahwa setiap keputusan dan amal perbuatan manusia akan dimintai pertanggungjawaban, bukan dibebankan pada mesin.",
+                asesmen: "Asesmen Formatif (Diskusi/Role Play): Analisis studi kasus dilema etika KA dan penyusunan piagam etika penggunaan KA di kelas.",
+                jp: 4,
+                dpl: ["Keimanan & Ketakwaan", "Kewargaan", "Penalaran Kritis"],
+                potensi: "Penguatan budaya akademik jujur (anti-plagiarisme) di lingkungan SMAIT Al Ishlah Gorontalo."
+            },
+            {
+                kode: "10.14", kelas: "X", fase: "Fase E", semester: "Genap",
+                elemen: "Pemanfaatan & Pengembangan KA",
+                materi: "Prompt Engineering",
+                tp: "Menerapkan teknik prompt engineering yang spesifik, kontekstual, dan reflektif pada platform KA generatif.",
+                kompetensi: "Menyusun dan menyempurnakan prompt terstruktur (peran, konteks, instruksi, batasan) untuk menghasilkan output berkualitas.",
+                sit: "Komunikasi Efektif & Beradab: Melatih kejelasan berpikir dan niat yang lurus dalam memanfaatkan teknologi sebagai alat bantu belajar.",
+                asesmen: "Asesmen Kinerja (Gamifikasi): Tantangan menyusun prompt terbaik secara kolaboratif untuk memecahkan skenario belajar/proyek.",
+                jp: 4,
+                dpl: ["Kreativitas", "Komunikasi", "Kolaborasi"],
+                potensi: "Integrasi pemanfaatan KA generatif untuk mendukung tugas lintas mata pelajaran secara terarah."
+            },
+            {
+                kode: "10.15", kelas: "X", fase: "Fase E", semester: "Genap",
+                elemen: "Pemanfaatan & Pengembangan KA",
+                materi: "Evaluasi Konten Berbasis KA",
+                tp: "Mengevaluasi akurasi, kualitas, bias, dan keandalan konten yang dihasilkan oleh sistem KA generatif.",
+                kompetensi: "Melakukan verifikasi fakta (lateral reading), mendeteksi halusinasi/bias KA, dan menyunting ulang konten secara kritis.",
+                sit: "Tabayyun & Kritis terhadap Informasi (QS. Al-Hujurat: 6): Tidak menelan mentah-mentah output KA tanpa verifikasi kebenaran dari sumber kredibel.",
+                asesmen: "Asesmen Formatif: Lembar perbandingan dan evaluasi kritis jawaban dari 2-3 platform KA berbeda pada topik yang sama.",
+                jp: 4,
+                dpl: ["Penalaran Kritis", "Kemandirian"],
+                potensi: "Literasi informasi digital siswa dalam menyaring konten keagamaan, sains, dan berita lokal/nasional."
+            },
+            {
+                kode: "10.16", kelas: "X", fase: "Fase E", semester: "Genap",
+                elemen: "Pemanfaatan & Pengembangan KA",
+                materi: "Perancangan Sistem KA (Design Thinking)",
+                tp: "Menerapkan perancangan konsep sistem KA (AI system design) melalui tahapan proses design thinking.",
+                kompetensi: "Merancang prototipe konsep sistem KA mulai dari empati, definisi masalah, ideasi, hingga desain solusi berpusat pada pengguna.",
+                sit: "Rahmatan lil 'Alamin: Merancang inovasi teknologi yang empatik, inklusif, dan membawa kemaslahatan nyata bagi sesama.",
+                asesmen: "Asesmen Sumatif (Proyek Akhir): Presentasi pitch deck dan prototipe kertas/digital rancangan sistem KA berbasis masalah lokal.",
+                jp: 4,
+                dpl: ["Kreativitas", "Kolaborasi", "Komunikasi"],
+                potensi: "Pengangkatan isu lokal Gorontalo (pertanian jagung/kelapa, kebersihan lingkungan, atau layanan edukasi sekolah)."
+            },
+
+            // ================= KELAS XI - GANJIL =================
+            {
+                kode: "11.1", kelas: "XI", fase: "Fase F", semester: "Ganjil",
+                elemen: "Berpikir Komputasional",
+                materi: "Pemecahan Masalah Kompleks Masyarakat",
+                tp: "Menerapkan berpikir komputasional untuk menganalisis dan merumuskan solusi permasalahan kompleks di kehidupan masyarakat.",
+                kompetensi: "Menguraikan variabel permasalahan sosial/lingkungan yang kompleks, memodelkan pola, dan merancang algoritma solusinya.",
+                sit: "Kepedulian Sosial (Ta'awun): Peka terhadap problematika umat dan masyarakat sekitar serta berkontribusi memberi solusi (QS. Al-Ma'idah: 2).",
+                asesmen: "Asesmen Formatif & Sumatif: Laporan analisis studi kasus masalah masyarakat Gorontalo dan rancangan model solusi komputasional.",
+                jp: 6,
+                dpl: ["Penalaran Kritis", "Kewargaan", "Kolaborasi"],
+                potensi: "Kontekstualisasi isu masyarakat Gorontalo (mitigasi banjir, tata kelola UMKM lokal, distribusi zakat/bantuan sosial)."
+            },
+            {
+                kode: "11.2", kelas: "XI", fase: "Fase F", semester: "Ganjil",
+                elemen: "Literasi Digital",
+                materi: "Kolaborasi dalam Produksi Konten Digital",
+                tp: "Menerapkan manajemen kerja tim dan kolaborasi daring dalam produksi konten digital tingkat lanjut untuk proyek aplikasi/KA.",
+                kompetensi: "Merencanakan, membagi peran, dan memproduksi aset konten digital secara kolaboratif menggunakan platform cloud.",
+                sit: "Ukhuwah & Musyawarah (QS. Asy-Syura: 38): Bekerja sama dalam tim dengan saling menghargai, amanah pada peran, dan menghindari perselisihan.",
+                asesmen: "Asesmen Proses: Observasi kolaborasi tim di ruang virtual (cloud workspace), manajemen tugas, dan peer-assessment.",
+                jp: 6,
+                dpl: ["Kolaborasi", "Komunikasi", "Kreativitas"],
+                potensi: "Pemanfaatan ekosistem cloud sekolah (Google Workspace/Canva Teams/Figma) untuk mendukung proyek lintas siswa."
+            },
+            {
+                kode: "11.3", kelas: "XI", fase: "Fase F", semester: "Ganjil",
+                elemen: "Literasi Digital",
+                materi: "Teknik Editing Konten Digital",
+                tp: "Menerapkan teknik editing konten digital tingkat lanjut (audio, video, grafis UI/UX) guna mendukung antarmuka dan dokumentasi aplikasi/KA.",
+                kompetensi: "Menyunting aset visual/audio/video secara presisi dan estetis untuk keperluan prototipe aplikasi atau kampanye produk digital.",
+                sit: "Ihsan dalam Berkarya: Menyempurnakan kualitas karya hingga detail terkecil sebagai wujud profesionalisme muslim.",
+                asesmen: "Asesmen Sumatif (Produk): Portofolio aset konten multimedia/UI hasil editing tingkat lanjut beserta rubrik kualitas teknis & estetika.",
+                jp: 6,
+                dpl: ["Kreativitas", "Kemandirian", "Komunikasi"],
+                potensi: "Dukungan fasilitas Lab Komputer/Multimedia dan bakat kreatif siswa di bidang desain dan videografi dakwah/edukasi."
+            },
+            {
+                kode: "11.4", kelas: "XI", fase: "Fase F", semester: "Ganjil",
+                elemen: "Algoritma Pemrograman",
+                materi: "Pemrograman Berorientasi Objek (PBO / OOP)",
+                tp: "Menerapkan paradigma Pemrograman Berorientasi Objek (class, object, attribute, method, enkapsulasi, abstraksi, pewarisan, polimorfisme).",
+                kompetensi: "Merancang arsitektur kelas dan mengimplementasikan program modular berbasis objek menggunakan bahasa pemrograman (Python/Java).",
+                sit: "Keteraturan & Hierarki Sistem: Mengambil hikmah dari keteraturan penciptaan alam semesta di mana setiap entitas memiliki sifat dan peran spesifik.",
+                asesmen: "Asesmen Kinerja & Proyek: Penulisan kode program OOP (misal: sistem manajemen anggota perpustakaan/donatur masjid) dan uji jalankan kode.",
+                jp: 8,
+                dpl: ["Penalaran Kritis", "Kreativitas", "Kemandirian"],
+                potensi: "Pemanfaatan IDE (VS Code/Google Colab) di Lab Komputer dan studi kasus sistem informasi internal sekolah/masjid."
+            },
+            {
+                kode: "11.5", kelas: "XI", fase: "Fase F", semester: "Ganjil",
+                elemen: "Algoritma Pemrograman",
+                materi: "Engineering Process",
+                tp: "Memahami dan menerapkan tahapan engineering process (analisis kebutuhan, desain, implementasi, pengujian, pemeliharaan) dalam pengembangan perangkat lunak.",
+                kompetensi: "Menyusun dokumen spesifikasi kebutuhan, merancang alur rekayasa, menguji, dan mendokumentasikan versi perangkat lunak.",
+                sit: "Perencanaan Matang (Takhtith) & Tawakal: Merancang proyek dengan terukur, terdokumentasi baik, dan bertanggung jawab penuh atas hasil kerja.",
+                asesmen: "Asesmen Sumatif (Portofolio): Dokumen rekayasa perangkat lunak mini (SRS sederhana, log pengujian, dan laporan maintenance).",
+                jp: 6,
+                dpl: ["Penalaran Kritis", "Kolaborasi", "Kemandirian"],
+                potensi: "Pembelajaran berbasis proyek (PjBL) yang melibatkan umpan balik dari pengguna nyata (guru/staf/siswa SMAIT Al Ishlah)."
+            },
+            {
+                kode: "11.6", kelas: "XI", fase: "Fase F", semester: "Ganjil",
+                elemen: "Analisis Data",
+                materi: "Data Encoding",
+                tp: "Memahami konsep dan penerapan data encoding (representasi data teks, numerik, kategorikal, biner/UTF-8) untuk pemrosesan komputer dan KA.",
+                kompetensi: "Mengonversi dan menyandikan berbagai tipe data mentah menjadi format terstruktur yang siap diolah oleh aplikasi atau model KA.",
+                sit: "Ketelitian & Kebenaran Makna: Memastikan proses pengkodean data tidak mengubah substansi kebenaran informasi.",
+                asesmen: "Asesmen Formatif: Latihan praktik data encoding (misal: one-hot encoding / label encoding di Python/Spreadsheet) dan kuis analisis.",
+                jp: 4,
+                dpl: ["Penalaran Kritis", "Kemandirian"],
+                potensi: "Persiapan fondasi data bagi siswa untuk memasuki proyek integrasi basis data dan Machine Learning di semester genap."
+            },
+
+            // ================= KELAS XI - GENAP =================
+            {
+                kode: "11.7", kelas: "XI", fase: "Fase F", semester: "Genap",
+                elemen: "Analisis Data",
+                materi: "Integrasi Basis Data dengan Aplikasi",
+                tp: "Menerapkan integrasi basis data dengan aplikasi perangkat lunak untuk penyimpanan dan pengolahan data dinamis.",
+                kompetensi: "Menghubungkan aplikasi (Python/Web sederhana) dengan DBMS untuk melakukan operasi simpan, baca, ubah, dan hapus secara otomatis.",
+                sit: "Amanah & Transparansi Sistem: Membangun sistem pencatatan digital yang transparan, akurat, dan bebas manipulasi.",
+                asesmen: "Asesmen Sumatif (Proyek): Aplikasi terintegrasi database (misal: aplikasi pencatatan infaq/tabungan siswa atau inventaris lab).",
+                jp: 6,
+                dpl: ["Penalaran Kritis", "Kreativitas", "Kemandirian"],
+                potensi: "Kebutuhan digitalisasi administrasi kegiatan siswa, koperasi, atau perpustakaan SMAIT Al Ishlah Gorontalo."
+            },
+            {
+                kode: "11.8", kelas: "XI", fase: "Fase F", semester: "Genap",
+                elemen: "Literasi dan Etika KA",
+                materi: "Dampak KA terhadap Ketenagakerjaan",
+                tp: "Memahami dan menganalisis dampak perkembangan Kecerdasan Artifisial terhadap dunia ketenagakerjaan serta strategi adaptasinya.",
+                kompetensi: "Menganalisis transformasi jenis pekerjaan akibat otomasi KA dan merumuskan strategi peningkatan kompetensi (reskilling/upskilling).",
+                sit: "Etos Kerja Islami (Kasbul Halal): Menyiapkan diri dengan keahlian relevan agar tetap produktif, mandiri, dan tidak tertinggal oleh perubahan zaman.",
+                asesmen: "Asesmen Formatif: Esai analitis atau debat terstruktur mengenai peluang dan tantangan otomasi KA di dunia kerja.",
+                jp: 4,
+                dpl: ["Kewargaan", "Penalaran Kritis", "Komunikasi"],
+                potensi: "Kolaborasi dengan guru Ekonomi/BK dan potensi kemitraan narasumber praktisi/alumni di bidang teknologi."
+            },
+            {
+                kode: "11.9", kelas: "XI", fase: "Fase F", semester: "Genap",
+                elemen: "Literasi dan Etika KA",
+                materi: "Prinsip Pemanfaatan dan Pengembangan KA Berbasis Human-Centered",
+                tp: "Memahami prinsip pemanfaatan dan pengembangan KA berbasis human-centered (kesejahteraan manusia, inklusivitas, akuntabilitas, etika).",
+                kompetensi: "Mengevaluasi sistem KA berdasarkan nilai kemanusiaan, keadilan, dan partisipasi pengguna agar tidak merugikan manusia.",
+                sit: "Maqashid Syariah (Hifdzun Nafs & Hifdzul 'Aql): Menempatkan kemuliaan manusia (Karomah Insaniyah) sebagai pusat pengembangan teknologi, bukan menggantikannya.",
+                asesmen: "Asesmen Formatif: Studi kasus audit etika sistem KA dan penyusunan panduan prinsip human-centered untuk proyek kelas.",
+                jp: 6,
+                dpl: ["Keimanan & Ketakwaan", "Kewargaan", "Penalaran Kritis"],
+                potensi: "Penguatan karakter profil pelajar SMAIT Al Ishlah yang beradab, berempati, dan bertanggung jawab secara moral."
+            },
+            {
+                kode: "11.10", kelas: "XI", fase: "Fase F", semester: "Genap",
+                elemen: "Pemanfaatan & Pengembangan KA",
+                materi: "Konsep Dasar Machine Learning",
+                tp: "Memahami konsep dasar dan jenis algoritma Machine Learning (supervised, unsupervised, klasifikasi, regresi).",
+                kompetensi: "Menjelaskan cara mesin belajar dari data latih (training) dan data uji (testing) serta memilih pendekatan ML yang tepat.",
+                sit: "Belajar dari Pengalaman (Ibrah): Memahami analogi pembelajaran mesin dengan cara manusia mengambil pelajaran dari pola dan pengalaman.",
+                asesmen: "Asesmen Formatif: Kuis konseptual dan eksperimen simulasi alur training-testing pada dataset sederhana (misal: Orange Data Mining/Scikit-Learn).",
+                jp: 6,
+                dpl: ["Penalaran Kritis", "Kemandirian"],
+                potensi: "Pemanfaatan Lab Komputer dan dataset kontekstual (misal: data cuaca/pertanian lokal Gorontalo atau data nilai belajar)."
+            },
+            {
+                kode: "11.11", kelas: "XI", fase: "Fase F", semester: "Genap",
+                elemen: "Pemanfaatan & Pengembangan KA",
+                materi: "Konsep Dasar Natural Language Processing (NLP)",
+                tp: "Memahami konsep dasar pemrosesan bahasa alami (Natural Language Processing) dalam interaksi manusia dan mesin.",
+                kompetensi: "Menjelaskan tahapan dasar NLP (tokenisasi, analisis sentimen, klasifikasi teks) dan menguji penerapannya pada teks bahasa Indonesia.",
+                sit: "Menjaga Lisan & Tulisan (Hifdzul Lisan): Mengkaji bagaimana analisis sentimen dapat mendeteksi ujaran kebencian/perundungan siber untuk menjaga ruang digital yang sehat.",
+                asesmen: "Asesmen Formatif: Praktik analisis sentimen/klasifikasi teks sederhana menggunakan library Python atau platform KA edukatif.",
+                jp: 6,
+                dpl: ["Penalaran Kritis", "Komunikasi", "Kreativitas"],
+                potensi: "Kolaborasi lintas mapel Bahasa Indonesia/Bahasa Inggris/Bahasa Arab dalam analisis teks digital."
+            },
+            {
+                kode: "11.12", kelas: "XI", fase: "Fase F", semester: "Genap",
+                elemen: "Pemanfaatan & Pengembangan KA",
+                materi: "Pengembangan Model KA Sederhana",
+                tp: "Menerapkan tahapan pengembangan model KA sederhana (identifikasi masalah, praproses data, training, evaluasi, dan perbaikan).",
+                kompetensi: "Melatih, mengevaluasi akurasi, dan mengoptimalkan model KA sederhana menggunakan platform cloud atau open-source.",
+                sit: "Kesabaran & Ketelitian (Sabr & Itqan): Melatih ketekunan dalam membersihkan data, menguji model, dan menerima evaluasi secara objektif.",
+                asesmen: "Asesmen Sumatif (Proyek PjBL): Pembuatan dan presentasi model KA sederhana (klasifikasi citra/teks/data tabular) beserta laporan metrik evaluasinya.",
+                jp: 8,
+                dpl: ["Kreativitas", "Penalaran Kritis", "Kolaborasi"],
+                potensi: "Pemanfaatan Google Colab/Teachable Machine untuk proyek solusi masalah sekolah (misal: deteksi seragam/kerapian atau klasifikasi sampah)."
+            },
+
+            // ================= KELAS XII - GANJIL =================
+            {
+                kode: "12.1", kelas: "XII", fase: "Fase F", semester: "Ganjil",
+                elemen: "Berpikir Komputasional",
+                materi: "Prediksi Berdasarkan Data",
+                tp: "Menerapkan berpikir komputasional dan pemodelan data untuk melakukan prediksi fenomena nyata secara logis dan terukur.",
+                kompetensi: "Mengolah tren data historis, membangun model prediktif sederhana, dan menginterpretasikan batas akurasi prediksinya.",
+                sit: "Ikhtiar Ilmiah & Tawakal: Memahami bahwa prediksi berbasis data adalah ikhtiar rasional manusia, sedangkan kepastian mutlak tetap milik Allah SWT (QS. Luqman: 34).",
+                asesmen: "Asesmen Formatif & Sumatif: Studi kasus proyeksi data (misal: tren konsumsi listrik sekolah atau hasil panen lokal) dalam laporan analisis.",
+                jp: 6,
+                dpl: ["Penalaran Kritis", "Kemandirian", "Keimanan & Ketakwaan"],
+                potensi: "Integrasi dengan data riil sekolah (penggunaan energi/air) atau data publik BPS Provinsi Gorontalo."
+            },
+            {
+                kode: "12.2", kelas: "XII", fase: "Fase F", semester: "Ganjil",
+                elemen: "Literasi Digital",
+                materi: "Evaluasi Dampak dan Efektivitas Konten Digital",
+                tp: "Mengevaluasi dampak, keterjangkauan, dan efektivitas konten digital menggunakan metrik analitik dan umpan balik audiens.",
+                kompetensi: "Mengukur performa konten digital (engagement, kejelasan pesan, dampak sosial) serta merumuskan rekomendasi perbaikan.",
+                sit: "Evaluasi Amal (Muhasabah): Mengukur kebermanfaatan karya digital agar benar-benar berdampak positif dan tidak sekadar mengejar popularitas (riya').",
+                asesmen: "Asesmen Formatif: Laporan audit efektivitas konten digital berbasis data analitik dan survei audiens.",
+                jp: 4,
+                dpl: ["Penalaran Kritis", "Komunikasi"],
+                potensi: "Evaluasi konten publikasi kegiatan sekolah, dakwah digital, atau promosi proyek karya siswa."
+            },
+            {
+                kode: "12.3", kelas: "XII", fase: "Fase F", semester: "Ganjil",
+                elemen: "Literasi Digital",
+                materi: "Diseminasi Konten Digital pada Audiens Profesional",
+                tp: "Menerapkan strategi diseminasi dan presentasi konten digital secara profesional kepada pemangku kepentingan atau audiens luas.",
+                kompetensi: "Menyajikan dokumentasi produk, portofolio digital, dan pitching karya secara persuasif dan sesuai standar profesional.",
+                sit: "Fathonah & Tabligh: Menyampaikan gagasan dan karya inovatif dengan bahasa yang cerdas, santun, dan meyakinkan.",
+                asesmen: "Asesmen Kinerja: Presentasi portofolio digital/produk proyek di hadapan panel guru, rekan sejawat, atau mitra eksternal.",
+                jp: 4,
+                dpl: ["Komunikasi", "Kewargaan", "Kemandirian"],
+                potensi: "Persiapan siswa kelas XII menuju perguruan tinggi/dunia profesional dan pameran karya (Expo) SMAIT Al Ishlah."
+            },
+            {
+                kode: "12.4", kelas: "XII", fase: "Fase F", semester: "Ganjil",
+                elemen: "Literasi Digital",
+                materi: "Integrasi Konten Digital dalam Pengembangan Aplikasi",
+                tp: "Menerapkan integrasi aset konten digital (UI/UX, multimedia, dokumentasi interaktif) ke dalam pengembangan aplikasi.",
+                kompetensi: "Menggabungkan aset grafis, audio, video, dan panduan pengguna secara harmonis ke dalam antarmuka aplikasi yang ramah pengguna (user-friendly).",
+                sit: "Memudahkan Urusan Sesama (Taisir): Merancang antarmuka aplikasi yang inklusif, jelas, dan memudahkan penggunanya.",
+                asesmen: "Asesmen Produk: Prototipe antarmuka aplikasi yang terintegrasi dengan aset konten digital dan uji usabilitas (usability testing).",
+                jp: 6,
+                dpl: ["Kreativitas", "Kolaborasi", "Komunikasi"],
+                potensi: "Penguatan sinergi tim antara desainer konten dan pemrogram dalam proyek aplikasi kelas XII."
+            },
+            {
+                kode: "12.5", kelas: "XII", fase: "Fase F", semester: "Ganjil",
+                elemen: "Algoritma Pemrograman",
+                materi: "Konsep Internet of Things (IoT)",
+                tp: "Memahami arsitektur, cara kerja sensor, aktuator, mikrokontroler, dan komunikasi jaringan pada perangkat Internet of Things (IoT).",
+                kompetensi: "Menjelaskan alur kerja sistem IoT (input sensor → pemrosesan mikrokontroler → konektivitas → aksi aktuator/monitoring).",
+                sit: "Khalifah fil Ardh (Pemakmur Bumi): Memanfaatkan teknologi sensor dan otomasi untuk merawat lingkungan dan menghemat energi/air.",
+                asesmen: "Asesmen Formatif: Kuis arsitektur IoT dan perancangan skema rangkaian IoT menggunakan simulator (misal: Wokwi/Tinkercad).",
+                jp: 6,
+                dpl: ["Penalaran Kritis", "Kemandirian", "Kesehatan"],
+                potensi: "Pemanfaatan simulator IoT daring (jika perangkat fisik terbatas) atau kit mikrokontroler (ESP32/Arduino) di Lab."
+            },
+            {
+                kode: "12.6", kelas: "XII", fase: "Fase F", semester: "Ganjil",
+                elemen: "Algoritma Pemrograman",
+                materi: "Pengembangan Aplikasi Internet of Things (IoT)",
+                tp: "Menerapkan pemrograman dan rekayasa perangkat lunak untuk mengembangkan prototipe aplikasi Internet of Things (IoT).",
+                kompetensi: "Menulis kode program pengendali sensor/aktuator dan menghubungkannya dengan antarmuka monitoring digital (simulasi/fisik).",
+                sit: "Kemaslahatan & Keberlanjutan: Menciptakan inovasi tepat guna untuk mendukung lingkungan sekolah yang sehat, hemat energi, dan aman.",
+                asesmen: "Asesmen Sumatif (Proyek PjBL): Demonstrasi prototipe aplikasi IoT (misal: penyiram tanaman otomatis taman sekolah atau pemantau suhu/kualitas udara kelas).",
+                jp: 10,
+                dpl: ["Kreativitas", "Kolaborasi", "Penalaran Kritis", "Kesehatan"],
+                potensi: "Pemanfaatan taman/lingkungan sekolah SMAIT Al Ishlah serta relevansi dengan sektor pertanian cerdas (smart farming) Gorontalo."
+            },
+
+            // ================= KELAS XII - GENAP =================
+            {
+                kode: "12.7", kelas: "XII", fase: "Fase F", semester: "Genap",
+                elemen: "Analisis Data",
+                materi: "Konsep Teknologi Mahadata (Big Data)",
+                tp: "Memahami konsep dasar dan karakteristik teknologi mahadata (Volume, Velocity, Variety, Veracity, Value).",
+                kompetensi: "Menjelaskan arsitektur pengolahan data berskala besar dan menganalisis tantangan kualitas serta keamanannya.",
+                sit: "Keluasan Ilmu Allah & Kerendahan Hati: Menyadari betapa luasnya data dan informasi di dunia modern, namun tetap rendah hati di hadapan ilmu Allah yang tak terbatas (QS. Al-Kahfi: 109).",
+                asesmen: "Asesmen Formatif: Peta konsep karakteristik 5V Mahadata dan analisis studi kasus penerapan big data di sektor publik/industri.",
+                jp: 4,
+                dpl: ["Penalaran Kritis", "Kemandirian"],
+                potensi: "Literasi data tingkat lanjut sebagai bekal kuliah di bidang sains data, informatika, dan ekonomi digital."
+            },
+            {
+                kode: "12.8", kelas: "XII", fase: "Fase F", semester: "Genap",
+                elemen: "Analisis Data",
+                materi: "Pemanfaatan Mahadata (Big Data)",
+                tp: "Menerapkan teknik analisis dan visualisasi sederhana pada himpunan data berskala besar untuk pengambilan keputusan.",
+                kompetensi: "Mengolah dataset publik terbuka, mengekstrak pola/wawasan (value), dan menyajikannya dalam dasbor visualisasi informatif.",
+                sit: "Keputusan Berbasis Fakta (Burhan): Membiasakan pengambilan keputusan yang adil dan objektif berdasarkan bukti data yang valid.",
+                asesmen: "Asesmen Kinerja: Pembuatan dasbor visualisasi data sederhana (Google Colab/Looker Studio/Spreadsheet) dari dataset publik terbuka.",
+                jp: 6,
+                dpl: ["Penalaran Kritis", "Kreativitas", "Komunikasi"],
+                potensi: "Pemanfaatan data terbuka nasional/daerah (misal: data pendidikan, kesehatan, atau komoditas pangan Gorontalo)."
+            },
+            {
+                kode: "12.9", kelas: "XII", fase: "Fase F", semester: "Genap",
+                elemen: "Literasi dan Etika KA",
+                materi: "Dampak KA terhadap Ekonomi dan Bidang Lainnya",
+                tp: "Memahami dan menganalisis dampak pemanfaatan KA terhadap ekonomi digital, kesehatan, pendidikan, dan sektor strategis lainnya.",
+                kompetensi: "Mengevaluasi peluang ekonomi kreatif berbasis KA sekaligus mengidentifikasi potensi kesenjangan sosial-ekonomi.",
+                sit: "Keadilan Ekonomi & Keberkahan (Falah): Mendorong inovasi ekonomi digital yang adil, halal, dan memberdayakan masyarakat luas (UMKM).",
+                asesmen: "Asesmen Formatif: Analisis studi kasus dampak ekonomi KA dan diskusi panel solusi pemberdayaan UMKM lokal.",
+                jp: 4,
+                dpl: ["Kewargaan", "Penalaran Kritis", "Komunikasi"],
+                potensi: "Relevansi dengan pengembangan kewirausahaan siswa dan potensi UMKM kuliner/kerajinan Karawo Gorontalo."
+            },
+            {
+                kode: "12.10", kelas: "XII", fase: "Fase F", semester: "Genap",
+                elemen: "Literasi dan Etika KA",
+                materi: "Persoalan dalam KA (Transparansi, Explainability, Sustainability)",
+                tp: "Memahami persoalan etis dan teknis dalam sistem KA mencakup transparansi, explainability (keterjelasan), dan sustainability (keberlanjutan lingkungan).",
+                kompetensi: "Mengkritisi sistem KA yang bersifat black-box, menganalisis jejak karbon komputasi KA, dan merumuskan prinsip pengembangan KA berkelanjutan.",
+                sit: "Larangan Merusak Bumi (QS. Al-A'raf: 56) & Kejujuran: Memastikan teknologi yang dikembangkan transparan, dapat dipertanggungjawabkan, dan ramah lingkungan.",
+                asesmen: "Asesmen Formatif: Esai reflektif kritis mengenai prinsip Explainable AI (XAI) dan Green AI (keberlanjutan energi).",
+                jp: 4,
+                dpl: ["Keimanan & Ketakwaan", "Kewargaan", "Penalaran Kritis", "Kesehatan"],
+                potensi: "Penguatan kesadaran ekologis (eco-pesantren/sekolah adiwiyata) dan integritas intelektual calon lulusan."
+            },
+            {
+                kode: "12.11", kelas: "XII", fase: "Fase F", semester: "Genap",
+                elemen: "Pemanfaatan & Pengembangan KA",
+                materi: "Pemecahan Masalah Kompleks dengan Memanfaatkan KA",
+                tp: "Memanfaatkan teknologi dan model Kecerdasan Artifisial untuk merancang solusi atas permasalahan kompleks di kehidupan sehari-hari.",
+                kompetensi: "Memilih model KA yang relevan, mengintegrasikannya dalam alur penyelesaian masalah, dan menguji efektivitas solusinya.",
+                sit: "Khairunnas Anfa'uhum Linnas: Mengaktualisasikan ilmu koding dan KA agar menjadi sebaik-baik manusia yang paling bermanfaat bagi sesama.",
+                asesmen: "Asesmen Formatif (Proposal Proyek): Penyusunan proposal proyek akhir (capstone project) pemecahan masalah berbasis KA.",
+                jp: 6,
+                dpl: ["Kreativitas", "Penalaran Kritis", "Kolaborasi"],
+                potensi: "Proyek kolaboratif pemecahan masalah nyata di lingkungan SMAIT Al Ishlah atau masyarakat Kota/Kabupaten Gorontalo."
+            },
+            {
+                kode: "12.12", kelas: "XII", fase: "Fase F", semester: "Genap",
+                elemen: "Pemanfaatan & Pengembangan KA",
+                materi: "Upscaling dan Integrasi Model KA",
+                tp: "Melakukan upscaling (peningkatan kapasitas/kualitas) dan mengintegrasikan model KA yang sudah ada (pre-trained/API) ke dalam aplikasi siap pakai.",
+                kompetensi: "Mengintegrasikan model KA ke dalam aplikasi web/mobile/desktop sederhana, menguji keandalannya, dan mempresentasikan produk akhir.",
+                sit: "Itqan & Syukur: Menyelesaikan karya puncak (capstone) dengan kualitas terbaik sebagai bentuk syukur dan bekal kontribusi pasca-SMA.",
+                asesmen: "Asesmen Sumatif (Proyek Akhir / Capstone): Produk aplikasi terintegrasi KA, dokumentasi teknis, uji coba pengguna, dan sidang/pameran karya akhir.",
+                jp: 8,
+                dpl: ["Kreativitas", "Kolaborasi", "Komunikasi", "Kemandirian"],
+                potensi: "Gelar karya (Showcase) proyek akhir kelas XII sebagai portofolio kelulusan dan bukti kesiapan studi lanjut/karier digital."
+            }
+        ];
+
+        // State Management
+        let currentKelas = 'X';
+        let currentSemester = 'Ganjil';
+        let currentView = 'card'; // 'card' or 'table'
+        let selectedDetailTP = null;
+        let isCPOpen = true;
+
+        // Color Badge Mapping per Elemen
+        const elemenColors = {
+            "Berpikir Komputasional": "bg-violet-100 text-violet-800 border-violet-200",
+            "Literasi Digital": "bg-sky-100 text-sky-800 border-sky-200",
+            "Algoritma Pemrograman": "bg-indigo-100 text-indigo-800 border-indigo-200",
+            "Analisis Data": "bg-teal-100 text-teal-800 border-teal-200",
+            "Literasi dan Etika KA": "bg-amber-100 text-amber-800 border-amber-200",
+            "Pemanfaatan & Pengembangan KA": "bg-emerald-100 text-emerald-800 border-emerald-200"
+        };
+
+        // Initialization
+        document.addEventListener('DOMContentLoaded', () => {
+            updateActiveControls();
+            renderATP();
+
+            // Close modal on Escape key
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    closeModal('modalProfil');
+                    closeModal('modalDetail');
+                    closeModal('modalPanduan');
+                }
+            });
+
+            // Close modal on backdrop click
+            ['modalProfil', 'modalDetail', 'modalPanduan'].forEach(id => {
+                const el = document.getElementById(id);
+                el.addEventListener('click', (e) => {
+                    if (e.target === el) closeModal(id);
+                });
+            });
+        });
+
+        // Navigation Setters
+        function setKelas(kelas) {
+            currentKelas = kelas;
+            updateActiveControls();
+            renderATP();
+        }
+
+        function setSemester(sem) {
+            currentSemester = sem;
+            updateActiveControls();
+            renderATP();
+        }
+
+        function setViewMode(mode) {
+            currentView = mode;
+            updateActiveControls();
+            renderATP();
+        }
+
+        function resetFilters() {
+            document.getElementById('searchInput').value = '';
+            document.getElementById('elemenFilter').value = 'Semua';
+            renderATP();
+        }
+
+        function toggleCP() {
+            isCPOpen = !isCPOpen;
+            const content = document.getElementById('cpContent');
+            const chevron = document.getElementById('cpChevron');
+            if (isCPOpen) {
+                content.classList.remove('hidden');
+                chevron.classList.remove('rotate-180');
+            } else {
+                content.classList.add('hidden');
+                chevron.classList.add('rotate-180');
+            }
+        }
+
+        // Update UI Buttons Styling
+        function updateActiveControls() {
+            // Kelas Tabs
+            ['X', 'XI', 'XII'].forEach(k => {
+                const btn = document.getElementById(`tab-${k}`);
+                if (k === currentKelas) {
+                    btn.className = "kelas-tab px-4 py-2.5 rounded-2xl text-sm font-semibold transition flex items-center gap-2 cursor-pointer bg-gradient-to-r from-emerald-600 to-teal-600 text-white shadow-md border border-white/30";
+                } else {
+                    btn.className = "kelas-tab px-4 py-2.5 rounded-2xl text-sm font-semibold transition flex items-center gap-2 cursor-pointer bg-white/55 text-slate-700 hover:bg-white/85 border border-white/75";
+                }
+            });
+
+            // Semester Buttons
+            ['Ganjil', 'Genap', 'Semua'].forEach(s => {
+                const btn = document.getElementById(`sem-${s}`);
+                if (s === currentSemester) {
+                    btn.className = "sem-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer bg-white/95 text-emerald-700 shadow-sm border border-white";
+                } else {
+                    btn.className = "sem-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer text-slate-600 hover:text-slate-900";
+                }
+            });
+
+            // View Mode Buttons
+            ['card', 'table'].forEach(v => {
+                const btn = document.getElementById(`view-${v}`);
+                if (v === currentView) {
+                    btn.className = "view-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-1.5 transition cursor-pointer bg-white/95 text-emerald-700 shadow-sm border border-white";
+                } else {
+                    btn.className = "view-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-medium flex items-center gap-1.5 transition cursor-pointer text-slate-600 hover:text-slate-900";
+                }
+            });
+        }
+
+        // Render Capaian Pembelajaran Banner
+        function renderCP() {
+            const cpContent = document.getElementById('cpContent');
+            const cpTitle = document.getElementById('cpTitle');
+            const faseText = currentKelas === 'X' ? 'Fase E' : 'Fase F';
+
+            let items = [];
+            if (currentSemester === 'Semua') {
+                cpTitle.textContent = `Capaian Pembelajaran ${faseText} - Kelas ${currentKelas} (Ganjil & Genap)`;
+                items = [...(cpData[`${currentKelas}-Ganjil`] || []), ...(cpData[`${currentKelas}-Genap`] || [])];
+            } else {
+                cpTitle.textContent = `Capaian Pembelajaran ${faseText} - Kelas ${currentKelas} (Semester ${currentSemester})`;
+                items = cpData[`${currentKelas}-${currentSemester}`] || [];
+            }
+
+            cpContent.innerHTML = items.map(item => `
+                <div class="bg-white/60 backdrop-blur-md rounded-2xl p-3.5 border border-white/85 shadow-xs">
+                    <div class="font-bold text-emerald-800 text-xs mb-1">${item.elemen}</div>
+                    <p class="text-slate-700 text-xs leading-relaxed">${item.desc}</p>
+                </div>
+            `).join('');
+        }
+
+        // Main Render Function
+        function renderATP() {
+            renderCP();
+
+            const search = document.getElementById('searchInput').value.toLowerCase().trim();
+            const elemenFilter = document.getElementById('elemenFilter').value;
+
+            const filtered = atpData.filter(item => {
+                const matchKelas = item.kelas === currentKelas;
+                const matchSem = currentSemester === 'Semua' || item.semester === currentSemester;
+                const matchElemen = elemenFilter === 'Semua' || item.elemen === elemenFilter;
+                const matchSearch = !search || 
+                    item.kode.toLowerCase().includes(search) ||
+                    item.materi.toLowerCase().includes(search) ||
+                    item.tp.toLowerCase().includes(search) ||
+                    item.kompetensi.toLowerCase().includes(search) ||
+                    item.sit.toLowerCase().includes(search) ||
+                    item.asesmen.toLowerCase().includes(search) ||
+                    item.potensi.toLowerCase().includes(search) ||
+                    item.dpl.join(' ').toLowerCase().includes(search);
+
+                return matchKelas && matchSem && matchElemen && matchSearch;
+            });
+
+            // Update Stats
+            const totalJP = filtered.reduce((sum, item) => sum + item.jp, 0);
+            document.getElementById('statTotalTP').textContent = filtered.length;
+            document.getElementById('statTotalJP').textContent = `${totalJP} JP`;
+            document.getElementById('statFase').textContent = currentKelas === 'X' ? 'Fase E' : 'Fase F';
+            document.getElementById('statKelasSem').textContent = `Kelas ${currentKelas} • ${currentSemester}`;
+
+            const container = document.getElementById('atpContainer');
+            const emptyState = document.getElementById('emptyState');
+
+            if (filtered.length === 0) {
+                container.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+            emptyState.classList.add('hidden');
+
+            if (currentView === 'card') {
+                renderCardView(filtered, container);
+            } else {
+                renderTableView(filtered, totalJP, container);
+            }
+        }
+
+        // Card View Renderer
+        function renderCardView(items, container) {
+            container.innerHTML = `
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    ${items.map(item => {
+                        const badgeClass = elemenColors[item.elemen] || "bg-slate-100 text-slate-800 border-slate-200";
+                        return `
+                        <article class="liquid-glass-card rounded-3xl flex flex-col justify-between overflow-hidden print-break">
+                            <div class="p-5 space-y-3.5">
+                                <!-- Top Badges -->
+                                <div class="flex items-center justify-between gap-2 flex-wrap">
+                                    <div class="flex items-center gap-2 flex-wrap">
+                                        <span class="px-2.5 py-1 rounded-xl bg-slate-900/90 text-white text-xs font-bold tracking-wide shadow-xs">TP ${item.kode}</span>
+                                        <span class="px-2.5 py-1 rounded-xl border text-xs font-semibold backdrop-blur-sm ${badgeClass}">${item.elemen}</span>
+                                        ${currentSemester === 'Semua' ? `<span class="px-2 py-1 rounded-xl bg-white/70 border border-white text-slate-600 text-[11px] font-semibold">${item.semester}</span>` : ''}
+                                    </div>
+                                    <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-amber-100/75 text-amber-900 border border-amber-200/80 text-xs font-bold">
+                                        <i class="fa-regular fa-clock"></i> ${item.jp} JP
+                                    </span>
+                                </div>
+
+                                <!-- Materi & TP -->
+                                <div>
+                                    <h4 class="text-base sm:text-lg font-extrabold text-slate-900 leading-snug mb-1.5">
+                                        ${item.materi}
+                                    </h4>
+                                    <p class="text-sm text-slate-700 leading-relaxed">
+                                        ${item.tp}
+                                    </p>
+                                </div>
+
+                                <!-- Kekhasan SIT Highlight -->
+                                <div class="p-3.5 rounded-2xl bg-amber-50/70 backdrop-blur-sm border border-amber-200/60 text-xs text-amber-950 leading-relaxed">
+                                    <span class="font-bold text-amber-800 inline-flex items-center gap-1 mr-1">
+                                        <i class="fa-solid fa-mosque"></i> Nilai Islam SIT:
+                                    </span>
+                                    ${item.sit}
+                                </div>
+
+                                <!-- DPL Pills -->
+                                <div class="flex flex-wrap gap-1.5 pt-1">
+                                    ${item.dpl.map(d => `
+                                        <span class="px-2.5 py-0.5 rounded-full bg-white/70 text-emerald-800 border border-emerald-200/70 text-[11px] font-semibold">
+                                            ${d}
+                                        </span>
+                                    `).join('')}
+                                </div>
+                            </div>
+
+                            <!-- Card Footer -->
+                            <div class="px-5 py-3.5 bg-white/45 border-t border-white/70 flex items-center justify-between gap-2">
+                                <span class="text-xs text-slate-600 font-medium truncate max-w-[65%]" title="${item.asesmen}">
+                                    <i class="fa-solid fa-clipboard-check text-emerald-600 mr-1"></i> ${item.asesmen.split(':')[0]}
+                                </span>
+                                <button 
+                                    onclick="openDetailModal('${item.kode}')" 
+                                    class="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-800 hover:text-white bg-white/80 hover:bg-emerald-600 border border-emerald-200/80 px-3.5 py-1.5 rounded-xl shadow-xs transition cursor-pointer flex-shrink-0"
+                                >
+                                    Detail Lengkap <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                                </button>
+                            </div>
+                        </article>
+                        `;
+                    }).join('')}
+                </div>
+            `;
+        }
+
+        // Table View Renderer (All 9 Official ATP Columns)
+        function renderTableView(items, totalJP, container) {
+            container.innerHTML = `
+                <div class="liquid-glass rounded-3xl overflow-hidden">
+                    <div class="overflow-x-auto custom-scrollbar">
+                        <table class="w-full text-left border-collapse min-w-[1100px]">
+                            <thead>
+                                <tr class="bg-gradient-to-r from-emerald-800/90 to-teal-800/90 text-white text-xs uppercase tracking-wider">
+                                    <th class="p-3.5 font-semibold border-r border-white/15 w-36">Elemen</th>
+                                    <th class="p-3.5 font-semibold border-r border-white/15 w-40">Materi Inti</th>
+                                    <th class="p-3.5 font-semibold border-r border-white/15 w-56">Tujuan Pembelajaran</th>
+                                    <th class="p-3.5 font-semibold border-r border-white/15 w-48">Kompetensi (Behaviour)</th>
+                                    <th class="p-3.5 font-semibold border-r border-white/15 w-52">Kekhasan SIT (Nilai Islam)</th>
+                                    <th class="p-3.5 font-semibold border-r border-white/15 w-48">Asesmen (Condition)</th>
+                                    <th class="p-3.5 font-semibold border-r border-white/15 text-center w-16">JP</th>
+                                    <th class="p-3.5 font-semibold border-r border-white/15 w-40">Dimensi Profil Lulusan</th>
+                                    <th class="p-3.5 font-semibold w-48">Potensi Sekolah Terkait</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-white/60 text-xs text-slate-800">
+                                ${items.map(item => `
+                                    <tr onclick="openDetailModal('${item.kode}')" class="hover:bg-white/65 transition cursor-pointer align-top">
+                                        <td class="p-3.5 font-semibold text-slate-900 border-r border-white/50">
+                                            <span class="inline-block px-2 py-0.5 rounded-lg bg-slate-900/90 text-white text-[10px] font-bold mb-1">${item.kode}</span><br>
+                                            ${item.elemen}
+                                        </td>
+                                        <td class="p-3.5 font-bold text-slate-900 border-r border-white/50">${item.materi}</td>
+                                        <td class="p-3.5 leading-relaxed border-r border-white/50">${item.tp}</td>
+                                        <td class="p-3.5 leading-relaxed border-r border-white/50">${item.kompetensi}</td>
+                                        <td class="p-3.5 leading-relaxed bg-amber-50/45 border-r border-white/50">${item.sit}</td>
+                                        <td class="p-3.5 leading-relaxed border-r border-white/50">${item.asesmen}</td>
+                                        <td class="p-3.5 text-center font-extrabold text-emerald-700 border-r border-white/50">${item.jp}</td>
+                                        <td class="p-3.5 border-r border-white/50">
+                                            <div class="flex flex-wrap gap-1">
+                                                ${item.dpl.map(d => `<span class="px-2 py-0.5 rounded-full bg-white/75 border border-emerald-200/70 text-emerald-800 text-[10px] font-semibold">${d}</span>`).join('')}
+                                            </div>
+                                        </td>
+                                        <td class="p-3.5 leading-relaxed">${item.potensi}</td>
+                                    </tr>
+                                `).join('')}
+                            </tbody>
+                            <tfoot>
+                                <tr class="bg-white/65 font-bold text-slate-900 text-xs border-t border-white/80">
+                                    <td colspan="6" class="p-3.5 text-right uppercase tracking-wider">Total Alokasi Waktu</td>
+                                    <td class="p-3.5 text-center text-emerald-700 text-sm">${totalJP} JP</td>
+                                    <td colspan="2" class="p-3.5 text-slate-600 font-normal">Klik baris manapun untuk melihat tampilan detail</td>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Open TP Detail Modal
+        function openDetailModal(kode) {
+            const item = atpData.find(x => x.kode === kode);
+            if (!item) return;
+            selectedDetailTP = item;
+
+            document.getElementById('detKode').textContent = `TP ${item.kode} • Kelas ${item.kelas} (${item.semester})`;
+            document.getElementById('detElemen').textContent = item.elemen;
+            document.getElementById('detJP').textContent = `${item.jp} JP`;
+            document.getElementById('detMateri').textContent = item.materi;
+            document.getElementById('detTP').textContent = item.tp;
+            document.getElementById('detKompetensi').textContent = item.kompetensi;
+            document.getElementById('detSIT').textContent = item.sit;
+            document.getElementById('detAsesmen').textContent = item.asesmen;
+            document.getElementById('detPotensi').textContent = item.potensi;
+
+            document.getElementById('detDPL').innerHTML = item.dpl.map(d => `
+                <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-semibold">
+                    <i class="fa-solid fa-check-circle mr-1"></i> ${d}
+                </span>
+            `).join('');
+
+            openModal('modalDetail');
+        }
+
+        // Modal Utilities
+        function openModal(id) {
+            const modal = document.getElementById(id);
+            if (modal) {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+                document.body.style.overflow = 'hidden';
+            }
+        }
+
+        function closeModal(id) {
+            const modal = document.getElementById(id);
+            if (modal) {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+                document.body.style.overflow = '';
+            }
+        }
+
+        // Copy TP to Clipboard (Safe for iFrames using execCommand)
+        function copyCurrentTP() {
+            if (!selectedDetailTP) return;
+            const t = selectedDetailTP;
+            const textToCopy = `ATP Koding & KA - SMAIT Al Ishlah Gorontalo\n` +
+                `Kelas ${t.kelas} (${t.fase}) - Semester ${t.semester}\n` +
+                `Kode TP: ${t.kode} | Elemen: ${t.elemen} | Alokasi: ${t.jp} JP\n` +
+                `Materi Inti: ${t.materi}\n` +
+                `Tujuan Pembelajaran: ${t.tp}\n` +
+                `Kompetensi: ${t.kompetensi}\n` +
+                `Kekhasan SIT: ${t.sit}\n` +
+                `Asesmen: ${t.asesmen}\n` +
+                `Dimensi Profil Lulusan: ${t.dpl.join(', ')}\n` +
+                `Potensi Sekolah: ${t.potensi}`;
+
+            const textarea = document.createElement('textarea');
+            textarea.value = textToCopy;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                showToast(`Ringkasan TP ${t.kode} berhasil disalin!`);
+            } catch (err) {
+                showToast('Gagal menyalin teks.');
+            }
+            document.body.removeChild(textarea);
+        }
+
+        // Custom Toast Notification
+        let toastTimeout;
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMsg').textContent = msg;
+            toast.classList.remove('hidden');
+            toast.classList.add('flex');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('hidden');
+                toast.classList.remove('flex');
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
